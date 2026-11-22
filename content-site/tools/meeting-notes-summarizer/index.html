@@ -1,313 +1,887 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-
-
-    <meta charset="UTF-8">
-<meta name="theme-color" content="#09090b">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Meeting Notes Summarizer &mdash; Free Action Items Generator | CyberScryb</title>
-    <meta name="description" content="Paste meeting notes or a transcript and get a summary, key decisions, and action items with owners. Free AI meeting notes summarizer, no signup, no bot to install.">
-    <meta property="og:image" content="https://cyberscryb.com/og-image.png">
-    <meta property="og:title" content="AI Meeting Notes Summarizer &mdash; Free Action Items Generator | CyberScryb">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AI Meeting Notes Summarizer &mdash; Free Action Items Generator | CyberScryb">
-    <meta name="twitter:description" content="Paste meeting notes, get summary, decisions, and action items with owners. Free, no signup.">
-    <meta name="twitter:image" content="https://cyberscryb.com/og-image.png">
-    <link rel="canonical" href="https://cyberscryb.com/tools/meeting-notes-summarizer/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta
+      name="description"
+      content="Paste meeting notes or a transcript and get a summary, key decisions, and action items with owners. Free AI meeting notes summarizer, no signup, no bot to install."
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta
+      property="og:title"
+      content="AI Meeting Notes Summarizer &mdash; Free Action Items Generator | CyberScryb"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Meeting Notes Summarizer &mdash; Free Action Items Generator | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Paste meeting notes, get summary, decisions, and action items with owners. Free, no signup."
+    />
+    <meta name="twitter:image" content="https://cyberscryb.com/og-image.png" />
+    <link rel="canonical" href="https://cyberscryb.com/tools/meeting-notes-summarizer/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=20261014ux">
-    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1">
-    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1">
-
-
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
 
     <!-- Google AdSense -->
 
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <link rel="icon" type="image/png" href="/mascot-icon.png">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I turn meeting notes into action items?",
+            "acceptedAnswer": {
+              "text": "Paste your raw notes or transcript into the tool. The AI returns a short summary, the decisions that were actually made, and an action-item list with owners and due dates where stated — plus a follow-up email draft you can send to attendees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it invent action items that were not discussed?",
+            "acceptedAnswer": {
+              "text": "No. The tool is instructed to use only what is in your notes. When an owner or due date was not stated, it says so instead of guessing — so the action list is one you can trust in a standup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kind of notes can I paste?",
+            "acceptedAnswer": {
+              "text": "Anything: a Zoom or Teams transcript, messy bullet notes you typed during the call, or a voice-memo transcription. The messier the input, the more value the structuring adds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this meeting notes summarizer free?",
+            "acceptedAnswer": {
+              "text": "Yes. 100% free with no accounts, no signup, and no meeting bot to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is what I paste kept private?",
+            "acceptedAnswer": {
+              "text": "Your input is sent securely to our AI service to generate the summary and is not stored after the request completes. Do not paste confidential company information, credentials, or personal data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from a generic summarizer?",
+            "acceptedAnswer": {
+              "text": "A generic summarizer compresses text. This tool is built for meetings specifically: it separates decisions from discussion, extracts action items with owners, flags open questions, and drafts the follow-up email — the four things you actually need after a meeting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is what I type private?",
+            "acceptedAnswer": {
+              "text": "Your input is sent to our AI service to generate your result. No account, no signup, and nothing is linked to your identity. We count anonymous usage per tool for analytics. Your text is never sold."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it summarize a Zoom or Teams transcript?",
+            "acceptedAnswer": {
+              "text": "Yes. Paste the full transcript and the tool pulls out the summary, the decisions, and the action items with owners — the same as typed notes. Long transcripts work best when they include who said what, so owners can be matched to names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do with the recap once I have it?",
+            "acceptedAnswer": {
+              "text": "Send the follow-up email draft to attendees the same day, while the decisions are fresh. Save the recap where the team will actually find it — the project doc, the ticket, or the shared drive — and carry any open questions into the next meeting's agenda."
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
 
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I turn meeting notes into action items?",
-      "acceptedAnswer": {
-        "text": "Paste your raw notes or transcript into the tool. The AI returns a short summary, the decisions that were actually made, and an action-item list with owners and due dates where stated — plus a follow-up email draft you can send to attendees."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it invent action items that were not discussed?",
-      "acceptedAnswer": {
-        "text": "No. The tool is instructed to use only what is in your notes. When an owner or due date was not stated, it says so instead of guessing — so the action list is one you can trust in a standup."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What kind of notes can I paste?",
-      "acceptedAnswer": {
-        "text": "Anything: a Zoom or Teams transcript, messy bullet notes you typed during the call, or a voice-memo transcription. The messier the input, the more value the structuring adds."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this meeting notes summarizer free?",
-      "acceptedAnswer": {
-        "text": "Yes. 100% free with no accounts, no signup, and no meeting bot to install."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is what I paste kept private?",
-      "acceptedAnswer": {
-        "text": "Your input is sent securely to our AI service to generate the summary and is not stored after the request completes. Do not paste confidential company information, credentials, or personal data."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is this different from a generic summarizer?",
-      "acceptedAnswer": {
-        "text": "A generic summarizer compresses text. This tool is built for meetings specifically: it separates decisions from discussion, extracts action items with owners, flags open questions, and drafts the follow-up email — the four things you actually need after a meeting."
-      }
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/css/consent.css?v=20261014ux">
-<script src="/js/consent.js?v=20261006audit1" defer></script>
-</head>
-
-<body>
-
+  <body>
     <header>
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="nav-logo">
-                    <a href="/" style="display: flex; align-items: center; text-decoration: none;">
-                        <img src="/mascot-icon.webp" alt="" aria-hidden="true" width="32" height="32" class="logo">
-                        <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--text); margin-left: 10px;">CyberScryb</span>
-                    </a>
-                </div>
-                                                <ul class="nav-menu">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/tools/" class="active">Tools</a></li>
-                    <li><a href="/guides/">Guides</a></li>
-                    <li><a href="/blog/">Blog</a></li>
-                    <li><a href="/about/">About</a></li>
-                </ul>
-                <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-            </div>
-        </nav>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
     </header>
 
-    <nav aria-label="Breadcrumb" style="max-width:1200px; margin:1rem auto 0; padding:0 1.5rem; font-size:0.85rem; color:var(--text-faint); display:flex; align-items:center; gap:8px;">
-        <a href="/" style="color: var(--text-muted); text-decoration:none;">Home</a>
-        <span style="color:var(--border-strong); margin:0 4px;">&rsaquo;</span>
-        <a href="/tools/" style="color: var(--text-muted); text-decoration:none;">Tools</a>
-        <span style="color:var(--border-strong); margin:0 4px;">&rsaquo;</span>
-        <span style="color: var(--primary);">Meeting Notes Summarizer</span>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">Meeting Notes Summarizer</span>
     </nav>
 
     <main>
-        <section class="hero" style="min-height: 40vh; padding-top: 80px;">
-            <div class="hero-container">
-                <div class="badge" style="background: rgba(220,38,38, 0.1); color: var(--primary-soft); padding: 5px 10px; border-radius: 4px; display: inline-block; margin-bottom: 1rem; border: 1px solid rgba(220,38,38, 0.3);">AI-Powered
-                </div>
-                <h1 class="hero-title" style="font-size: 2.5rem;">AI <span style="color: var(--primary);">Meeting Notes</span> Summarizer</h1>
-                <p class="hero-subtitle">Paste the mess. Get the meeting back: summary, decisions, action items with owners, and a follow-up email draft.</p>
-            </div>
-        </section>
-
-        <section class="tool-content" style="padding: 2rem 0;">
-            <div class="container">
-                <div class="humanizer-container" style="background: transparent; box-shadow: none;">
-                    <div class="panel input-panel" style="background: var(--card); border: 1px solid var(--border);">
-                        <div class="panel-header">
-                            <h2 style="font-size: 1.5rem; margin: 0;">Raw Notes
-                            </h2>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <button id="sample-btn" type="button" class="icon-btn" title="Load realistic sample notes" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding: 4px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 500;">Try Sample</button>
-                                <span class="step-badge" style="background: var(--primary); color: #000;">Step 1</span>
-                            </div>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="meeting-title" style="color: var(--text-muted);">Meeting Title (optional)</label>
-                            <input id="meeting-title" type="text" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-size:0.9rem;" placeholder="e.g. Q4 planning sync">
-                        </div>
-
-                        <div class="input-group">
-                            <label for="tool-input" style="color: var(--text-muted);">Notes or Transcript <span class="cs-req" aria-hidden="true">*</span></label>
-                            <textarea id="tool-input" aria-required="true" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); height:180px;" placeholder="Paste your transcript, bullet notes, or voice-memo transcription. Messy is fine."></textarea>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="notes-detail" style="color: var(--text-muted);">Detail Level <span class="cs-optional">(optional)</span></label>
-                            <select id="notes-detail" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.9rem;">
-                                <option value="Concise: tight summary, decisions, and action items only" selected>Concise</option>
-                                <option value="Detailed: fuller summary with key discussion points, decisions, action items, open questions, and a follow-up email draft">Detailed (with follow-up email draft)</option>
-                            </select>
-                        </div>
-                        <button id="generate-btn" class="primary-btn" style="background: #ef4444; border: none; color: #000; font-family: var(--font-brand), Georgia, serif; font-weight: 600;">
-                            <span class="btn-text">Summarize My Meeting</span>
-                            <span class="btn-icon">&rarr;</span>
-                        </button>
-                    </div>
-
-                    <div class="panel output-panel" style="background: var(--card); border: 1px solid var(--border);">
-                        <div class="panel-header">
-                            <h2 style="font-size: 1.5rem; margin: 0;">Meeting Recap
-                            </h2>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <span id="usage-counter" style="font-size:0.7rem; color: var(--text-muted); font-family:'JetBrains Mono',monospace;"></span>
-                                <button id="copy-btn" class="icon-btn" title="Copy to Clipboard" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">Copy</button>
-                                <button id="share-btn" class="icon-btn" title="Share result" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">Share</button>
-                            </div>
-                        </div>
-                        <div class="output-wrapper">
-                            <div id="output-text" class="output-content" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">
-                                <span class="placeholder" style="color:var(--text-faint);">Your meeting recap will appear here...</span>
-                            </div>
-                            <div id="loading-indicator" class="hidden">
-                                <div class="spinner" style="border-top-color: var(--primary-soft);"></div>
-                                <p style="color: var(--primary);">Summarizing your meeting with Gemini 3.1 Pro...</p>
-                            </div>
-                        </div>
-                        <div class="stats-bar" style="border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-muted);">
-                            <span id="word-count"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">Meetings End. The Work Evaporates.</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">Everyone has lived this: a good meeting, real decisions, clear next steps &mdash; and by Thursday nobody remembers who owned what. The notes sit in a doc nobody reopens. The action items lived in someone's head until they didn't. The cost is not the meeting. It is the re-meeting.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">This tool closes that gap in about ten seconds. Paste whatever you have &mdash; a transcript, bullet notes, a rambling voice memo transcription &mdash; and get back the four things a meeting actually owes you: what it was about, what was decided, who owns what by when, and the follow-up email that makes it all official. No bot joining your calls. No signup. No subscription.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">One rule the tool follows strictly: it only uses what is in your notes. If an owner or deadline was never stated, it says "not stated" instead of inventing one. An action list you can trust beats a polished one you can't.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">How It Works</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 1: Paste your notes.</strong> Transcript, bullets, chaos &mdash; all fine. Add the meeting title if you want it labeled.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 2: Pick your detail level.</strong> Concise for a quick recap, detailed when you need the follow-up email draft too.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 3: Get the recap.</strong> Summary, decisions, action items with owners, open questions.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 4: Send it.</strong> Copy the follow-up into Slack or email before the next meeting starts and watch the re-meeting disappear.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">Real Ways People Use It</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Team standups and syncs:</strong> Turn the weekly call into an action list before anyone closes the tab.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Client calls:</strong> Decisions and commitments, documented while they are fresh, in language you can forward.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Missed meetings:</strong> Paste a colleague's notes and get the recap in seconds instead of a 40-minute recording.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">1:1s:</strong> Keep a running record of what you and your manager actually agreed to.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h3 style="color: var(--primary-soft); margin-bottom:1.5rem;">Frequently Asked Questions</h3>
-                    <details>
-                        <summary>Is what I type private?</summary>
-                        <p>Your input is sent to our AI service to generate your result. No account, no signup, and nothing is linked to your identity. We count anonymous usage per tool for analytics. Your text is never sold.</p>
-                    </details>
-                    <div class="faq-item"><h4>How do I turn meeting notes into action items?</h4><p>Paste your notes or transcript. The AI returns a summary, the decisions made, and action items with owners and due dates where stated, plus a follow-up email draft.</p></div>
-                    <div class="faq-item"><h4>Does it invent action items that were not discussed?</h4><p>No. It uses only what is in your notes, and marks unstated owners or dates as not stated instead of guessing.</p></div>
-                    <div class="faq-item"><h4>What kind of notes can I paste?</h4><p>Anything: transcripts, bullet notes, voice-memo transcriptions. The messier the input, the more the structuring helps.</p></div>
-                    <div class="faq-item"><h4>Is this meeting notes summarizer free?</h4><p>Yes. 100% free with no accounts, no signup, and no meeting bot to install.</p></div>
-                    <div class="faq-item"><h4>Is what I paste kept private?</h4><p>Your input is sent securely to our AI service to generate the summary and is not stored after the request completes. Do not paste confidential company information.</p></div>
-                    <div class="faq-item"><h4>How is this different from a generic summarizer?</h4><p>It separates decisions from discussion, extracts action items with owners, flags open questions, and drafts the follow-up email &mdash; the four things you need after a meeting.</p></div>
-                    <p style="margin-top:1.5rem; color: var(--text-muted);">Want the full playbook? Read our guide: <a href="/guides/how-to-turn-meeting-notes-into-action-items/" style="color: var(--primary-soft);">How to Turn Meeting Notes Into Action Items</a>.</p>
-                </div>
-
-                <div class="related-tools" style="text-align: center; margin-top: 2rem;">
-                    <p>Related: <a href="/tools/summarizer/">AI Summarizer</a> | <a href="/tools/email-writer/">AI Email Writer</a> | <a href="/tools/paraphraser/">AI Paraphraser</a> | <a href="/tools/humanizer/">AI Humanizer</a></p>
-                </div>
-            </div>
-        </section>
-
-
-    <section style="max-width:900px; margin:2rem auto; padding:0 1rem; text-align:center;">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </section>
-
-    <section style="max-width:900px; margin:3rem auto; padding:2rem; background: var(--card); border: 1px solid var(--border); border-radius:12px;">
-        <h3 style="text-align:center; margin-bottom:1.5rem; color: var(--text);">Related Tools You Might Like</h3>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
-            <a href="/tools/summarizer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Summarizer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Compress any long text to its essentials.</span>
-            </a>
-            <a href="/tools/email-writer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Email Writer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Follow-ups that write themselves.</span>
-            </a>
-            <a href="/tools/paraphraser/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Paraphraser</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Rephrase the recap for different audiences.</span>
-            </a>
-            <a href="/tools/humanizer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Humanizer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Make the follow-up sound like you.</span>
-            </a>
+      <section class="hero" style="min-height: 40vh; padding-top: 80px">
+        <div class="hero-container">
+          <div
+            class="badge"
+            style="
+              background: rgba(220, 38, 38, 0.1);
+              color: var(--primary-soft);
+              padding: 5px 10px;
+              border-radius: 4px;
+              display: inline-block;
+              margin-bottom: 1rem;
+              border: 1px solid rgba(220, 38, 38, 0.3);
+            "
+          >
+            AI-Powered
+          </div>
+          <h1 class="hero-title" style="font-size: 2.5rem">
+            AI <span style="color: var(--primary)">Meeting Notes</span> Summarizer
+          </h1>
+          <p class="hero-subtitle">
+            Paste the mess. Get the meeting back: summary, decisions, action items with owners, and
+            a follow-up email draft.
+          </p>
         </div>
-    </section>
+      </section>
 
+      <section class="tool-content" style="padding: 2rem 0">
+        <div class="container">
+          <div class="humanizer-container" style="background: transparent; box-shadow: none">
+            <div
+              class="panel input-panel"
+              style="background: var(--card); border: 1px solid var(--border)"
+            >
+              <div class="panel-header">
+                <h2 style="font-size: 1.5rem; margin: 0">Raw Notes</h2>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <button
+                    id="sample-btn"
+                    type="button"
+                    class="icon-btn"
+                    title="Load realistic sample notes"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                      padding: 4px 10px;
+                      font-size: 0.8rem;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-weight: 500;
+                    "
+                  >
+                    Try Sample
+                  </button>
+                  <span class="step-badge" style="background: var(--primary); color: #000"
+                    >Step 1</span
+                  >
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="meeting-title" style="color: var(--text-muted)"
+                  >Meeting Title (optional)</label
+                >
+                <input
+                  id="meeting-title"
+                  type="text"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-size: 0.9rem;
+                  "
+                  placeholder="e.g. Q4 planning sync"
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="tool-input" style="color: var(--text-muted)"
+                  >Notes or Transcript <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  aria-required="true"
+                  style="
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    height: 180px;
+                  "
+                  placeholder="Paste your transcript, bullet notes, or voice-memo transcription. Messy is fine."
+                ></textarea>
+              </div>
+
+              <div class="input-group">
+                <label for="notes-detail" style="color: var(--text-muted)"
+                  >Detail Level <span class="cs-optional">(optional)</span></label
+                >
+                <select
+                  id="notes-detail"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 0.9rem;
+                  "
+                >
+                  <option value="Concise: tight summary, decisions, and action items only" selected>
+                    Concise
+                  </option>
+                  <option
+                    value="Detailed: fuller summary with key discussion points, decisions, action items, open questions, and a follow-up email draft"
+                  >
+                    Detailed (with follow-up email draft)
+                  </option>
+                </select>
+              </div>
+              <button
+                id="generate-btn"
+                class="primary-btn"
+                style="
+                  background: #ef4444;
+                  border: none;
+                  color: #000;
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 600;
+                "
+              >
+                <span class="btn-text">Summarize My Meeting</span>
+                <span class="btn-icon">&rarr;</span>
+              </button>
+            </div>
+
+            <div
+              class="panel output-panel"
+              style="background: var(--card); border: 1px solid var(--border)"
+            >
+              <div class="panel-header">
+                <h2 style="font-size: 1.5rem; margin: 0">Meeting Recap</h2>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <span
+                    id="usage-counter"
+                    style="
+                      font-size: 0.7rem;
+                      color: var(--text-muted);
+                      font-family: 'JetBrains Mono', monospace;
+                    "
+                  ></span>
+                  <button
+                    id="copy-btn"
+                    class="icon-btn"
+                    title="Copy to Clipboard"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                    "
+                  >
+                    Copy
+                  </button>
+                  <button
+                    id="share-btn"
+                    class="icon-btn"
+                    title="Share result"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                    "
+                  >
+                    Share
+                  </button>
+                </div>
+              </div>
+              <div class="output-wrapper">
+                <div
+                  id="output-text"
+                  class="output-content"
+                  style="
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                  "
+                >
+                  <span class="placeholder" style="color: var(--text-faint)"
+                    >Your meeting recap will appear here...</span
+                  >
+                </div>
+                <div id="loading-indicator" class="hidden">
+                  <div class="spinner" style="border-top-color: var(--primary-soft)"></div>
+                  <p style="color: var(--primary)">
+                    Summarizing your meeting with Gemini 3.1 Pro...
+                  </p>
+                </div>
+              </div>
+              <div
+                class="stats-bar"
+                style="border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted)"
+              >
+                <span id="word-count"></span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Meetings End. The Work Evaporates.
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              Everyone has lived this: a good meeting, real decisions, clear next steps &mdash; and
+              by Thursday nobody remembers who owned what. The notes sit in a doc nobody reopens.
+              The action items lived in someone's head until they didn't. The cost is not the
+              meeting. It is the re-meeting.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              This tool closes that gap in about ten seconds. Paste whatever you have &mdash; a
+              transcript, bullet notes, a rambling voice memo transcription &mdash; and get back the
+              four things a meeting actually owes you: what it was about, what was decided, who owns
+              what by when, and the follow-up email that makes it all official. No bot joining your
+              calls. No signup. No subscription.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              One rule the tool follows strictly: it only uses what is in your notes. If an owner or
+              deadline was never stated, it says "not stated" instead of inventing one. An action
+              list you can trust beats a polished one you can't.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              Who it is for: team leads running the weekly sync, project managers herding decisions
+              across five calls a week, freelancers who need client commitments in writing, and
+              anyone who has left a meeting thinking, "wait, who was supposed to do that?" If your
+              notes are a mess, that is the point &mdash; the tool does its best work on messy
+              input.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              What a Good Recap Contains
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">A short summary:</strong> what the meeting was
+              actually about, in a few sentences &mdash; not a play-by-play of everything said.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">The decisions:</strong> what was agreed, stated
+              plainly, separated from the discussion that led there. A decision buried in a
+              paragraph is a decision that gets re-litigated next week.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Action items with owners:</strong> each task
+              attached to a name and a due date where one was stated. An ownerless action item is a
+              wish, not a task.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Open questions and the follow-up email:</strong>
+              what is still undecided, and a draft you can send to attendees so the record exists
+              outside your notes.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              What to Paste (and What to Leave Out)
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Best input:</strong> a transcript with speaker
+              names, or bullet notes that name people when tasks come up. The tool can only attach
+              an owner it can see, so "Sarah will send the draft by Friday" beats "someone will send
+              the draft."
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Messy is fine:</strong> half-sentences, typos,
+              interruptions, tangents. The structuring is the whole job &mdash; clean notes barely
+              need a tool.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Leave out:</strong> passwords, credentials, and
+              confidential company information. Your input is sent to our AI service to generate the
+              summary and is not stored after the request completes, but a recap is a document that
+              gets forwarded &mdash; keep anything you would not want forwarded out of the input in
+              the first place.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              How It Works
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 1: Paste your notes.</strong> Transcript,
+              bullets, chaos &mdash; all fine. Add the meeting title if you want it labeled.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 2: Pick your detail level.</strong> Concise
+              for a quick recap, detailed when you need the follow-up email draft too.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 3: Get the recap.</strong> Summary, decisions,
+              action items with owners, open questions.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 4: Send it.</strong> Copy the follow-up into
+              Slack or email before the next meeting starts and watch the re-meeting disappear.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Real Ways People Use It
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Team standups and syncs:</strong> Turn the weekly
+              call into an action list before anyone closes the tab.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Client calls:</strong> Decisions and commitments,
+              documented while they are fresh, in language you can forward.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Missed meetings:</strong> Paste a colleague's notes
+              and get the recap in seconds instead of a 40-minute recording.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">1:1s:</strong> Keep a running record of what you
+              and your manager actually agreed to.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Sales and discovery calls:</strong> What the
+              prospect asked for, what you promised, and by when &mdash; in writing before the next
+              call, when it still counts.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Sprint retros and post-mortems:</strong> Separate
+              what went wrong from what you decided to change, so the same retro does not happen
+              twice.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h3 style="color: var(--primary-soft); margin-bottom: 1.5rem">
+              Frequently Asked Questions
+            </h3>
+            <div class="faq-item">
+              <h4>How do I turn meeting notes into action items?</h4>
+              <p>
+                Paste your raw notes or transcript into the tool. The AI returns a short summary,
+                the decisions that were actually made, and an action-item list with owners and due
+                dates where stated — plus a follow-up email draft you can send to attendees.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Does it invent action items that were not discussed?</h4>
+              <p>
+                No. The tool is instructed to use only what is in your notes. When an owner or due
+                date was not stated, it says so instead of guessing — so the action list is one you
+                can trust in a standup.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>What kind of notes can I paste?</h4>
+              <p>
+                Anything: a Zoom or Teams transcript, messy bullet notes you typed during the call,
+                or a voice-memo transcription. The messier the input, the more value the structuring
+                adds.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Is this meeting notes summarizer free?</h4>
+              <p>Yes. 100% free with no accounts, no signup, and no meeting bot to install.</p>
+            </div>
+            <div class="faq-item">
+              <h4>Is what I paste kept private?</h4>
+              <p>
+                Your input is sent securely to our AI service to generate the summary and is not
+                stored after the request completes. Do not paste confidential company information,
+                credentials, or personal data.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>How is this different from a generic summarizer?</h4>
+              <p>
+                A generic summarizer compresses text. This tool is built for meetings specifically:
+                it separates decisions from discussion, extracts action items with owners, flags
+                open questions, and drafts the follow-up email — the four things you actually need
+                after a meeting.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Is what I type private?</h4>
+              <p>
+                Your input is sent to our AI service to generate your result. No account, no signup,
+                and nothing is linked to your identity. We count anonymous usage per tool for
+                analytics. Your text is never sold.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Can it summarize a Zoom or Teams transcript?</h4>
+              <p>
+                Yes. Paste the full transcript and the tool pulls out the summary, the decisions,
+                and the action items with owners — the same as typed notes. Long transcripts work
+                best when they include who said what, so owners can be matched to names.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>What should I do with the recap once I have it?</h4>
+              <p>
+                Send the follow-up email draft to attendees the same day, while the decisions are
+                fresh. Save the recap where the team will actually find it — the project doc, the
+                ticket, or the shared drive — and carry any open questions into the next meeting's
+                agenda.
+              </p>
+            </div>
+            <p style="margin-top: 1.5rem; color: var(--text-muted)">
+              Want the full playbook? Read our guide:
+              <a
+                href="/guides/how-to-turn-meeting-notes-into-action-items/"
+                style="color: var(--primary-soft)"
+                >How to Turn Meeting Notes Into Action Items</a
+              >.
+            </p>
+          </div>
+
+          <div class="related-tools" style="text-align: center; margin-top: 2rem">
+            <p>
+              Related: <a href="/tools/summarizer/">AI Summarizer</a> |
+              <a href="/tools/email-writer/">AI Email Writer</a> |
+              <a href="/tools/paraphraser/">AI Paraphraser</a> |
+              <a href="/tools/humanizer/">AI Humanizer</a> |
+              <a href="/tools/word-counter/">Word Counter</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+
+      <section
+        style="
+          max-width: 900px;
+          margin: 3rem auto;
+          padding: 2rem;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+        "
+      >
+        <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text)">
+          Related Tools You Might Like
+        </h3>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+          "
+        >
+          <a
+            href="/tools/summarizer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Summarizer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Compress any long text to its essentials.</span
+            >
+          </a>
+          <a
+            href="/tools/email-writer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Email Writer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Follow-ups that write themselves.</span
+            >
+          </a>
+          <a
+            href="/tools/paraphraser/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Paraphraser</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Rephrase the recap for different audiences.</span
+            >
+          </a>
+          <a
+            href="/tools/word-counter/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >Word Counter</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Check the length of long transcripts before you paste.</span
+            >
+          </a>
+        </div>
+      </section>
     </main>
-<footer>
-        <div class="footer-container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1rem; color: var(--text);">CyberScryb</span>
-                    <p>Free browser tools and AI writers for freelancers and builders.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="/tools/">Tools</a>
-                    <a href="/blog/">Blog</a>
-                    <a href="/about/">About</a>
-                    <a href="/privacy/">Privacy Policy</a>
-                    <a href="/terms/">Terms of Service</a>
-                    <a href="/disclosure/">Affiliate Disclosure</a>
-                    <a href="/guides/">Guides</a>
-                    <a href="/contact/">Contact</a>
-                    <a href="https://ko-fi.com/cyberscryb" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">Support</a>
-                                    <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener">Photo Identifier</a>
-</div>
-            </div>
-            <div class="footer-bottom"><p>&copy; 2026 CyberScryb. All rights reserved.</p></div>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Free browser tools and AI writers for freelancers and builders.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/tools/">Tools</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+          </div>
         </div>
+        <div class="footer-bottom"><p>&copy; 2026 CyberScryb. All rights reserved.</p></div>
+      </div>
     </footer>
 
-
-    <section style="max-width:900px; margin:1rem auto; padding:0 1rem; text-align:center;">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+      <ins
+        class="adsbygoogle"
+        style="display: block"
+        data-ad-client="ca-pub-5721233331247292"
+        data-ad-slot="9198647442"
+        data-ad-format="rectangle"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </section>
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "CyberScryb AI Meeting Notes Summarizer",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CyberScryb AI Meeting Notes Summarizer",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
     </script>
 
     <script src="/js/script.js?v=20261014ux"></script>
     <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
     <script src="/tools/meeting-notes-summarizer/meeting-notes-summarizer.js"></script>
     <script src="/tools/shared/affiliate-panel.js?v=20261006audit1"></script>
-
-</body>
-
+  </body>
 </html>
