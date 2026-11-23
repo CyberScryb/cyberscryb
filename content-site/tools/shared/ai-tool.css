@@ -1,7 +1,11 @@
 /* Shared AI Tool Styles — used by summarizer, email-writer, bio-generator, code-explainer, product-description */
 /* Digital Obsidian: panels/inputs/outputs use the dark theme tokens. */
 :root {
-  --bg-panel: rgba(255, 252, 247, 0.94);
+  /* Dark token, not the old near-white linen value: --bg-panel feeds panels
+     whose text is var(--text) #fafafa, and #fafafa on rgba(255,252,247,.94)
+     measured 1.01:1. The light value had no live consumer, so this changes
+     nothing visually; it removes the landmine for the next panel that uses it. */
+  --bg-panel: var(--bg-elevated, #121215);
   --border-highlight: rgba(220, 38, 38, 0.4);
 }
 
