@@ -689,6 +689,21 @@ header {
   justify-content: center;
 }
 
+/* Long catalog grids: defer off-screen card rendering. content-visibility
+   went Baseline across engines Sep 2025 (Chrome for Developers, "Defer
+   rendering heavy content", 2026): the browser skips layout/paint for
+   below-fold cards while keeping them in the DOM, find-in-page, and the
+   accessibility tree. contain-intrinsic-size `auto` remembers each card's
+   real height after its first render so the scrollbar stays stable; 180px
+   is the placeholder estimate for a catalog card (tag + title + short
+   desc). Above-fold cards render immediately; browsers without support
+   ignore both declarations. Scoped to grid children only, never to
+   above-fold heroes or single cards. */
+.posts-grid > .blog-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
 .badge-pill,
 .tool-badge {
   display: inline-block;
