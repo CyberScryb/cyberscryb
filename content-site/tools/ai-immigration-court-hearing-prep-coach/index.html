@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      AI Immigration Court Hearing Prep Coach &mdash; Free Hearing Prep Tool | CyberScryb
+    </title>
+    <meta
+      name="description"
+      content="Free AI coach for your immigration court hearing: a hearing strategy from your facts, a full prep packet (evidence checklist, timeline, opening statement, mock Q&A), and a mock hearing with an AI immigration judge. Not legal advice."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://cyberscryb.com/tools/ai-immigration-court-hearing-prep-coach/"
+    />
+    <meta
+      property="og:title"
+      content="AI Immigration Court Hearing Prep Coach — Free Hearing Prep Tool | CyberScryb"
+    />
+    <meta
+      property="og:description"
+      content="Free AI coach for immigration court hearings: hearing strategy, a full prep packet, and a mock hearing with an AI immigration judge. Not legal advice."
+    />
+    <meta
+      property="og:url"
+      content="https://cyberscryb.com/tools/ai-immigration-court-hearing-prep-coach/"
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Immigration Court Hearing Prep Coach — Free Hearing Prep Tool | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Free AI coach for immigration court hearings: hearing strategy, a full prep packet, and a mock hearing with an AI immigration judge. Not legal advice."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+      .pill-group input[type='radio'] {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s,
+          color 0.15s;
+        user-select: none;
+      }
+      .pill:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .pill-group input:checked + .pill {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--text);
+        box-shadow: 0 0 0 1px #ef4444 inset;
+      }
+      .pill-group input:focus-visible + .pill {
+        outline: 2px solid #f87171;
+        outline-offset: 2px;
+      }
+      .hist-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hist-item {
+        width: 100%;
+        text-align: left;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .hist-item:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .hist-item strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.82rem;
+      }
+      .hist-del {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+      .hist-del:hover {
+        color: #f87171;
+      }
+      .not-lawyer {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        max-width: 42rem;
+      }
+      .not-lawyer strong {
+        color: #f87171;
+      }
+      .deadline-box {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--text);
+      }
+      .deadline-box strong {
+        color: #f87171;
+      }
+      .draft-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .draft-row .lt-input {
+        flex: 1;
+      }
+      .ev-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        align-items: center;
+      }
+      .ev-row .lt-input {
+        flex: 1;
+      }
+      .ev-del {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .ev-del:hover {
+        border-color: #dc2626;
+        color: #f87171;
+      }
+      .mock-transcript {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        max-height: 340px;
+        overflow-y: auto;
+        margin-bottom: 0.75rem;
+      }
+      .mock-bubble {
+        padding: 0.6rem 0.85rem;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+      .mock-bubble.ij {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: var(--text);
+      }
+      .mock-bubble.ij strong {
+        color: #f87171;
+      }
+      .mock-bubble.user {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        align-self: flex-end;
+        max-width: 92%;
+      }
+      .mock-bubble.user strong {
+        color: var(--text);
+      }
+      .mock-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.6rem;
+        font-size: 0.78rem;
+        color: var(--text-faint);
+      }
+      select.lt-input {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+          calc(100% - 20px) 50%,
+          calc(100% - 15px) 50%;
+        background-size:
+          5px 5px,
+          5px 5px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <style media="print">
+      * {
+        visibility: hidden !important;
+      }
+      #output-text,
+      #output-text * {
+        visibility: visible !important;
+      }
+      #output-text {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        font-family: Georgia, serif;
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+        padding: 0.85in;
+        box-sizing: border-box;
+        white-space: pre-wrap;
+        border: none !important;
+        min-height: auto !important;
+      }
+      .lt-sticky-gen,
+      nav,
+      header,
+      footer,
+      .lt-toolbar,
+      .email-gate {
+        display: none !important;
+      }
+    </style>
+    <script>
+      function printLetter() {
+        var out = document.getElementById('output-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Generate a packet first, then print');
+          else alert('Generate a packet first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Immigration Court Hearing Prep Coach",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-immigration-court-hearing-prep-coach/",
+        "description": "Free AI coach for immigration court hearings: hearing strategy, a full prep packet, and a mock hearing with an AI immigration judge. Not legal advice."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens at an immigration court hearing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An immigration court hearing takes place before an immigration judge. A government attorney is usually present for the Department of Homeland Security. You testify under oath, the judge asks questions, your attorney can question you and any witnesses, and the government attorney can cross-examine you. An interpreter is provided if you need one. The judge may decide at the end of the hearing or send a written decision later. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a master calendar hearing and an individual hearing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A master calendar hearing is usually short. The judge checks that you understand the charges in your Notice to Appear, asks whether you admit or deny them, and sets dates for filings and for your individual hearing. An individual hearing, also called a merits hearing, is the longer hearing where you present your case for relief: your testimony, your witnesses, and your evidence. Enter your hearing type above and the tool builds your prep around the right one. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What relief can I ask for at my hearing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common forms of relief include asylum, withholding of removal, protection under the Convention Against Torture, cancellation of removal, and adjustment of status. Which ones fit your case depends on your facts, your immigration history, and the charges in your Notice to Appear. Pick the relief you are seeking above, or pick not sure yet, and review the choice with an immigration attorney before your hearing. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a Notice to Appear and what should I check on it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Notice to Appear, or NTA, is the document that starts your immigration court case. It lists the charges against you, the factual allegations, your hearing date and court location, and your A-number. Check that your name, A-number, address, and hearing date are correct, and read the charges carefully, because everything at the hearing starts from that document. Enter your NTA details above and the tool works from them. If anything on your NTA looks wrong, tell your attorney right away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What evidence should I bring to my hearing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bring originals plus copies for the judge and the government attorney: your identity documents, your Notice to Appear and any prior applications, declarations from you and your witnesses, country conditions reports for your home country, medical records if they support your claim, and proof of your life in the United States such as work records, tax filings, and school or church records. Enter your hearing date above and the tool works out the filing reference date. Deadlines vary by court, so verify the exact filing deadline with your attorney or the court. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What will the immigration judge ask me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Expect questions about how and when you entered the United States, what happened to you in your home country, why you fear returning, what has changed since you left, your family and work in the United States, and anything that does not match your written application. Answer in plain, concrete terms: what happened, when, who was involved, and what you did next. If you do not remember something, say so. The mock hearing room above lets you rehearse these questions before the real hearing. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I miss my immigration court hearing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Missing a hearing is serious. The judge can order you removed in your absence, which is called an in absentia order. If you cannot attend, contact your attorney and the court as early as possible, before the hearing date, and ask what to file. If an emergency made you miss it, contact your attorney and the court right away. Do not assume a missed hearing will be rescheduled on its own. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I bring an attorney, a witness, or an interpreter to my hearing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can bring an immigration attorney or an accredited representative, and witnesses who know your story firsthand, such as family members or people who saw what happened to you. The court provides an interpreter if you need one; tell the court ahead of time which language you need. Tell witnesses to stick to what they personally saw and heard. If you do not have an attorney yet, look for a low-cost legal aid organization or an immigration attorney before your hearing date. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this legal advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool prepares you for a hearing from the facts you enter: strategy, a prep packet, and mock practice. It does not assess your case, predict the outcome, or state immigration law. For a close case or if anything sensitive comes up, review with an immigration attorney or an accredited representative before the hearing."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to prepare for an immigration court hearing with this tool",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter your hearing facts",
+            "text": "Your hearing type and relief ground, Notice to Appear details, hearing date and court, immigration history, relief story, life in the United States, and the evidence you have."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Generate your hearing strategy and packet",
+            "text": "Get the hearing strategy first, then the full prep packet: evidence checklist, immigration and case timeline, opening statement draft, and a mock Q&A set."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Practice the mock hearing",
+            "text": "Rehearse with the AI as the immigration judge: one question at a time, a short note on each answer, up to 8 exchanges."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI Immigration Court Hearing Prep Coach</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI life tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI immigration court hearing <span style="color: var(--primary)">prep coach</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            You have a hearing before an immigration judge and a Notice to Appear to answer. Enter
+            your facts once and get a hearing strategy that spots the questions the judge must
+            decide, a full prep packet with an evidence checklist and opening statement, and a mock
+            hearing so you rehearse the questions before they count.
+          </p>
+          <div class="not-lawyer">
+            <strong>Not legal advice.</strong> This is a hearing-preparation tool, not legal advice.
+            It builds strategy, a prep packet, and mock practice from the facts you enter. It does
+            not tell you whether your case will succeed, what relief you qualify for, or what the
+            law requires. Have an immigration attorney or an accredited representative review your
+            case before the hearing.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Hearing strategy from your facts</span>
+          <span><i></i> Full prep packet artifact</span>
+          <span><i></i> Mock hearing with an AI immigration judge</span>
+          <span><i></i> Prep sessions save on this device</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>Enter your hearing facts</strong
+            ><span
+              >Your hearing type and relief ground, Notice to Appear details, hearing date and
+              court, immigration history, relief story, life in the United States, and the evidence
+              you have.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Generate strategy &amp; packet</strong
+            ><span
+              >Get the hearing strategy first, then the full prep packet: evidence checklist,
+              immigration and case timeline, opening statement draft, and a mock Q&amp;A set.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Practice the mock hearing</strong
+            ><span
+              >Rehearse with the AI as the immigration judge: one question at a time, a short note
+              on each answer, up to 8 exchanges.</span
+            >
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; Intake</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Strategy &amp; packet</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Mock hearing</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Build your hearing case</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Coaching mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button
+                  type="button"
+                  class="lt-chip"
+                  data-mode="hearing-strategy"
+                  aria-pressed="false"
+                >
+                  Hearing strategy
+                </button>
+                <button type="button" class="lt-chip" data-mode="prep-packet" aria-pressed="false">
+                  Prep packet
+                </button>
+                <button type="button" class="lt-chip" data-mode="mock-hearing" aria-pressed="false">
+                  Mock hearing
+                </button>
+              </div>
+              <input type="hidden" id="mode-value" value="hearing-strategy" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Hearing strategy mode</strong>Issue-spotting from your facts: the questions
+                the immigration judge must decide, your strongest points, and the weak spots to
+                prepare for. Run this first; the prep packet reuses it.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top">
+                  <span>Brief strength</span><span id="lt-ready-pct">0%</span>
+                </div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">
+                  Pick your hearing type and relief ground, then add the charges in your Notice to
+                  Appear and your relief story.
+                </p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="full_name"
+                    >Your name <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="full_name"
+                    type="text"
+                    placeholder="e.g. Jordan Lee"
+                    data-label="Your name"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="respondent_state"
+                    >State <span class="cs-req" aria-hidden="true">*</span></label
+                  ><select
+                    class="lt-input"
+                    id="respondent_state"
+                    data-label="State"
+                    aria-required="true"
+                  >
+                    <option value="">Select your state</option>
+                    <option>Alabama</option>
+                    <option>Alaska</option>
+                    <option>Arizona</option>
+                    <option>Arkansas</option>
+                    <option>California</option>
+                    <option>Colorado</option>
+                    <option>Connecticut</option>
+                    <option>Delaware</option>
+                    <option>Florida</option>
+                    <option>Georgia</option>
+                    <option>Hawaii</option>
+                    <option>Idaho</option>
+                    <option>Illinois</option>
+                    <option>Indiana</option>
+                    <option>Iowa</option>
+                    <option>Kansas</option>
+                    <option>Kentucky</option>
+                    <option>Louisiana</option>
+                    <option>Maine</option>
+                    <option>Maryland</option>
+                    <option>Massachusetts</option>
+                    <option>Michigan</option>
+                    <option>Minnesota</option>
+                    <option>Mississippi</option>
+                    <option>Missouri</option>
+                    <option>Montana</option>
+                    <option>Nebraska</option>
+                    <option>Nevada</option>
+                    <option>New Hampshire</option>
+                    <option>New Jersey</option>
+                    <option>New Mexico</option>
+                    <option>New York</option>
+                    <option>North Carolina</option>
+                    <option>North Dakota</option>
+                    <option>Ohio</option>
+                    <option>Oklahoma</option>
+                    <option>Oregon</option>
+                    <option>Pennsylvania</option>
+                    <option>Rhode Island</option>
+                    <option>South Carolina</option>
+                    <option>South Dakota</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Utah</option>
+                    <option>Vermont</option>
+                    <option>Virginia</option>
+                    <option>Washington</option>
+                    <option>West Virginia</option>
+                    <option>Wisconsin</option>
+                    <option>Wyoming</option>
+                  </select>
+                </div>
+              </div>
+              <div class="lt-row">
+                <div class="lt-field">
+                  <label class="lt-label" for="nta_date"
+                    >Notice to Appear date <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="nta_date"
+                    type="date"
+                    data-label="Notice to Appear date"
+                    style="color-scheme: dark"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="hearing_date"
+                    >Hearing date <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="hearing_date"
+                    type="date"
+                    data-label="Immigration court hearing date"
+                    style="color-scheme: dark"
+                  />
+                </div>
+              </div>
+              <div class="lt-row">
+                <div class="lt-field">
+                  <label class="lt-label" for="a_number"
+                    >A-number <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="a_number"
+                    type="text"
+                    placeholder="e.g. from your Notice to Appear"
+                    data-label="A-number"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="court_location"
+                    >Immigration court <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="court_location"
+                    type="text"
+                    placeholder="e.g. Seattle Immigration Court"
+                    data-label="Immigration court"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="lt-row">
+                <div class="lt-field">
+                  <label class="lt-label" for="attorney_name"
+                    >Your attorney or representative
+                    <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="attorney_name"
+                    type="text"
+                    placeholder="e.g. your immigration attorney or legal aid organization"
+                    data-label="Attorney or representative"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="interpreter_language"
+                    >Interpreter language needed <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="interpreter_language"
+                    type="text"
+                    placeholder="e.g. Spanish"
+                    data-label="Interpreter language needed"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="deadline-box" id="deadline-box" aria-live="polite">
+                <strong>Hearing deadlines:</strong> enter your hearing date to see how many days you
+                have left and the filing reference date 15 days before the hearing, and enter your
+                Notice to Appear date to see how long your case has been pending. Calendar math from
+                dates you entered. Deadlines are general reference information and vary by court;
+                verify the exact filing deadline and the reschedule process with your attorney or
+                the court before you file anything.
+              </div>
+              <input
+                type="hidden"
+                id="deadline_math"
+                data-label="Computed hearing countdown, 15-day filing reference date, and days since Notice to Appear (calendar math from your dates)"
+              />
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label" id="hearing-type-label"
+                  >What kind of hearing is it
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="hearing-type-label">
+                  <input
+                    type="radio"
+                    id="ht_master"
+                    name="hearing_type"
+                    value="Master calendar hearing"
+                  /><label class="pill" for="ht_master">Master calendar</label>
+                  <input
+                    type="radio"
+                    id="ht_individual"
+                    name="hearing_type"
+                    value="Individual (merits) hearing"
+                  /><label class="pill" for="ht_individual">Individual (merits)</label>
+                  <input type="radio" id="ht_bond" name="hearing_type" value="Bond hearing" /><label
+                    class="pill"
+                    for="ht_bond"
+                    >Bond hearing</label
+                  >
+                  <input
+                    type="radio"
+                    id="ht_other"
+                    name="hearing_type"
+                    value="Other hearing as scheduled"
+                  /><label class="pill" for="ht_other">Other / as scheduled</label>
+                </div>
+                <input
+                  type="hidden"
+                  id="hearing_type"
+                  data-label="Hearing type"
+                  aria-required="true"
+                />
+                <p class="lt-hint">
+                  Master calendar is usually short: the judge checks the charges and sets dates.
+                  Individual (merits) is the longer hearing where you present your case for relief.
+                  A bond hearing is about release from detention. Check your hearing notice if you
+                  are not sure.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="relief-label"
+                  >What relief are you seeking
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="relief-label">
+                  <input type="radio" id="rg_asylum" name="relief_ground" value="Asylum" /><label
+                    class="pill"
+                    for="rg_asylum"
+                    >Asylum</label
+                  >
+                  <input
+                    type="radio"
+                    id="rg_withholding"
+                    name="relief_ground"
+                    value="Withholding of removal"
+                  /><label class="pill" for="rg_withholding">Withholding of removal</label>
+                  <input
+                    type="radio"
+                    id="rg_cat"
+                    name="relief_ground"
+                    value="Protection under the Convention Against Torture (CAT)"
+                  /><label class="pill" for="rg_cat">CAT protection</label>
+                  <input
+                    type="radio"
+                    id="rg_cancellation"
+                    name="relief_ground"
+                    value="Cancellation of removal"
+                  /><label class="pill" for="rg_cancellation">Cancellation of removal</label>
+                  <input
+                    type="radio"
+                    id="rg_adjustment"
+                    name="relief_ground"
+                    value="Adjustment of status"
+                  /><label class="pill" for="rg_adjustment">Adjustment of status</label>
+                  <input
+                    type="radio"
+                    id="rg_other"
+                    name="relief_ground"
+                    value="TPS or other protection"
+                  /><label class="pill" for="rg_other">TPS / other</label>
+                  <input
+                    type="radio"
+                    id="rg_unsure"
+                    name="relief_ground"
+                    value="Not sure yet (ask my attorney)"
+                  /><label class="pill" for="rg_unsure">Not sure yet</label>
+                </div>
+                <input
+                  type="hidden"
+                  id="relief_ground"
+                  data-label="Relief sought"
+                  aria-required="true"
+                />
+                <p class="lt-hint">
+                  Which relief fits your case depends on your facts and the charges in your Notice
+                  to Appear. If you are not sure, pick not sure yet and review the choice with an
+                  immigration attorney before the hearing.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="format-label"
+                  >How will your hearing be held <span class="cs-optional">(optional)</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="format-label">
+                  <input
+                    type="radio"
+                    id="fm_person"
+                    name="hearing_format"
+                    value="In person at immigration court"
+                  /><label class="pill" for="fm_person">In person</label>
+                  <input
+                    type="radio"
+                    id="fm_video"
+                    name="hearing_format"
+                    value="Video or telephonic hearing"
+                  /><label class="pill" for="fm_video">Video / phone</label>
+                  <input
+                    type="radio"
+                    id="fm_unsure"
+                    name="hearing_format"
+                    value="Not scheduled yet"
+                  /><label class="pill" for="fm_unsure">Not scheduled yet</label>
+                </div>
+                <input type="hidden" id="hearing_format" data-label="Hearing format" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="nta_charges"
+                  >Charges and allegations in your Notice to Appear
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="nta_charges"
+                  class="lt-area"
+                  data-label="Charges and allegations in Notice to Appear"
+                  aria-required="true"
+                  placeholder="Example: The NTA says I entered without inspection in March 2023 and charges me as present without admission. It lists my hearing at the Seattle Immigration Court."
+                ></textarea>
+                <p class="lt-hint">
+                  Copy the charges and factual allegations from your Notice to Appear, in your own
+                  words. Everything at the hearing starts from that document.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="relief_story"
+                  >Your relief story: what happened and why you fear returning
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="relief_story"
+                  class="lt-area"
+                  data-label="Relief story"
+                  aria-required="true"
+                  placeholder="Example: In my home country I was threatened twice by the same group after I refused to pay them. They came to my house in January 2024 and told my mother they would return. I left two weeks later. I fear they will find me if I return."
+                ></textarea>
+                <p class="lt-hint">
+                  What happened, when, who was involved, and why you fear returning. Dates and
+                  concrete details matter more than general statements. Only what you write here
+                  goes into the prep.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="immigration_history"
+                  >Your immigration history: entry, status, and prior applications
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="immigration_history"
+                  class="lt-area"
+                  data-label="Immigration history"
+                  placeholder="Example: Entered the United States in March 2023. Filed for asylum in August 2023. No prior removals. No criminal history."
+                ></textarea>
+                <p class="lt-hint">
+                  When and how you entered, what you filed and when, any prior hearings or removals,
+                  and any criminal history. The judge will have this in the file.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="country_conditions"
+                  >Country conditions: what is happening back home
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="country_conditions"
+                  class="lt-area"
+                  data-label="Country conditions"
+                  placeholder="Example: Reports from 2024 and 2025 describe the same group targeting small business owners in my region. A news article from March 2025 describes an attack in my town."
+                ></textarea>
+                <p class="lt-hint">
+                  What reports, news, or human rights sources say about conditions in your home
+                  country, and how they connect to your story. Name the source and the date where
+                  you can.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="us_ties"
+                  >Your life in the United States: family, work, and community
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="us_ties"
+                  class="lt-area"
+                  data-label="Life in the United States"
+                  placeholder="Example: I live with my wife and two children, both born here. I work full time in construction and pay taxes. I attend church every Sunday and volunteer at the food bank."
+                ></textarea>
+                <p class="lt-hint">
+                  Family here, work, taxes, school, church, and community ties. This is what the
+                  judge weighs when relief depends on your life in the United States.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="work_history"
+                  >Work history: jobs, duties, and hours
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="work_history"
+                  class="lt-area"
+                  data-label="Work history"
+                  placeholder="Example: Construction laborer since 2023, 40 hours a week, same employer. Before that I farmed in my home country."
+                ></textarea>
+                <p class="lt-hint">
+                  Your jobs in the United States, what each one involves, and how long you have held
+                  them. The judge asks about work when relief turns on your ties here.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Evidence you have <span class="cs-optional">(optional)</span></label
+                >
+                <div id="evidence-list"></div>
+                <button type="button" class="lt-ghost" id="evidence-add" style="margin-top: 0.5rem">
+                  + Add evidence item
+                </button>
+                <p class="lt-hint">
+                  Identity documents, Notice to Appear, prior applications and receipts, your
+                  declaration, witness declarations, country conditions reports, medical records,
+                  police reports, photos, work records, tax filings, school or church records:
+                  anything that shows what happened and what your life here looks like.
+                </p>
+                <input type="hidden" id="evidence_summary" data-label="Evidence you have" />
+              </div>
+              <input
+                type="hidden"
+                id="hearing_strategy"
+                data-label="Hearing strategy from prior step"
+              />
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input"
+                  >Anything else the judge should know
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  class="lt-area"
+                  placeholder="Example: My witness is my sister, who was there when they came to our house. I need a Spanish interpreter. My attorney is filing a new declaration before the hearing."
+                ></textarea>
+                <p class="lt-hint">
+                  <span id="char-live">0</span> characters &middot; One or two sentences is enough.
+                  Plain facts, in your own words.
+                </p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen">
+                <span class="btn-text">Generate</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="lt-gen-sub">
+                Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot;
+                <span id="lt-save-hint">Autosaves as you type</span>
+              </p>
+              <div class="lt-actions">
+                <button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button>
+              </div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)"
+                  >Not legal advice. This is a hearing-preparation tool for an immigration attorney
+                  or an accredited representative to review with you.</strong
+                >
+                It builds strategy, a prep packet, and mock practice from your facts only. It does
+                not assess whether your case will succeed, what relief you qualify for, or what the
+                law requires. It will not invent facts or cite law. When you generate, your prompt
+                is sent to our AI service to produce the output. An attorney or accredited
+                representative decides what fits your situation before your hearing.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your output</h2>
+                <div class="lt-toolbar">
+                  <span
+                    id="usage-counter"
+                    style="font-size: 0.72rem; color: var(--text-faint)"
+                  ></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>
+                    Download
+                  </button>
+                  <button type="button" class="lt-icon-btn" onclick="printLetter()">
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="lt-loading hidden">
+                  <div class="lt-spin"></div>
+                  <p>Building your prep&hellip;</p>
+                  <small>From your hearing facts, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your strategy and prep packet will appear here.<br /><br />1. Enter your
+                    hearing type, relief ground, and relief story<br />2. Generate the hearing
+                    strategy first<br />3. Then generate the full prep packet</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="lt-card" id="mock-card">
+              <div class="lt-card-h">
+                <h2>Mock hearing room</h2>
+                <span class="lt-draft-badge" id="mock-status">Not started</span>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  The AI plays the immigration judge: one question at a time, a short note on each
+                  answer, up to 8 exchanges. Fill in your intake first so the questions fit your
+                  charges, relief, and story.
+                </p>
+                <div id="mock-transcript" class="mock-transcript" aria-live="polite">
+                  <p class="lt-side-note" id="mock-empty" style="margin: 0">
+                    No mock hearing yet. Press &ldquo;Start mock hearing&rdquo; when your intake is
+                    ready.
+                  </p>
+                </div>
+                <div class="draft-row" style="margin-top: 0">
+                  <button type="button" class="lt-gen" id="mock-start-btn" style="flex: 1">
+                    <span class="btn-text">Start mock hearing</span>
+                  </button>
+                </div>
+                <div id="mock-answer-row" class="draft-row" hidden>
+                  <input
+                    class="lt-input"
+                    id="mock-answer"
+                    type="text"
+                    aria-label="Your answer to the judge's question"
+                    placeholder="Type your answer, then ask the next question"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="mock-next-btn">
+                    Ask next question
+                  </button>
+                </div>
+                <div class="mock-meta">
+                  <span id="mock-count">0 of 8 exchanges</span>
+                  <button type="button" class="lt-ghost" id="mock-end-btn" hidden>
+                    End mock hearing
+                  </button>
+                </div>
+                <div class="draft-row">
+                  <button
+                    type="button"
+                    class="lt-ghost"
+                    id="packet-download-btn"
+                    style="width: 100%"
+                  >
+                    Download prep packet (.txt)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved prep sessions</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-drafts-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Name a session to save this exact intake plus your generated strategy, packet, and
+                  mock transcript, on this device. Reload it anytime to keep preparing.
+                </p>
+                <div class="draft-row">
+                  <input
+                    class="lt-input"
+                    id="draft-name"
+                    type="text"
+                    aria-label="Session name"
+                    placeholder="Session name, e.g. Nov hearing prep v1"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="save-draft-btn">Save session</button>
+                </div>
+                <ul class="hist-list" id="drafts-list" style="margin-top: 0.75rem">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">
+                    No saved sessions yet.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-history-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Saved on this device when you generate. Tap one to reload it.
+                </p>
+                <ul class="hist-list" id="past-letters-list">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>
+                  The Notice to Appear arrived, the hearing date is set, and you need your charges,
+                  relief story, and evidence organized around what the judge must decide
+                </li>
+                <li>
+                  You are seeking asylum or another form of relief, and you need to show in concrete
+                  terms what happened, when, and why you fear returning
+                </li>
+                <li>
+                  Your written application and your memory do not match in places, and you need to
+                  prepare for the judge to ask about the differences
+                </li>
+                <li>
+                  You have evidence to file before the hearing, and you need the filing reference
+                  date worked out from your hearing date
+                </li>
+                <li>
+                  You want to rehearse answering the immigration judge's questions about your entry,
+                  your story, and your life in the United States out loud before the real hearing,
+                  with feedback on each answer
+                </li>
+                <li>
+                  You need an evidence checklist, an immigration and case timeline, and a one-minute
+                  opening statement drafted from your own facts
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">
+            What actually matters
+          </h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>The Notice to Appear is where the hearing starts</h3>
+              <p>
+                Everything at the hearing starts from the Notice to Appear: the charges, the factual
+                allegations, and the relief you are asking for. The judge will ask whether you admit
+                or deny each charge, usually at a master calendar hearing, and then move to your
+                case for relief at the individual hearing. Read the Notice to Appear carefully
+                before you prepare anything, and tell your attorney right away if anything on it
+                looks wrong.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Consistency is what the judge tests</h3>
+              <p>
+                The judge compares what you say under oath with your written application, your
+                declaration, and your prior statements. Differences in dates, details, or order of
+                events will come up. Do not guess, do not fill in gaps from memory you do not have,
+                and say you do not remember when you do not. Short, specific answers about what
+                happened, when, and who was involved matter more than long explanations.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Evidence must reach the court on time</h3>
+              <p>
+                Evidence that arrives late may not be considered, and each court sets its own filing
+                rules. Gather declarations, country conditions reports, and proof of your life in
+                the United States early, make copies for the judge and the government attorney, and
+                bring the originals to the hearing. Enter your hearing date above and the tool works
+                out the filing reference date, then verify the exact deadline with your attorney or
+                the court.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Never miss the hearing</h3>
+              <p>
+                A missed hearing can lead to a removal order in your absence. If the date truly does
+                not work, contact your attorney and the court as early as possible, before the
+                hearing date, and ask what to file. If an emergency makes you miss it, contact your
+                attorney and the court right away. Treat the hearing date like the court date it is,
+                and keep your address current with the court so notices reach you.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>What happens at an immigration court hearing?</summary>
+              <p>
+                An immigration court hearing takes place before an immigration judge. A government
+                attorney is usually present for the Department of Homeland Security. You testify
+                under oath, the judge asks questions, your attorney can question you and any
+                witnesses, and the government attorney can cross-examine you. An interpreter is
+                provided if you need one. The judge may decide at the end of the hearing or send a
+                written decision later. This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>
+                What is the difference between a master calendar hearing and an individual hearing?
+              </summary>
+              <p>
+                A master calendar hearing is usually short. The judge checks that you understand the
+                charges in your Notice to Appear, asks whether you admit or deny them, and sets
+                dates for filings and for your individual hearing. An individual hearing, also
+                called a merits hearing, is the longer hearing where you present your case for
+                relief: your testimony, your witnesses, and your evidence. Enter your hearing type
+                above and the tool builds your prep around the right one. This is general
+                information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What relief can I ask for at my hearing?</summary>
+              <p>
+                Common forms of relief include asylum, withholding of removal, protection under the
+                Convention Against Torture, cancellation of removal, and adjustment of status. Which
+                ones fit your case depends on your facts, your immigration history, and the charges
+                in your Notice to Appear. Pick the relief you are seeking above, or pick not sure
+                yet, and review the choice with an immigration attorney before your hearing. This is
+                general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What is a Notice to Appear and what should I check on it?</summary>
+              <p>
+                A Notice to Appear, or NTA, is the document that starts your immigration court case.
+                It lists the charges against you, the factual allegations, your hearing date and
+                court location, and your A-number. Check that your name, A-number, address, and
+                hearing date are correct, and read the charges carefully, because everything at the
+                hearing starts from that document. Enter your NTA details above and the tool works
+                from them. If anything on your NTA looks wrong, tell your attorney right away.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What evidence should I bring to my hearing?</summary>
+              <p>
+                Bring originals plus copies for the judge and the government attorney: your identity
+                documents, your Notice to Appear and any prior applications, declarations from you
+                and your witnesses, country conditions reports for your home country, medical
+                records if they support your claim, and proof of your life in the United States such
+                as work records, tax filings, and school or church records. Enter your hearing date
+                above and the tool works out the filing reference date. Deadlines vary by court, so
+                verify the exact filing deadline with your attorney or the court. This is general
+                information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What will the immigration judge ask me?</summary>
+              <p>
+                Expect questions about how and when you entered the United States, what happened to
+                you in your home country, why you fear returning, what has changed since you left,
+                your family and work in the United States, and anything that does not match your
+                written application. Answer in plain, concrete terms: what happened, when, who was
+                involved, and what you did next. If you do not remember something, say so. The mock
+                hearing room above lets you rehearse these questions before the real hearing. This
+                is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What if I miss my immigration court hearing?</summary>
+              <p>
+                Missing a hearing is serious. The judge can order you removed in your absence, which
+                is called an in absentia order. If you cannot attend, contact your attorney and the
+                court as early as possible, before the hearing date, and ask what to file. If an
+                emergency made you miss it, contact your attorney and the court right away. Do not
+                assume a missed hearing will be rescheduled on its own. This is general information,
+                not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>
+                Can I bring an attorney, a witness, or an interpreter to my hearing?
+              </summary>
+              <p>
+                Yes. You can bring an immigration attorney or an accredited representative, and
+                witnesses who know your story firsthand, such as family members or people who saw
+                what happened to you. The court provides an interpreter if you need one; tell the
+                court ahead of time which language you need. Tell witnesses to stick to what they
+                personally saw and heard. If you do not have an attorney yet, look for a low-cost
+                legal aid organization or an immigration attorney before your hearing date. This is
+                general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Is this legal advice?</summary>
+              <p>
+                No. This tool prepares you for a hearing from the facts you enter: strategy, a prep
+                packet, and mock practice. It does not assess your case, predict the outcome, or
+                state immigration law. For a close case or if anything sensitive comes up, review
+                with an immigration attorney or an accredited representative before the hearing.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">
+            Related tools and guides
+          </h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-prepare-for-an-immigration-court-hearing/"
+              ><strong>How to Prepare for an Immigration Court Hearing</strong
+              ><small
+                >The companion guide: master calendar vs individual hearings, the Notice to Appear,
+                evidence checklist, and testimony prep</small
+              ></a
+            >
+            <a href="/tools/ai-immigration-hardship-waiver-letter/"
+              ><strong>AI Immigration Hardship Waiver Letter</strong
+              ><small
+                >Building a hardship waiver for a family member? Draft the letter from your
+                facts</small
+              ></a
+            >
+            <a href="/tools/ai-ssdi-alj-hearing-prep-coach/"
+              ><strong>AI SSDI ALJ Hearing Prep Coach</strong
+              ><small>Prep for a different hearing: same method, different program</small></a
+            >
+            <a href="/tools/ai-unemployment-hearing-prep-coach/"
+              ><strong>AI Unemployment Hearing Prep Coach</strong
+              ><small>A hearing in a different program, same prep method</small></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true">
+        <button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button>
+      </div>
+      <!-- AdSense: Below Tool -->
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      <!-- AdSense: After Footer -->
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="rectangle"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Practical AI life tools. Not legal, medical, or tax advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo identifier</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CyberScryb. Not legal advice. Review every hearing prep plan with an
+            immigration attorney or accredited representative before your hearing.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/shared/tool-handoff.js?v=20261031handoff"></script>
+    <script src="/tools/ai-immigration-court-hearing-prep-coach/ai-immigration-court-hearing-prep-coach.js?v=20261124a1"></script>
+    <script>
+      (function () {
+        if (!window.ToolHandoff) return;
+        window.ToolHandoff.receiveHandoff({
+          story: 'relief_story',
+          denial_date: 'nta_date',
+          state: 'respondent_state',
+          sender: 'full_name',
+          evidence: 'tool-input',
+        });
+      })();
+    </script>
+  </body>
+</html>
