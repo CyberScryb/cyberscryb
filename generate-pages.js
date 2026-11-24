@@ -1662,6 +1662,7 @@ function generateSitemap(generatedPages) {
     'how-to-request-a-court-fee-waiver',
     'how-to-request-a-social-security-overpayment-waiver',
     'how-to-appeal-a-health-insurance-denial',
+    'how-to-dispute-a-toll-violation',
     'what-to-type-to-get-a-good-answer-from-ai',
     'what-ai-actually-is-and-isnt',
     'why-ai-makes-things-up',
