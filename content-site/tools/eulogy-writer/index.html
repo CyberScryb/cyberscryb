@@ -1,327 +1,963 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-
-
-    <meta charset="UTF-8">
-<meta name="theme-color" content="#09090b">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Eulogy Writer &mdash; Free Eulogy Generator | CyberScryb</title>
-    <meta name="description" content="Write a heartfelt eulogy from your memories in minutes. Free AI eulogy writer for funerals and memorial services: personal, structured, ready to read aloud. No signup.">
-    <meta property="og:image" content="https://cyberscryb.com/og-image.png">
-    <meta property="og:title" content="AI Eulogy Writer &mdash; Free Eulogy Generator | CyberScryb">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AI Eulogy Writer &mdash; Free Eulogy Generator | CyberScryb">
-    <meta name="twitter:description" content="Write a heartfelt eulogy from your memories in minutes. Free AI eulogy writer, no signup.">
-    <meta name="twitter:image" content="https://cyberscryb.com/og-image.png">
-    <link rel="canonical" href="https://cyberscryb.com/tools/eulogy-writer/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta
+      name="description"
+      content="Write a heartfelt eulogy from your memories in minutes. Free AI eulogy writer for funerals and memorial services: personal, structured, ready to read aloud. No signup."
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta
+      property="og:title"
+      content="AI Eulogy Writer &mdash; Free Eulogy Generator | CyberScryb"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Eulogy Writer &mdash; Free Eulogy Generator | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Write a heartfelt eulogy from your memories in minutes. Free AI eulogy writer, no signup."
+    />
+    <meta name="twitter:image" content="https://cyberscryb.com/og-image.png" />
+    <link rel="canonical" href="https://cyberscryb.com/tools/eulogy-writer/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=20261014ux">
-    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1">
-    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1">
-
-
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
 
     <!-- Google AdSense -->
 
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <link rel="icon" type="image/png" href="/mascot-icon.png">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long should a eulogy be?",
+            "acceptedAnswer": {
+              "text": "Three to five minutes when read aloud — roughly 400 to 700 words. That is the standard length for most funeral and memorial services. Shorter is almost always better than longer; a tight, specific eulogy lands harder than a long general one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the structure of a good eulogy?",
+            "acceptedAnswer": {
+              "text": "Four parts: a brief opening that says who you are and your relationship, one or two specific stories that show who they were, a turn from the stories to what they meant and what they taught, and a short closing — a farewell, a thank-you, or a line they would have liked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a eulogy and an obituary?",
+            "acceptedAnswer": {
+              "text": "A eulogy is a speech delivered at the service — personal, reflective, meant to be heard. An obituary is a published notice of death — factual, structured, meant to be read. Our AI obituary writer handles the published notice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this eulogy writer free?",
+            "acceptedAnswer": {
+              "text": "Yes. 100% free with no accounts and no signup required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the eulogy sound personal or generic?",
+            "acceptedAnswer": {
+              "text": "That depends on what you give it. Feed it real specifics — actual stories, their phrases, the small habits — and the draft will sound like your person. Then edit it in your own voice before the service."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is what I enter kept private?",
+            "acceptedAnswer": {
+              "text": "Your input is sent securely to our AI service to generate the eulogy and is not stored after the request completes. Avoid entering sensitive details you would not want shared."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I start a eulogy?",
+            "acceptedAnswer": {
+              "text": "Start with who you are and how you knew them, in one plain sentence: 'I'm Sarah, and Tom was my father for forty-two years.' Then go straight to one specific memory. Openings fail when they try to summarize a whole life; they work when they drop the room into a single moment. You can write the opening last, after the stories, if starting is the hard part."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use humor in a eulogy?",
+            "acceptedAnswer": {
+              "text": "Yes, if it sounds like them. A funny story or a line they always said is often the moment the room exhales, and it is usually what people remember. Keep it warm and true to who they were, skip jokes about anyone in the room, and let the humor sit inside the stories rather than opening with a punchline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I not say in a eulogy?",
+            "acceptedAnswer": {
+              "text": "Skip family grievances, old arguments, and anything that would embarrass the person or the people grieving them. Avoid inside jokes nobody else understands, and avoid apologizing for the eulogy itself. If a story only works with a long explanation, cut it. When in doubt, ask one other family member to read the draft before the service."
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
 
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How long should a eulogy be?",
-      "acceptedAnswer": {
-        "text": "Three to five minutes when read aloud — roughly 400 to 700 words. That is the standard length for most funeral and memorial services. Shorter is almost always better than longer; a tight, specific eulogy lands harder than a long general one."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the structure of a good eulogy?",
-      "acceptedAnswer": {
-        "text": "Four parts: a brief opening that says who you are and your relationship, one or two specific stories that show who they were, a turn from the stories to what they meant and what they taught, and a short closing — a farewell, a thank-you, or a line they would have liked."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between a eulogy and an obituary?",
-      "acceptedAnswer": {
-        "text": "A eulogy is a speech delivered at the service — personal, reflective, meant to be heard. An obituary is a published notice of death — factual, structured, meant to be read. Our AI obituary writer handles the published notice."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this eulogy writer free?",
-      "acceptedAnswer": {
-        "text": "Yes. 100% free with no accounts and no signup required."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will the eulogy sound personal or generic?",
-      "acceptedAnswer": {
-        "text": "That depends on what you give it. Feed it real specifics — actual stories, their phrases, the small habits — and the draft will sound like your person. Then edit it in your own voice before the service."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is what I enter kept private?",
-      "acceptedAnswer": {
-        "text": "Your input is sent securely to our AI service to generate the eulogy and is not stored after the request completes. Avoid entering sensitive details you would not want shared."
-      }
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/css/consent.css?v=20261014ux">
-<script src="/js/consent.js?v=20261006audit1" defer></script>
-</head>
-
-<body>
-
+  <body>
     <header>
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="nav-logo">
-                    <a href="/" style="display: flex; align-items: center; text-decoration: none;">
-                        <img src="/mascot-icon.webp" alt="" aria-hidden="true" width="32" height="32" class="logo">
-                        <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--text); margin-left: 10px;">CyberScryb</span>
-                    </a>
-                </div>
-                                                <ul class="nav-menu">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/tools/" class="active">Tools</a></li>
-                    <li><a href="/guides/">Guides</a></li>
-                    <li><a href="/blog/">Blog</a></li>
-                    <li><a href="/about/">About</a></li>
-                </ul>
-                <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-            </div>
-        </nav>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
     </header>
 
-    <nav aria-label="Breadcrumb" style="max-width:1200px; margin:1rem auto 0; padding:0 1.5rem; font-size:0.85rem; color:var(--text-faint); display:flex; align-items:center; gap:8px;">
-        <a href="/" style="color: var(--text-muted); text-decoration:none;">Home</a>
-        <span style="color:var(--border-strong); margin:0 4px;">&rsaquo;</span>
-        <a href="/tools/" style="color: var(--text-muted); text-decoration:none;">Tools</a>
-        <span style="color:var(--border-strong); margin:0 4px;">&rsaquo;</span>
-        <span style="color: var(--primary);">Eulogy Writer</span>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">Eulogy Writer</span>
     </nav>
 
     <main>
-        <section class="hero" style="min-height: 40vh; padding-top: 80px;">
-            <div class="hero-container">
-                <div class="badge" style="background: rgba(220,38,38, 0.1); color: var(--primary-soft); padding: 5px 10px; border-radius: 4px; display: inline-block; margin-bottom: 1rem; border: 1px solid rgba(220,38,38, 0.3);">AI-Powered
-                </div>
-                <h1 class="hero-title" style="font-size: 2.5rem;">AI <span style="color: var(--primary);">Eulogy</span> Writer</h1>
-                <p class="hero-subtitle">Turn your memories into a eulogy worth hearing &mdash; structured for speaking, paced for the room, ready to make personal.</p>
-            </div>
-        </section>
-
-        <section class="tool-content" style="padding: 2rem 0;">
-            <div class="container">
-                <div class="humanizer-container" style="background: transparent; box-shadow: none;">
-                    <div class="panel input-panel" style="background: var(--card); border: 1px solid var(--border);">
-                        <div class="panel-header">
-                            <h2 style="font-size: 1.5rem; margin: 0;">Your Memories
-                            </h2>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <button id="sample-btn" type="button" class="icon-btn" title="Load realistic sample memories" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding: 4px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 500;">Try Sample</button>
-                                <span class="step-badge" style="background: var(--primary); color: #000;">Step 1</span>
-                            </div>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="deceased-name" style="color: var(--text-muted);">Their Name <span class="cs-optional">(optional)</span></label>
-                            <input id="deceased-name" type="text" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-size:0.9rem;" placeholder="e.g. Robert Thompson">
-                        </div>
-
-                        <div class="input-group">
-                            <label for="relationship" style="color: var(--text-muted);">Your Relationship <span class="cs-optional">(optional)</span></label>
-                            <input id="relationship" type="text" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-size:0.9rem;" placeholder="e.g. His son, her best friend, his granddaughter">
-                        </div>
-
-                        <div class="input-group">
-                            <label for="tool-input" style="color: var(--text-muted);">Stories &amp; Memories <span class="cs-req" aria-hidden="true">*</span></label>
-                            <textarea id="tool-input" aria-required="true" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); height:150px;" placeholder="The specific stories, phrases, habits, and moments that defined them. What did they teach you? What will you miss most?"></textarea>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="eulogy-tone" style="color: var(--text-muted);">Tone <span class="cs-optional">(optional)</span></label>
-                            <select id="eulogy-tone" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.9rem;">
-                                <option value="Heartfelt and warm" selected>Heartfelt &amp; warm</option>
-                                <option value="Celebratory, focusing on a life well lived">Celebratory</option>
-                                <option value="Gentle and faith-grounded">Faith-grounded</option>
-                                <option value="Warm with light humor">Warm with light humor</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label for="eulogy-length" style="color: var(--text-muted);">Length <span class="cs-optional">(optional)</span></label>
-                            <select id="eulogy-length" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.9rem;">
-                                <option value="About 3 minutes read aloud, roughly 400 words" selected>About 3 minutes</option>
-                                <option value="About 5 minutes read aloud, roughly 650 words">About 5 minutes</option>
-                            </select>
-                        </div>
-                        <button id="generate-btn" class="primary-btn" style="background: #ef4444; border: none; color: #000; font-family: var(--font-brand), Georgia, serif; font-weight: 600;">
-                            <span class="btn-text">Write the Eulogy</span>
-                            <span class="btn-icon">&rarr;</span>
-                        </button>
-                    </div>
-
-                    <div class="panel output-panel" style="background: var(--card); border: 1px solid var(--border);">
-                        <div class="panel-header">
-                            <h2 style="font-size: 1.5rem; margin: 0;">Your Eulogy Draft
-                            </h2>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <span id="usage-counter" style="font-size:0.7rem; color: var(--text-muted); font-family:'JetBrains Mono',monospace;"></span>
-                                <button id="copy-btn" class="icon-btn" title="Copy to Clipboard" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">Copy</button>
-                                <button id="share-btn" class="icon-btn" title="Share result" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">Share</button>
-                            </div>
-                        </div>
-                        <div class="output-wrapper">
-                            <div id="output-text" class="output-content" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">
-                                <span class="placeholder" style="color:var(--text-faint);">Your eulogy draft will appear here...</span>
-                            </div>
-                            <div id="loading-indicator" class="hidden">
-                                <div class="spinner" style="border-top-color: var(--primary-soft);"></div>
-                                <p style="color: var(--primary);">Writing your eulogy with Gemini 3.1 Pro...</p>
-                            </div>
-                        </div>
-                        <div class="stats-bar" style="border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-muted);">
-                            <span id="word-count"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">Nobody Is Ready to Give This Speech</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">Being asked to deliver a eulogy is an honor wrapped in a dread. You want to do right by the person, you are grieving, and you have to stand in front of a room and speak. The fear is not really about writing &mdash; it is about standing up with nothing to say and everyone watching.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">This tool gives you the bones: an opening that introduces you, one or two of your real stories shaped for speaking, the turn toward what they meant, and a closing that lands. It is paced for reading aloud, with natural pauses and sentences that sound like speech, not print. Short sentences. Room to breathe.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">Then rehearse it twice, out loud, standing up. Mark where you will pause. It is fine to cry a little &mdash; the room expects it. What they will remember is that you showed up and spoke the truth about someone you loved.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">How It Works</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 1: Name them and your relationship.</strong> "My father," "her college roommate" &mdash; the room needs to know who is speaking.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 2: Pour in real memories.</strong> Specific beats general every time. The fishing trip, the advice, the laugh, the thing they always said. Fragments are fine.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 3: Pick tone and length.</strong> Three minutes is the sweet spot for most services. Five if the memories warrant it.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 4: Make it yours and rehearse.</strong> Edit in your voice, read it aloud twice, and bring the printed page &mdash; nobody expects you to memorize this.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">Real Ways People Use It</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Funeral services:</strong> A 3-minute eulogy from your memories, structured for the chapel or graveside.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Celebrations of life:</strong> A warmer, story-driven version for the less formal gathering.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Pet memorials:</strong> The same structure works for the animals that were family too.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Shared family writing:</strong> One person drafts, the family each adds a memory, and the final version carries everyone's voice.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h3 style="color: var(--primary-soft); margin-bottom:1.5rem;">Frequently Asked Questions</h3>
-                    <details>
-                        <summary>Is what I type private?</summary>
-                        <p>Your input is sent to our AI service to generate your result. No account, no signup, and nothing is linked to your identity. We count anonymous usage per tool for analytics. Your text is never sold.</p>
-                    </details>
-                    <div class="faq-item"><h4>How long should a eulogy be?</h4><p>Three to five minutes read aloud, roughly 400 to 700 words. Shorter and specific beats longer and general.</p></div>
-                    <div class="faq-item"><h4>What is the structure of a good eulogy?</h4><p>Opening (who you are), one or two specific stories, the turn toward what they meant, and a short closing farewell.</p></div>
-                    <div class="faq-item"><h4>What is the difference between a eulogy and an obituary?</h4><p>A eulogy is a speech, meant to be heard. An obituary is a published notice, meant to be read. Our AI obituary writer handles the notice.</p></div>
-                    <div class="faq-item"><h4>Is this eulogy writer free?</h4><p>Yes. 100% free with no accounts and no signup required.</p></div>
-                    <div class="faq-item"><h4>Will the eulogy sound personal or generic?</h4><p>That depends on your input. Real specifics make it sound like your person. Edit in your own voice before the service.</p></div>
-                    <div class="faq-item"><h4>Is what I enter kept private?</h4><p>Your input is sent securely to our AI service to generate the eulogy and is not stored after the request completes.</p></div>
-                    <p style="margin-top:1.5rem; color: var(--text-muted);">Want the full playbook? Read our guide: <a href="/guides/how-to-write-a-eulogy/" style="color: var(--primary-soft);">How to Write a Eulogy</a>.</p>
-                </div>
-
-                <div class="related-tools" style="text-align: center; margin-top: 2rem;">
-                    <p>Related: <a href="/tools/obituary-writer/">AI Obituary Writer</a> | <a href="/tools/wedding-speech-writer/">AI Wedding Speech Writer</a> | <a href="/tools/email-writer/">AI Email Writer</a> | <a href="/tools/humanizer/">AI Humanizer</a></p>
-                </div>
-            </div>
-        </section>
-
-
-    <section style="max-width:900px; margin:2rem auto; padding:0 1rem; text-align:center;">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </section>
-
-    <section style="max-width:900px; margin:3rem auto; padding:2rem; background: var(--card); border: 1px solid var(--border); border-radius:12px;">
-        <h3 style="text-align:center; margin-bottom:1.5rem; color: var(--text);">Related Tools You Might Like</h3>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
-            <a href="/tools/obituary-writer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Obituary Writer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">The published notice, dignified and complete.</span>
-            </a>
-            <a href="/tools/wedding-speech-writer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Wedding Speech Writer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Speeches for the happiest rooms you will stand in.</span>
-            </a>
-            <a href="/tools/email-writer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Email Writer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Service details and thank-you notes, handled.</span>
-            </a>
-            <a href="/tools/humanizer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Humanizer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Make the draft sound like you on your best day.</span>
-            </a>
+      <section class="hero" style="min-height: 40vh; padding-top: 80px">
+        <div class="hero-container">
+          <div
+            class="badge"
+            style="
+              background: rgba(220, 38, 38, 0.1);
+              color: var(--primary-soft);
+              padding: 5px 10px;
+              border-radius: 4px;
+              display: inline-block;
+              margin-bottom: 1rem;
+              border: 1px solid rgba(220, 38, 38, 0.3);
+            "
+          >
+            AI-Powered
+          </div>
+          <h1 class="hero-title" style="font-size: 2.5rem">
+            AI <span style="color: var(--primary)">Eulogy</span> Writer
+          </h1>
+          <p class="hero-subtitle">
+            Turn your memories into a eulogy worth hearing &mdash; structured for speaking, paced
+            for the room, ready to make personal.
+          </p>
         </div>
-    </section>
+      </section>
 
+      <section class="tool-content" style="padding: 2rem 0">
+        <div class="container">
+          <div class="humanizer-container" style="background: transparent; box-shadow: none">
+            <div
+              class="panel input-panel"
+              style="background: var(--card); border: 1px solid var(--border)"
+            >
+              <div class="panel-header">
+                <h2 style="font-size: 1.5rem; margin: 0">Your Memories</h2>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <button
+                    id="sample-btn"
+                    type="button"
+                    class="icon-btn"
+                    title="Load realistic sample memories"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                      padding: 4px 10px;
+                      font-size: 0.8rem;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-weight: 500;
+                    "
+                  >
+                    Try Sample
+                  </button>
+                  <span class="step-badge" style="background: var(--primary); color: #000"
+                    >Step 1</span
+                  >
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="deceased-name" style="color: var(--text-muted)"
+                  >Their Name <span class="cs-optional">(optional)</span></label
+                >
+                <input
+                  id="deceased-name"
+                  type="text"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-size: 0.9rem;
+                  "
+                  placeholder="e.g. Robert Thompson"
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="relationship" style="color: var(--text-muted)"
+                  >Your Relationship <span class="cs-optional">(optional)</span></label
+                >
+                <input
+                  id="relationship"
+                  type="text"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-size: 0.9rem;
+                  "
+                  placeholder="e.g. His son, her best friend, his granddaughter"
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="tool-input" style="color: var(--text-muted)"
+                  >Stories &amp; Memories <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  aria-required="true"
+                  style="
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    height: 150px;
+                  "
+                  placeholder="The specific stories, phrases, habits, and moments that defined them. What did they teach you? What will you miss most?"
+                ></textarea>
+              </div>
+
+              <div class="input-group">
+                <label for="eulogy-tone" style="color: var(--text-muted)"
+                  >Tone <span class="cs-optional">(optional)</span></label
+                >
+                <select
+                  id="eulogy-tone"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 0.9rem;
+                  "
+                >
+                  <option value="Heartfelt and warm" selected>Heartfelt &amp; warm</option>
+                  <option value="Celebratory, focusing on a life well lived">Celebratory</option>
+                  <option value="Gentle and faith-grounded">Faith-grounded</option>
+                  <option value="Warm with light humor">Warm with light humor</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="eulogy-length" style="color: var(--text-muted)"
+                  >Length <span class="cs-optional">(optional)</span></label
+                >
+                <select
+                  id="eulogy-length"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 0.9rem;
+                  "
+                >
+                  <option value="About 3 minutes read aloud, roughly 400 words" selected>
+                    About 3 minutes
+                  </option>
+                  <option value="About 5 minutes read aloud, roughly 650 words">
+                    About 5 minutes
+                  </option>
+                </select>
+              </div>
+              <button
+                id="generate-btn"
+                class="primary-btn"
+                style="
+                  background: #ef4444;
+                  border: none;
+                  color: #000;
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 600;
+                "
+              >
+                <span class="btn-text">Write the Eulogy</span>
+                <span class="btn-icon">&rarr;</span>
+              </button>
+            </div>
+
+            <div
+              class="panel output-panel"
+              style="background: var(--card); border: 1px solid var(--border)"
+            >
+              <div class="panel-header">
+                <h2 style="font-size: 1.5rem; margin: 0">Your Eulogy Draft</h2>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <span
+                    id="usage-counter"
+                    style="
+                      font-size: 0.7rem;
+                      color: var(--text-muted);
+                      font-family: 'JetBrains Mono', monospace;
+                    "
+                  ></span>
+                  <button
+                    id="copy-btn"
+                    class="icon-btn"
+                    title="Copy to Clipboard"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                    "
+                  >
+                    Copy
+                  </button>
+                  <button
+                    id="share-btn"
+                    class="icon-btn"
+                    title="Share result"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                    "
+                  >
+                    Share
+                  </button>
+                </div>
+              </div>
+              <div class="output-wrapper">
+                <div
+                  id="output-text"
+                  class="output-content"
+                  style="
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                  "
+                >
+                  <span class="placeholder" style="color: var(--text-faint)"
+                    >Your eulogy draft will appear here...</span
+                  >
+                </div>
+                <div id="loading-indicator" class="hidden">
+                  <div class="spinner" style="border-top-color: var(--primary-soft)"></div>
+                  <p style="color: var(--primary)">Writing your eulogy with Gemini 3.1 Pro...</p>
+                </div>
+              </div>
+              <div
+                class="stats-bar"
+                style="border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted)"
+              >
+                <span id="word-count"></span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Nobody Is Ready to Give This Speech
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              Being asked to deliver a eulogy is an honor wrapped in a dread. You want to do right
+              by the person, you are grieving, and you have to stand in front of a room and speak.
+              The fear is not really about writing &mdash; it is about standing up with nothing to
+              say and everyone watching.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              This tool gives you the bones: an opening that introduces you, one or two of your real
+              stories shaped for speaking, the turn toward what they meant, and a closing that
+              lands. It is paced for reading aloud, with natural pauses and sentences that sound
+              like speech, not print. Short sentences. Room to breathe.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              Then rehearse it twice, out loud, standing up. Mark where you will pause. It is fine
+              to cry a little &mdash; the room expects it. What they will remember is that you
+              showed up and spoke the truth about someone you loved.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              The single biggest difference between a eulogy people remember and one they forget is
+              specificity. &ldquo;He was a kind man&rdquo; could describe anyone. &ldquo;He drove
+              forty minutes every Sunday to fix my sink, then stayed for coffee and never once
+              mentioned the drive&rdquo; could only describe him. Names, dates, the exact phrase
+              they always said, the habit everyone in the room recognizes &mdash; those are the
+              load-bearing parts. If you only have twenty minutes to prepare, spend eighteen of them
+              remembering one true story well, not listing every virtue they had.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              What Makes a Eulogy Land
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">One story, told well.</strong> A room remembers a
+              single vivid scene far longer than a tour of a whole life. Pick the story that, if you
+              could only tell one, would have to be that one, and give it room to breathe.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Their words, not yours.</strong> A phrase they
+              repeated, a piece of advice, the way they answered the phone &mdash; quoting them puts
+              their voice in the room, which is exactly what everyone came to hear.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">The turn toward meaning.</strong> After the
+              stories, say plainly what they taught you or what you will carry forward. This is the
+              part that turns a list of memories into a tribute, and it only needs one or two honest
+              sentences.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">An ending that closes the door gently.</strong> A
+              farewell, a thank-you, or a line they would have liked. Short endings land harder than
+              long ones. Say goodbye and stop.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Delivering It Without Falling Apart
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Print it large and double-spaced.</strong> Grief
+              makes small print unreadable and shaky hands worse. Fourteen-point type, wide margins,
+              and page numbers so you never lose your place if a page slips.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Rehearse standing up, out loud, twice.</strong>
+              Sitting and reading silently does not prepare your voice or your breathing. The second
+              read-through is where the awkward sentences reveal themselves. Fix them there, not at
+              the lectern.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Plan your pauses.</strong> Mark the two or three
+              places where you will stop, breathe, and look up. Pauses feel endless to the speaker
+              and exactly right to the room.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Have a backup reader.</strong> Ask one trusted
+              person to stand nearby with a copy. If you cannot finish, they step in without a
+              scene. Naming that person beforehand takes the fear out of it.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Crying is allowed.</strong> Stop, drink the water
+              someone will have put beside you, and continue. Nobody in that room is grading your
+              composure.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              How It Works
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 1: Name them and your relationship.</strong>
+              "My father," "her college roommate" &mdash; the room needs to know who is speaking.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 2: Pour in real memories.</strong> Specific
+              beats general every time. The fishing trip, the advice, the laugh, the thing they
+              always said. Fragments are fine.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 3: Pick tone and length.</strong> Three
+              minutes is the sweet spot for most services. Five if the memories warrant it.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 4: Make it yours and rehearse.</strong> Edit
+              in your voice, read it aloud twice, and bring the printed page &mdash; nobody expects
+              you to memorize this.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Real Ways People Use It
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Funeral services:</strong> A 3-minute eulogy from
+              your memories, structured for the chapel or graveside.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Celebrations of life:</strong> A warmer,
+              story-driven version for the less formal gathering.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Pet memorials:</strong> The same structure works
+              for the animals that were family too.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Shared family writing:</strong> One person drafts,
+              the family each adds a memory, and the final version carries everyone's voice.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Eulogies for a parent:</strong> The hardest ones to
+              write, because the relationship is the longest and the grief is the closest. Starting
+              from one childhood memory keeps it honest instead of overwhelming.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Reading someone else's words:</strong> When the
+              person who should speak cannot, a friend or relative delivers the eulogy they wrote.
+              The tool drafts it in their voice from their memories, and you carry it to the room.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h3 style="color: var(--primary-soft); margin-bottom: 1.5rem">
+              Frequently Asked Questions
+            </h3>
+            <div class="faq-item">
+              <h4>How long should a eulogy be?</h4>
+              <p>
+                Three to five minutes when read aloud — roughly 400 to 700 words. That is the
+                standard length for most funeral and memorial services. Shorter is almost always
+                better than longer; a tight, specific eulogy lands harder than a long general one.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>What is the structure of a good eulogy?</h4>
+              <p>
+                Four parts: a brief opening that says who you are and your relationship, one or two
+                specific stories that show who they were, a turn from the stories to what they meant
+                and what they taught, and a short closing — a farewell, a thank-you, or a line they
+                would have liked.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>What is the difference between a eulogy and an obituary?</h4>
+              <p>
+                A eulogy is a speech delivered at the service — personal, reflective, meant to be
+                heard. An obituary is a published notice of death — factual, structured, meant to be
+                read. Our AI obituary writer handles the published notice.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Is this eulogy writer free?</h4>
+              <p>Yes. 100% free with no accounts and no signup required.</p>
+            </div>
+            <div class="faq-item">
+              <h4>Will the eulogy sound personal or generic?</h4>
+              <p>
+                That depends on what you give it. Feed it real specifics — actual stories, their
+                phrases, the small habits — and the draft will sound like your person. Then edit it
+                in your own voice before the service.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Is what I enter kept private?</h4>
+              <p>
+                Your input is sent securely to our AI service to generate the eulogy and is not
+                stored after the request completes. Avoid entering sensitive details you would not
+                want shared.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>How do I start a eulogy?</h4>
+              <p>
+                Start with who you are and how you knew them, in one plain sentence: 'I'm Sarah, and
+                Tom was my father for forty-two years.' Then go straight to one specific memory.
+                Openings fail when they try to summarize a whole life; they work when they drop the
+                room into a single moment. You can write the opening last, after the stories, if
+                starting is the hard part.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Can I use humor in a eulogy?</h4>
+              <p>
+                Yes, if it sounds like them. A funny story or a line they always said is often the
+                moment the room exhales, and it is usually what people remember. Keep it warm and
+                true to who they were, skip jokes about anyone in the room, and let the humor sit
+                inside the stories rather than opening with a punchline.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>What should I not say in a eulogy?</h4>
+              <p>
+                Skip family grievances, old arguments, and anything that would embarrass the person
+                or the people grieving them. Avoid inside jokes nobody else understands, and avoid
+                apologizing for the eulogy itself. If a story only works with a long explanation,
+                cut it. When in doubt, ask one other family member to read the draft before the
+                service.
+              </p>
+            </div>
+            <p style="margin-top: 1.5rem; color: var(--text-muted)">
+              Want the full playbook? Read our guide:
+              <a href="/guides/how-to-write-a-eulogy/" style="color: var(--primary-soft)"
+                >How to Write a Eulogy</a
+              >.
+            </p>
+          </div>
+
+          <div class="related-tools" style="text-align: center; margin-top: 2rem">
+            <p>
+              Related: <a href="/tools/obituary-writer/">AI Obituary Writer</a> |
+              <a href="/tools/wedding-speech-writer/">AI Wedding Speech Writer</a> |
+              <a href="/tools/email-writer/">AI Email Writer</a> |
+              <a href="/tools/humanizer/">AI Humanizer</a> |
+              <a href="/tools/condolence-message-generator/">Condolence Message Generator</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+
+      <section
+        style="
+          max-width: 900px;
+          margin: 3rem auto;
+          padding: 2rem;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+        "
+      >
+        <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text)">
+          Related Tools You Might Like
+        </h3>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+          "
+        >
+          <a
+            href="/tools/obituary-writer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Obituary Writer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >The published notice, dignified and complete.</span
+            >
+          </a>
+          <a
+            href="/tools/wedding-speech-writer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Wedding Speech Writer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Speeches for the happiest rooms you will stand in.</span
+            >
+          </a>
+          <a
+            href="/tools/email-writer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Email Writer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Service details and thank-you notes, handled.</span
+            >
+          </a>
+          <a
+            href="/tools/humanizer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Humanizer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Make the draft sound like you on your best day.</span
+            >
+          </a>
+          <a
+            href="/tools/condolence-message-generator/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >Condolence Message Generator</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >The right words for the family, when yours run out.</span
+            >
+          </a>
+        </div>
+      </section>
     </main>
-<footer>
-        <div class="footer-container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1rem; color: var(--text);">CyberScryb</span>
-                    <p>Free browser tools and AI writers for freelancers and builders.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="/tools/">Tools</a>
-                    <a href="/blog/">Blog</a>
-                    <a href="/about/">About</a>
-                    <a href="/privacy/">Privacy Policy</a>
-                    <a href="/terms/">Terms of Service</a>
-                    <a href="/disclosure/">Affiliate Disclosure</a>
-                    <a href="/guides/">Guides</a>
-                    <a href="/contact/">Contact</a>
-                    <a href="https://ko-fi.com/cyberscryb" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">Support</a>
-                                    <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener">Photo Identifier</a>
-</div>
-            </div>
-            <div class="footer-bottom"><p>&copy; 2026 CyberScryb. All rights reserved.</p></div>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Free browser tools and AI writers for freelancers and builders.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/tools/">Tools</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+          </div>
         </div>
+        <div class="footer-bottom"><p>&copy; 2026 CyberScryb. All rights reserved.</p></div>
+      </div>
     </footer>
 
-
-    <section style="max-width:900px; margin:1rem auto; padding:0 1rem; text-align:center;">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+      <ins
+        class="adsbygoogle"
+        style="display: block"
+        data-ad-client="ca-pub-5721233331247292"
+        data-ad-slot="9198647442"
+        data-ad-format="rectangle"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </section>
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "CyberScryb AI Eulogy Writer",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CyberScryb AI Eulogy Writer",
+        "description": "Free AI eulogy writer. Turn your memories into a heartfelt eulogy for a funeral or memorial service, structured for reading aloud. No signup.",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
     </script>
 
     <script src="/js/script.js?v=20261014ux"></script>
     <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
     <script src="/tools/eulogy-writer/eulogy-writer.js"></script>
     <script src="/tools/shared/affiliate-panel.js?v=20261006audit1"></script>
-
-</body>
-
+  </body>
 </html>
