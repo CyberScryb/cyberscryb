@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      AI Borrower Defense Application Helper: Free Claim Map and Prep Packet | CyberScryb
+    </title>
+    <meta
+      name="description"
+      content="Free AI organizer for a borrower defense application: map what your school said, what you relied on, and the harm, then build a first-person statement draft, an evidence index, and a missing-items checklist. Prep only, not legal advice."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://cyberscryb.com/tools/ai-borrower-defense-application-helper/"
+    />
+    <meta
+      property="og:title"
+      content="AI Borrower Defense Application Helper: Free Claim Map and Prep Packet | CyberScryb"
+    />
+    <meta
+      property="og:description"
+      content="Free AI organizer for a borrower defense application: a claim map, a first-person statement draft, an evidence index, and a missing-items checklist from your facts. Prep only, not legal advice."
+    />
+    <meta
+      property="og:url"
+      content="https://cyberscryb.com/tools/ai-borrower-defense-application-helper/"
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Borrower Defense Application Helper: Free Claim Map and Prep Packet | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Free AI organizer for a borrower defense application: a claim map, a first-person statement draft, an evidence index, and a missing-items checklist from your facts. Prep only, not legal advice."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+      .pill-group input[type='radio'],
+      .pill-group input[type='checkbox'] {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s,
+          color 0.15s;
+        user-select: none;
+      }
+      .pill:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .pill-group input:checked + .pill {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--text);
+        box-shadow: 0 0 0 1px #ef4444 inset;
+      }
+      .pill-group input:focus-visible + .pill {
+        outline: 2px solid #f87171;
+        outline-offset: 2px;
+      }
+      .hist-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hist-item {
+        width: 100%;
+        text-align: left;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .hist-item:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .hist-item strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.82rem;
+      }
+      .hist-del {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+      .hist-del:hover {
+        color: #f87171;
+      }
+      .not-lawyer {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        max-width: 42rem;
+      }
+      .not-lawyer strong {
+        color: #f87171;
+      }
+      .date-math-box {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--text);
+      }
+      .date-math-box strong {
+        color: #f87171;
+      }
+      .draft-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .draft-row .lt-input {
+        flex: 1;
+      }
+      .ev-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        align-items: center;
+      }
+      .ev-row .lt-input {
+        flex: 1;
+      }
+      .ev-del {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .ev-del:hover {
+        border-color: #dc2626;
+        color: #f87171;
+      }
+      select.lt-input {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+          calc(100% - 20px) 50%,
+          calc(100% - 15px) 50%;
+        background-size:
+          5px 5px,
+          5px 5px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <style media="print">
+      * {
+        visibility: hidden !important;
+      }
+      #output-text,
+      #output-text * {
+        visibility: visible !important;
+      }
+      #output-text {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        font-family: Georgia, serif;
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+        padding: 0.85in;
+        box-sizing: border-box;
+        white-space: pre-wrap;
+        border: none !important;
+        min-height: auto !important;
+      }
+      .lt-sticky-gen,
+      nav,
+      header,
+      footer,
+      .lt-toolbar,
+      .email-gate {
+        display: none !important;
+      }
+    </style>
+    <script>
+      function printLetter() {
+        var out = document.getElementById('output-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Generate a packet first, then print');
+          else alert('Generate a packet first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Borrower Defense Application Helper",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-borrower-defense-application-helper/",
+        "description": "Free AI organizer for a borrower defense application: a claim map, a first-person statement draft, an evidence index, a chronology, and a missing-items checklist from your facts. Prep only, not legal advice."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is borrower defense?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Borrower defense to repayment is a federal process that lets a borrower ask the U.S. Department of Education to discharge federal student loans when a school misled the borrower or engaged in misconduct related to enrollment or the loan. You apply through StudentAid.gov, describe what the school said or left out, explain what you did because of it, and describe the harm. The Department decides each application on its own facts. This tool only helps you organize your facts before you apply. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does this tool do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool turns your intake into two prep outputs. Claim map mode organizes what the school said or left out, who said it and when, what you did because of it, and the harm, into a claim matrix with gaps flagged. Prep packet mode then builds a first-person statement draft, an evidence index, a chronology, and a missing-items checklist you can print or download as a text file. It does not file anything for you and it does not predict any outcome."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this legal advice, and will it tell me if I qualify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is a prep and organizer tool, not a lawyer and not legal advice. It never predicts whether you qualify, whether your application will be approved, or which rule applies to your loans. It works only from the facts you enter and helps you present them clearly. For advice about your situation, talk to a legal aid organization or an attorney before you file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I actually apply, and what does it cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You apply for free at StudentAid.gov on the borrower defense page: https://studentaid.gov/borrower-defense . Filing is free. Do not pay a company to file for you, to move you up in line, or to guarantee a result. Paid filing offers for borrower defense are a common scam pattern, and no one can guarantee approval. If you need help, free legal aid and borrower advocates are a safer place to start."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What facts should I gather before I start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gather your school name, program or credential, enrollment start and end dates, and your loan disbursement or consolidation date if you know it. Write down the exact statements or omissions you remember, who said them, when, and how they reached you, such as in person, by phone, by email, or in an ad or brochure. Then note what you did because of those statements and the harm that followed. Specific words, dates, and documents help more than general impressions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What evidence helps a borrower defense application?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Helpful evidence includes enrollment agreements, program brochures, ads, emails, texts, call notes, financial aid paperwork, transcripts, and anything that shows what you were promised and what happened instead. Job placement claims, accreditation statements, cost figures, and licensing statements are stronger when you can attach the paper that carried them. The prep packet turns your evidence list into an index and flags what is still missing. Keep copies of everything you submit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I stop paying my loans while I prepare or apply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool does not advise stopping payments. Keep following your servicer instructions while you prepare and after you apply, and ask your servicer directly what happens to your loans and payments while an application is pending. Your servicer can explain your current status and your options in writing. Do not rely on a prep tool for payment decisions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I already applied or was denied?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can still use this tool to organize your facts. Pick the prior application status that fits, then focus on what is new or clearer now: exact statements, dates, documents, and harm you can describe in detail. The claim map will flag thin spots so you can see what to strengthen. This tool cannot tell you whether a new or supplemented application will succeed. A legal aid organization or attorney can review a prior denial with you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I get free help with a borrower defense application?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with the official application and guidance at StudentAid.gov. For free help, look for a legal aid organization near you through the Legal Services Corporation legal aid finder, and read borrower resources from the National Consumer Law Center and the Project on Predatory Student Lending. Legal aid and borrower advocates can review your facts and your draft before you file. This tool is a starting point for organizing, not a substitute for that review."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to organize a borrower defense application with this tool",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter your school and loan facts",
+            "text": "Your borrower type, school, program, enrollment dates, loan dates, what the school said or left out, what you did because of it, and the harm."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Build your claim map",
+            "text": "Get a claim matrix that lines up each statement or omission with who said it, your reliance, the harm, and the evidence you have, with gaps flagged."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Generate your prep packet",
+            "text": "Get a first-person statement draft, an evidence index, a chronology, and a missing-items checklist, then review it and file for free at StudentAid.gov."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI Borrower Defense Application Helper</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI life tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI borrower defense
+            <span style="color: var(--primary)">application helper</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            If your school misled you about jobs, cost, accreditation, or licensing, borrower
+            defense asks you to tell that story with specifics. Enter your facts once and get a
+            claim map, a first-person statement draft, an evidence index, a chronology, and a
+            missing-items checklist you can review before you file for free at StudentAid.gov.
+          </p>
+          <div class="not-lawyer">
+            <strong>Not legal advice.</strong> This is a prep and organizer tool, not a lawyer and
+            not legal advice. It organizes the facts you enter into a claim map and a prep packet.
+            It does not predict whether you qualify or whether an application will be approved, and
+            it does not tell you which rule applies to your loans. Your application must be true and
+            complete, so review every word against your own records before you file, and consider a
+            free legal aid review.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Claim map: statement, reliance, harm, evidence</span>
+          <span><i></i> Full prep packet: statement draft, index, chronology</span>
+          <span><i></i> Missing-items checklist from your own facts</span>
+          <span><i></i> Packets save on this device</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>Enter your school and loan facts</strong
+            ><span
+              >Your borrower type, school, program, enrollment dates, loan dates, what the school
+              said or left out, what you did because of it, and the harm.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Build your claim map</strong
+            ><span
+              >Get a claim matrix that lines up each statement or omission with who said it, your
+              reliance, the harm, and the evidence you have, with gaps flagged.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Generate your prep packet</strong
+            ><span
+              >Get a first-person statement draft, an evidence index, a chronology, and a
+              missing-items checklist, ready to print, download, and review before you file.</span
+            >
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; Intake</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Claim map</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Prep packet</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Build your borrower defense packet</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Packet mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button type="button" class="lt-chip" data-mode="claim-map" aria-pressed="false">
+                  Claim map
+                </button>
+                <button type="button" class="lt-chip" data-mode="prep-packet" aria-pressed="false">
+                  Prep packet
+                </button>
+              </div>
+              <input type="hidden" id="mode-value" value="claim-map" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Claim map mode</strong>A claim matrix from your facts: each statement or
+                omission lined up with who said it and when, what you did because of it, the harm,
+                and the evidence you have. Gaps are flagged so you can see what to strengthen. Run
+                this first; the prep packet reuses it.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top">
+                  <span>Brief strength</span><span id="lt-ready-pct">0%</span>
+                </div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">
+                  Pick your borrower type, add your school and enrollment dates, then describe what
+                  the school said or left out.
+                </p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="applicant_name"
+                    >Your name <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="applicant_name"
+                    type="text"
+                    placeholder="e.g. Jordan Lee"
+                    data-label="Your name"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="school_name"
+                    >School name <span class="cs-req" aria-hidden="true">*</span></label
+                  ><input
+                    class="lt-input"
+                    id="school_name"
+                    type="text"
+                    placeholder="e.g. Example Career College, Phoenix campus"
+                    data-label="School name"
+                    aria-required="true"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="borrower-type-label"
+                  >Borrower type <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="borrower-type-label">
+                  <input
+                    type="radio"
+                    id="bt_student"
+                    name="borrower_type"
+                    value="Student borrower"
+                  /><label class="pill" for="bt_student">Student borrower</label>
+                  <input
+                    type="radio"
+                    id="bt_parent_plus"
+                    name="borrower_type"
+                    value="Parent PLUS borrower"
+                  /><label class="pill" for="bt_parent_plus">Parent PLUS borrower</label>
+                  <input
+                    type="radio"
+                    id="bt_dependent"
+                    name="borrower_type"
+                    value="Borrower for a dependent"
+                  /><label class="pill" for="bt_dependent">Borrower for a dependent</label>
+                  <input type="radio" id="bt_unsure" name="borrower_type" value="Not sure" /><label
+                    class="pill"
+                    for="bt_unsure"
+                    >Not sure</label
+                  >
+                </div>
+                <input
+                  type="hidden"
+                  id="borrower_type"
+                  data-label="Borrower type"
+                  aria-required="true"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="program_credential"
+                  >Program or credential <span class="cs-req" aria-hidden="true">*</span></label
+                ><input
+                  class="lt-input"
+                  id="program_credential"
+                  type="text"
+                  placeholder="e.g. Medical assisting certificate, 12-month program"
+                  data-label="Program or credential"
+                  aria-required="true"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="lt-row">
+                <div class="lt-field">
+                  <label class="lt-label" for="enrollment_start_date"
+                    >Enrollment start date <span class="cs-req" aria-hidden="true">*</span></label
+                  ><input
+                    class="lt-input"
+                    id="enrollment_start_date"
+                    type="date"
+                    data-label="Enrollment start date"
+                    aria-required="true"
+                    style="color-scheme: dark"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="enrollment_end_date"
+                    >Enrollment end date <span class="cs-req" aria-hidden="true">*</span></label
+                  ><input
+                    class="lt-input"
+                    id="enrollment_end_date"
+                    type="date"
+                    data-label="Enrollment end date"
+                    aria-required="true"
+                    style="color-scheme: dark"
+                  />
+                </div>
+              </div>
+              <div class="date-math-box" id="date-math-box" aria-live="polite">
+                <strong>Date math:</strong> enter your enrollment start and end dates to see your
+                enrollment span and how long it has been since enrollment ended. Calendar math from
+                the dates you entered only.
+              </div>
+              <input
+                type="hidden"
+                id="date_math"
+                data-label="Computed enrollment span and time since enrollment ended (calendar math from your dates)"
+              />
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label" for="loan_disbursement_date"
+                  >Loan disbursement or consolidation date
+                  <span class="cs-optional">(optional)</span></label
+                ><input
+                  class="lt-input"
+                  id="loan_disbursement_date"
+                  type="text"
+                  placeholder="e.g. First disbursed September 2018; consolidated March 2021"
+                  data-label="Loan disbursement or consolidation date"
+                  autocomplete="off"
+                />
+                <p class="lt-hint">
+                  Copy this from your loan records if you have them. If you do not know, leave it
+                  blank rather than guessing.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="loan-status-label"
+                  >Loan status <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="loan-status-label">
+                  <input
+                    type="radio"
+                    id="ls_repayment"
+                    name="loan_status"
+                    value="In repayment"
+                  /><label class="pill" for="ls_repayment">In repayment</label>
+                  <input type="radio" id="ls_default" name="loan_status" value="In default" /><label
+                    class="pill"
+                    for="ls_default"
+                    >In default</label
+                  >
+                  <input
+                    type="radio"
+                    id="ls_deferment"
+                    name="loan_status"
+                    value="In school, deferment, or forbearance"
+                  /><label class="pill" for="ls_deferment">In school/deferment/forbearance</label>
+                  <input type="radio" id="ls_paid" name="loan_status" value="Paid in full" /><label
+                    class="pill"
+                    for="ls_paid"
+                    >Paid in full</label
+                  >
+                  <input type="radio" id="ls_unsure" name="loan_status" value="Not sure" /><label
+                    class="pill"
+                    for="ls_unsure"
+                    >Not sure</label
+                  >
+                </div>
+                <input
+                  type="hidden"
+                  id="loan_status"
+                  data-label="Loan status"
+                  aria-required="true"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="misconduct-label"
+                  >What went wrong <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="misconduct-label">
+                  <input
+                    type="checkbox"
+                    id="mc_jobs"
+                    name="misconduct_category"
+                    value="Promised jobs or earnings that did not happen"
+                  /><label class="pill" for="mc_jobs"
+                    >Promised jobs or earnings that did not happen</label
+                  >
+                  <input
+                    type="checkbox"
+                    id="mc_accreditation"
+                    name="misconduct_category"
+                    value="Misled about accreditation or transfer of credits"
+                  /><label class="pill" for="mc_accreditation"
+                    >Misled about accreditation or transfer of credits</label
+                  >
+                  <input
+                    type="checkbox"
+                    id="mc_cost"
+                    name="misconduct_category"
+                    value="Misled about cost or loans"
+                  /><label class="pill" for="mc_cost">Misled about cost or loans</label>
+                  <input
+                    type="checkbox"
+                    id="mc_licensing"
+                    name="misconduct_category"
+                    value="Misled about licensing or certification"
+                  /><label class="pill" for="mc_licensing"
+                    >Misled about licensing or certification</label
+                  >
+                  <input
+                    type="checkbox"
+                    id="mc_pressure"
+                    name="misconduct_category"
+                    value="Recruiting pressure or false urgency"
+                  /><label class="pill" for="mc_pressure"
+                    >Recruiting pressure or false urgency</label
+                  >
+                  <input
+                    type="checkbox"
+                    id="mc_closed"
+                    name="misconduct_category"
+                    value="School closed or program ended"
+                  /><label class="pill" for="mc_closed">School closed or program ended</label>
+                  <input
+                    type="checkbox"
+                    id="mc_other"
+                    name="misconduct_category"
+                    value="Other misleading statement or omission"
+                  /><label class="pill" for="mc_other"
+                    >Other misleading statement or omission</label
+                  >
+                </div>
+                <p class="lt-hint">
+                  Pick every one that fits. Plain descriptions only; the next fields carry the
+                  specifics.
+                </p>
+                <input
+                  type="hidden"
+                  id="misconduct_categories"
+                  data-label="What went wrong"
+                  aria-required="true"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="exact_statements"
+                  >Exact statements or omissions
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="exact_statements"
+                  class="lt-area"
+                  data-label="Exact statements or omissions"
+                  aria-required="true"
+                  placeholder="Example: The admissions rep said 9 out of 10 graduates get hired within 6 months and that starting pay was around 22 dollars an hour. The brochure said credits transfer to most state colleges. No one told me the program was not accredited for the license I needed."
+                ></textarea>
+                <p class="lt-hint">
+                  The words as you remember them, and what was left out. Quote brochures, ads, or
+                  emails when you have them.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="who_said_when_how"
+                  >Who said it, when, and how
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="who_said_when_how"
+                  class="lt-area"
+                  data-label="Who said it, when, and how it was communicated"
+                  aria-required="true"
+                  placeholder="Example: Admissions representative, in person at the campus tour in August 2018. The job claim was repeated in a follow-up email the next week. The transfer claim was in the printed program brochure I still have."
+                ></textarea>
+                <p class="lt-hint">
+                  Names or roles, dates or seasons, and the channel: in person, phone, email, text,
+                  ad, or brochure.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="reliance"
+                  >What you did because of it
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="reliance"
+                  class="lt-area"
+                  data-label="Reliance: what you did because of the statements"
+                  aria-required="true"
+                  placeholder="Example: I enrolled the same week and signed the loan paperwork because of the job placement claim. I turned down a community college program that cost less because I believed the credits would transfer and the license path was covered."
+                ></textarea>
+                <p class="lt-hint">
+                  Enrolling, staying enrolled, borrowing, turning down another school, or paying
+                  costs you would not have paid.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="harm"
+                  >Harm <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="harm"
+                  class="lt-area"
+                  data-label="Harm"
+                  aria-required="true"
+                  placeholder="Example: I finished the program but could not sit for the license exam, so the jobs the school described were closed to me. I owe the full loan balance, my credits did not transfer, and I lost two years I could have spent in an accredited program."
+                ></textarea>
+                <p class="lt-hint">
+                  Debt you carry, jobs or licenses you could not get, credits that did not transfer,
+                  time lost, and money paid out of pocket.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Evidence and supporting documents
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <div id="evidence-list"></div>
+                <button type="button" class="lt-ghost" id="evidence-add" style="margin-top: 0.5rem">
+                  + Add evidence item
+                </button>
+                <p class="lt-hint">
+                  Enrollment agreement, program brochure, ads, emails, texts, call notes, financial
+                  aid paperwork, transcripts, and anything showing what was promised and what
+                  happened instead.
+                </p>
+                <input type="hidden" id="evidence_summary" data-label="Evidence you have" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="complaints_findings"
+                  >Complaints or legal findings, only if you have them
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="complaints_findings"
+                  class="lt-area"
+                  data-label="Complaints or legal findings you can supply"
+                  placeholder="Example: I filed a complaint with the state attorney general in 2020 and kept the confirmation. Leave this blank if you do not have anything like this."
+                ></textarea>
+                <p class="lt-hint">
+                  Only include complaints, investigations, or findings you can actually point to. Do
+                  not guess or repeat rumors here.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="prior-status-label"
+                  >Prior application status <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="prior-status-label">
+                  <input
+                    type="radio"
+                    id="pa_never"
+                    name="prior_application_status"
+                    value="Never applied"
+                  /><label class="pill" for="pa_never">Never applied</label>
+                  <input
+                    type="radio"
+                    id="pa_pending"
+                    name="prior_application_status"
+                    value="Applied and pending"
+                  /><label class="pill" for="pa_pending">Applied and pending</label>
+                  <input
+                    type="radio"
+                    id="pa_denied"
+                    name="prior_application_status"
+                    value="Applied and denied"
+                  /><label class="pill" for="pa_denied">Applied and denied</label>
+                  <input
+                    type="radio"
+                    id="pa_unsure"
+                    name="prior_application_status"
+                    value="Not sure"
+                  /><label class="pill" for="pa_unsure">Not sure</label>
+                </div>
+                <input
+                  type="hidden"
+                  id="prior_application_status"
+                  data-label="Prior application status"
+                  aria-required="true"
+                />
+              </div>
+              <input type="hidden" id="claim_map" data-label="Claim map result from prior step" />
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input"
+                  >Anything else that belongs in the record
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  class="lt-area"
+                  placeholder="Example: A classmate kept the same brochure and will confirm the tour statements. The school changed its name a year after I left. I already have my transcript and loan history printed."
+                ></textarea>
+                <p class="lt-hint">
+                  <span id="char-live">0</span> characters &middot; One or two sentences is enough.
+                  Plain facts, in your own words.
+                </p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen">
+                <span class="btn-text">Generate</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="lt-gen-sub">
+                Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot;
+                <span id="lt-save-hint">Autosaves as you type</span>
+              </p>
+              <div class="lt-actions">
+                <button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button>
+              </div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)"
+                  >Not legal advice. This is a borrower defense prep and organizer tool for your
+                  review, ideally with a legal aid organization or attorney.</strong
+                >
+                It builds a claim map and a prep packet from your facts only. It does not predict
+                whether you qualify, whether an application will be approved, or which rule applies
+                to your loans, and it will not invent facts. Filing is free at
+                <a href="https://studentaid.gov/borrower-defense">StudentAid.gov</a>; do not pay
+                anyone to file for you or to guarantee a result. Your application must be true and
+                complete. Keep following your servicer instructions; this tool does not advise
+                stopping payments. When you generate, your intake is sent to our AI service to draft
+                your packet.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your output</h2>
+                <div class="lt-toolbar">
+                  <span
+                    id="usage-counter"
+                    style="font-size: 0.72rem; color: var(--text-faint)"
+                  ></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>
+                    Download
+                  </button>
+                  <button type="button" class="lt-icon-btn" onclick="printLetter()">
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="lt-loading hidden">
+                  <div class="lt-spin"></div>
+                  <p>Building your packet&hellip;</p>
+                  <small>From your facts, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your claim map and prep packet will appear here.<br /><br />1. Enter your
+                    school, dates, and what the school said or left out<br />2. Generate the claim
+                    map first<br />3. Then generate the prep packet</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved packets</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-drafts-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Name a packet to save this exact intake plus your generated claim map and prep
+                  packet, on this device. Reload it anytime to keep working on it.
+                </p>
+                <div class="draft-row">
+                  <input
+                    class="lt-input"
+                    id="draft-name"
+                    type="text"
+                    aria-label="Packet name"
+                    placeholder="Packet name, e.g. Borrower defense draft v1"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="save-draft-btn">Save packet</button>
+                </div>
+                <ul class="hist-list" id="drafts-list" style="margin-top: 0.75rem">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No saved packets yet.</li>
+                </ul>
+                <div class="draft-row">
+                  <button
+                    type="button"
+                    class="lt-ghost"
+                    id="packet-download-btn"
+                    style="width: 100%"
+                  >
+                    Download packet (.txt)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-history-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Saved on this device when you generate. Tap one to reload it.
+                </p>
+                <ul class="hist-list" id="past-letters-list">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>
+                  A recruiter promised strong job placement or starting pay, and the jobs or pay
+                  never materialized after you finished
+                </li>
+                <li>
+                  You were told your credits would transfer or the school was accredited, and
+                  another school or employer would not accept them
+                </li>
+                <li>
+                  The cost or loan picture you were shown at enrollment does not match what you
+                  actually borrowed and now owe
+                </li>
+                <li>
+                  You finished a program and learned it did not qualify you for the license or
+                  certification the school described
+                </li>
+                <li>
+                  You felt rushed to enroll and sign loan papers on the spot, with deadlines that
+                  turned out not to be real
+                </li>
+                <li>
+                  Your school closed or your program ended, and you need your facts and documents
+                  organized before you apply
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">
+            What actually matters
+          </h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>Exact words beat general impressions</h3>
+              <p>
+                A strong application names the statement: what was said, who said it, when, and how
+                it reached you. A brochure line, an email, or a tour script you can quote carries
+                more weight than a general memory that the school oversold the program. The claim
+                map keeps each statement separate so nothing blurs together.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Reliance and harm need their own lines</h3>
+              <p>
+                It is not enough that a statement was wrong. Your packet should show what you did
+                because of it, such as enrolling, borrowing, or turning down another school, and the
+                harm that followed, such as debt, a blocked license, or credits that did not
+                transfer. Keep those two threads explicit for every claim.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Paper closes gaps</h3>
+              <p>
+                Enrollment agreements, brochures, ads, emails, and financial aid paperwork are what
+                a reviewer can check. If a claim rests only on memory, the missing-items checklist
+                will say so, and you can decide what to hunt down before you file. Keep copies of
+                everything you submit.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Filing is free, and help is free</h3>
+              <p>
+                You file for free at
+                <a href="https://studentaid.gov/borrower-defense">StudentAid.gov</a>. Do not pay a
+                company to file for you or to guarantee a result. For a free review, use the
+                <a href="https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+                  >Legal Services Corporation legal aid finder</a
+                >
+                to find legal aid near you, and read borrower resources from the National Consumer
+                Law Center and the
+                <a href="https://www.ppsl.org/borrower-defense-faqs"
+                  >Project on Predatory Student Lending</a
+                >. Keep following your servicer instructions in the meantime; this tool does not
+                advise stopping payments.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>What is borrower defense?</summary>
+              <p>
+                Borrower defense to repayment is a federal process that lets a borrower ask the U.S.
+                Department of Education to discharge federal student loans when a school misled the
+                borrower or engaged in misconduct related to enrollment or the loan. You apply
+                through StudentAid.gov, describe what the school said or left out, explain what you
+                did because of it, and describe the harm. The Department decides each application on
+                its own facts. This tool only helps you organize your facts before you apply. This
+                is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What does this tool do?</summary>
+              <p>
+                This tool turns your intake into two prep outputs. Claim map mode organizes what the
+                school said or left out, who said it and when, what you did because of it, and the
+                harm, into a claim matrix with gaps flagged. Prep packet mode then builds a
+                first-person statement draft, an evidence index, a chronology, and a missing-items
+                checklist you can print or download as a text file. It does not file anything for
+                you and it does not predict any outcome.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Is this legal advice, and will it tell me if I qualify?</summary>
+              <p>
+                No. This is a prep and organizer tool, not a lawyer and not legal advice. It never
+                predicts whether you qualify, whether your application will be approved, or which
+                rule applies to your loans. It works only from the facts you enter and helps you
+                present them clearly. For advice about your situation, talk to a legal aid
+                organization or an attorney before you file.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Where do I actually apply, and what does it cost?</summary>
+              <p>
+                You apply for free at StudentAid.gov on the borrower defense page:
+                https://studentaid.gov/borrower-defense . Filing is free. Do not pay a company to
+                file for you, to move you up in line, or to guarantee a result. Paid filing offers
+                for borrower defense are a common scam pattern, and no one can guarantee approval.
+                If you need help, free legal aid and borrower advocates are a safer place to start.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What facts should I gather before I start?</summary>
+              <p>
+                Gather your school name, program or credential, enrollment start and end dates, and
+                your loan disbursement or consolidation date if you know it. Write down the exact
+                statements or omissions you remember, who said them, when, and how they reached you,
+                such as in person, by phone, by email, or in an ad or brochure. Then note what you
+                did because of those statements and the harm that followed. Specific words, dates,
+                and documents help more than general impressions.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What evidence helps a borrower defense application?</summary>
+              <p>
+                Helpful evidence includes enrollment agreements, program brochures, ads, emails,
+                texts, call notes, financial aid paperwork, transcripts, and anything that shows
+                what you were promised and what happened instead. Job placement claims,
+                accreditation statements, cost figures, and licensing statements are stronger when
+                you can attach the paper that carried them. The prep packet turns your evidence list
+                into an index and flags what is still missing. Keep copies of everything you submit.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Should I stop paying my loans while I prepare or apply?</summary>
+              <p>
+                This tool does not advise stopping payments. Keep following your servicer
+                instructions while you prepare and after you apply, and ask your servicer directly
+                what happens to your loans and payments while an application is pending. Your
+                servicer can explain your current status and your options in writing. Do not rely on
+                a prep tool for payment decisions.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What if I already applied or was denied?</summary>
+              <p>
+                You can still use this tool to organize your facts. Pick the prior application
+                status that fits, then focus on what is new or clearer now: exact statements, dates,
+                documents, and harm you can describe in detail. The claim map will flag thin spots
+                so you can see what to strengthen. This tool cannot tell you whether a new or
+                supplemented application will succeed. A legal aid organization or attorney can
+                review a prior denial with you.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Where can I get free help with a borrower defense application?</summary>
+              <p>
+                Start with the official application and guidance at StudentAid.gov. For free help,
+                look for a legal aid organization near you through the Legal Services Corporation
+                legal aid finder, and read borrower resources from the National Consumer Law Center
+                and the Project on Predatory Student Lending. Legal aid and borrower advocates can
+                review your facts and your draft before you file. This tool is a starting point for
+                organizing, not a substitute for that review.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">
+            Related tools and guides
+          </h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-apply-for-borrower-defense/"
+              ><strong>How to Apply for Borrower Defense</strong
+              ><small
+                >The companion guide: what to gather, how to describe each claim, and how to file
+                for free</small
+              ></a
+            >
+            <a href="/tools/ai-debt-collection-defense-prep-coach/"
+              ><strong>AI Debt Collection Defense Prep Coach</strong
+              ><small>Organize your facts if a debt collector comes after you</small></a
+            >
+            <a href="/tools/ai-goodwill-letter-writer/"
+              ><strong>AI Goodwill Letter Writer</strong
+              ><small>Ask a creditor to remove a late payment with a goodwill letter</small></a
+            >
+            <a href="/tools/sap-appeal-letter/"
+              ><strong>SAP Appeal Letter</strong
+              ><small>Appeal a satisfactory academic progress decision at your school</small></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true">
+        <button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button>
+      </div>
+      <!-- AdSense: Below Tool -->
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      <!-- AdSense: After Footer -->
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="rectangle"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Practical AI life tools. Not legal, medical, or tax advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo identifier</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CyberScryb. Not legal advice. Review every borrower defense packet before
+            you file, and file for free at StudentAid.gov.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/shared/tool-handoff.js?v=20261031handoff"></script>
+    <script src="/tools/ai-borrower-defense-application-helper/ai-borrower-defense-application-helper.js?v=20261125a1"></script>
+    <script>
+      (function () {
+        if (!window.ToolHandoff) return;
+        window.ToolHandoff.receiveHandoff({
+          story: 'exact_statements',
+          state: 'school_name',
+          sender: 'applicant_name',
+          evidence: 'tool-input',
+        });
+      })();
+    </script>
+  </body>
+</html>

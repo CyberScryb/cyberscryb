@@ -1,339 +1,928 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-
-
-    <meta charset="UTF-8">
-<meta name="theme-color" content="#09090b">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Poem Generator &mdash; Free Poetry Writer | CyberScryb</title>
-    <meta name="description" content="Write an original poem from a theme, memory, or single image in seconds. Free AI poem generator: haiku, sonnet, free verse, limerick, acrostic, ballad, ode. No signup.">
-    <meta property="og:image" content="https://cyberscryb.com/og-image.png">
-    <meta property="og:title" content="AI Poem Generator &mdash; Free Poetry Writer | CyberScryb">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AI Poem Generator &mdash; Free Poetry Writer | CyberScryb">
-    <meta name="twitter:description" content="Write an original poem from a theme or memory in seconds. Free AI poem generator, no signup.">
-    <meta name="twitter:image" content="https://cyberscryb.com/og-image.png">
-    <link rel="canonical" href="https://cyberscryb.com/tools/poem-generator/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta
+      name="description"
+      content="Write an original poem from a theme, memory, or single image in seconds. Free AI poem generator: haiku, sonnet, free verse, limerick, acrostic, ballad, ode. No signup."
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:title" content="AI Poem Generator &mdash; Free Poetry Writer | CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Poem Generator &mdash; Free Poetry Writer | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Write an original poem from a theme or memory in seconds. Free AI poem generator, no signup."
+    />
+    <meta name="twitter:image" content="https://cyberscryb.com/og-image.png" />
+    <link rel="canonical" href="https://cyberscryb.com/tools/poem-generator/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=20261014ux">
-    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1">
-    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1">
-
-
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
 
     <!-- Google AdSense -->
 
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <link rel="icon" type="image/png" href="/mascot-icon.png">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What poem types can the AI poem generator write?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Haiku (5-7-5 syllables), sonnet (14 lines), free verse, limerick (five lines, AABBA), acrostic (first letters spell a word), ballad (storytelling quatrains), and ode (a praise poem). Pick the form and the tone, and the draft follows the real rules of that form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get a good poem from an AI generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Give it one concrete image instead of an abstraction. My grandmother's porch at dusk, the swing chain creaking, beats the word nostalgia every time. The generator drafts from what you feed it, so specifics in means specifics out. If the first draft feels flat, add one true detail only you know and generate again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the poem rhyme?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only where the form demands it. Limericks and ballads rhyme by design, and sonnets usually carry a rhyme scheme. Haiku and free verse generally do not rhyme. Forcing rhyme where it does not belong is how poems start sounding like greeting cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this poem generator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The poem generator is 100% free with no accounts and no signup required. Pick a form, describe your theme, and generate as many drafts as you need."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the poem the AI generates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You do. Treat the generated poem as yours to use, edit, and share, for a wedding, a card, a post, or anywhere else. If the use is published or commercial, check the rules in your own jurisdiction on AI-assisted work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is what I enter kept private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your theme and settings are sent to our AI service, which uses Google Gemini, to generate the poem. CyberScryb does not intentionally store prompts or results in our application database or use them to train our own models. Provider processing and retention follow the policies described on our privacy page. Avoid entering sensitive details you would not want sent to an AI service."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write a poem for a specific person or occasion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Put the name in the Name or Word field and describe one real memory or detail about that person in the theme box. A dedication, a birthday, an anniversary, or a wedding reading all work better when the poem carries one true detail instead of general praise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a haiku, a sonnet, and free verse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A haiku is three lines of 5, 7, and 5 syllables, usually built around one sharp image. A sonnet is 14 lines, traditionally with a rhyme scheme and a turn in the argument near the end. Free verse has no fixed meter or rhyme scheme, so the line breaks and images carry the poem."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the poem after it is generated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and you should. Read the draft aloud, swap the line that feels off, cut any stanza that does not earn its place, and add the detail only you know. The generator gives you a strong first draft. The finished poem is the one you revised."
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
 
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What poem types can the AI poem generator write?",
-      "acceptedAnswer": {
-        "text": "Haiku (5-7-5 syllables), sonnet (14 lines), free verse, limerick (five lines, AABBA), acrostic (first letters spell a word), ballad (storytelling quatrains), and ode (a praise poem). Pick the form and the tone, and the draft follows the form's real rules."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I get a good poem from an AI generator?",
-      "acceptedAnswer": {
-        "text": "Give it one concrete image instead of an abstraction. 'My grandmother's porch at dusk, the swing chain creaking' beats 'nostalgia' every time. The AI drafts from what you feed it — specifics in, specifics out."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will the poem rhyme?",
-      "acceptedAnswer": {
-        "text": "Only where the form demands it. Limericks and ballads rhyme; haiku and free verse generally do not. Forcing rhyme where it does not belong is how poems start sounding like greeting cards."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this poem generator free?",
-      "acceptedAnswer": {
-        "text": "Yes. 100% free with no accounts and no signup required."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Who owns the poem the AI generates?",
-      "acceptedAnswer": {
-        "text": "You do. Treat the generated poem as yours to use, edit, and share — for a wedding, a card, a post, anywhere. If it is for a published or commercial use, check your own jurisdiction's rules on AI-assisted work."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is what I enter kept private?",
-      "acceptedAnswer": {
-        "text": "Your input is sent securely to our AI service to generate the poem and is not stored after the request completes. Avoid entering sensitive details you would not want shared."
-      }
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/css/consent.css?v=20261014ux">
-<script src="/js/consent.js?v=20261006audit1" defer></script>
-</head>
-
-<body>
-
+  <body>
     <header>
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="nav-logo">
-                    <a href="/" style="display: flex; align-items: center; text-decoration: none;">
-                        <img src="/mascot-icon.webp" alt="" aria-hidden="true" width="32" height="32" class="logo">
-                        <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--text); margin-left: 10px;">CyberScryb</span>
-                    </a>
-                </div>
-                                                <ul class="nav-menu">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/tools/" class="active">Tools</a></li>
-                    <li><a href="/guides/">Guides</a></li>
-                    <li><a href="/blog/">Blog</a></li>
-                    <li><a href="/about/">About</a></li>
-                </ul>
-                <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-            </div>
-        </nav>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
     </header>
 
-    <nav aria-label="Breadcrumb" style="max-width:1200px; margin:1rem auto 0; padding:0 1.5rem; font-size:0.85rem; color:var(--text-faint); display:flex; align-items:center; gap:8px;">
-        <a href="/" style="color: var(--text-muted); text-decoration:none;">Home</a>
-        <span style="color:var(--border-strong); margin:0 4px;">&rsaquo;</span>
-        <a href="/tools/" style="color: var(--text-muted); text-decoration:none;">Tools</a>
-        <span style="color:var(--border-strong); margin:0 4px;">&rsaquo;</span>
-        <span style="color: var(--primary);">Poem Generator</span>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">Poem Generator</span>
     </nav>
 
     <main>
-        <section class="hero" style="min-height: 40vh; padding-top: 80px;">
-            <div class="hero-container">
-                <div class="badge" style="background: rgba(220,38,38, 0.1); color: var(--primary-soft); padding: 5px 10px; border-radius: 4px; display: inline-block; margin-bottom: 1rem; border: 1px solid rgba(220,38,38, 0.3);">AI-Powered
-                </div>
-                <h1 class="hero-title" style="font-size: 2.5rem;">AI <span style="color: var(--primary);">Poem</span> Generator</h1>
-                <p class="hero-subtitle">Turn a feeling, a memory, or a single image into a real poem &mdash; haiku to ballad, in your tone, in seconds.</p>
-            </div>
-        </section>
-
-        <section class="tool-content" style="padding: 2rem 0;">
-            <div class="container">
-                <div class="humanizer-container" style="background: transparent; box-shadow: none;">
-                    <div class="panel input-panel" style="background: var(--card); border: 1px solid var(--border);">
-                        <div class="panel-header">
-                            <h2 style="font-size: 1.5rem; margin: 0;">Your Theme
-                            </h2>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <button id="sample-btn" type="button" class="icon-btn" title="Load a realistic sample theme" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding: 4px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 500;">Try Sample</button>
-                                <span class="step-badge" style="background: var(--primary); color: #000;">Step 1</span>
-                            </div>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="tool-input" style="color: var(--text-muted);">Theme, Topic, or Image <span class="cs-req" aria-hidden="true">*</span></label>
-                            <textarea id="tool-input" aria-required="true" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); height:150px;" placeholder="What is the poem about? Give one concrete image: a place, a moment, a person, a feeling. The more specific, the better the poem."></textarea>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="acrostic-word" style="color: var(--text-muted);">Name or Word <span style="color: var(--text-faint); font-size: 0.8rem;">(for acrostic, or to dedicate the poem)</span> <span class="cs-optional">(optional)</span></label>
-                            <input id="acrostic-word" type="text" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-size:0.9rem;" placeholder="e.g. MARA — the letters the acrostic will spell">
-                        </div>
-
-                        <div class="input-group">
-                            <label for="poem-type" style="color: var(--text-muted);">Poem Type <span class="cs-optional">(optional)</span></label>
-                            <select id="poem-type" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.9rem;">
-                                <option value="Free Verse, no strict meter or rhyme" selected>Free Verse</option>
-                                <option value="Haiku, 3 lines in 5-7-5 syllables">Haiku</option>
-                                <option value="Sonnet, 14 lines">Sonnet</option>
-                                <option value="Limerick, 5 lines in AABBA rhyme">Limerick</option>
-                                <option value="Acrostic, first letters spell the given word">Acrostic</option>
-                                <option value="Ballad, storytelling quatrains">Ballad</option>
-                                <option value="Ode, a praise poem">Ode</option>
-                            </select>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="poem-tone" style="color: var(--text-muted);">Tone <span class="cs-optional">(optional)</span></label>
-                            <select id="poem-tone" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.9rem;">
-                                <option value="Nostalgic and tender" selected>Nostalgic</option>
-                                <option value="Romantic and intimate">Romantic</option>
-                                <option value="Playful and light">Playful</option>
-                                <option value="Melancholic and bittersweet">Melancholic</option>
-                                <option value="Hopeful and uplifting">Hopeful</option>
-                                <option value="Whimsical and strange">Whimsical</option>
-                                <option value="Dark and brooding">Dark</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label for="poem-length" style="color: var(--text-muted);">Length <span class="cs-optional">(optional)</span></label>
-                            <select id="poem-length" style="width:100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding:12px; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.9rem;">
-                                <option value="Short, one or two stanzas" selected>Short</option>
-                                <option value="Medium, three or four stanzas">Medium</option>
-                                <option value="Long, five or more stanzas">Long</option>
-                            </select>
-                        </div>
-                        <button id="generate-btn" class="primary-btn" style="background: #ef4444; border: none; color: #000; font-family: var(--font-brand), Georgia, serif; font-weight: 600;">
-                            <span class="btn-text">Write the Poem</span>
-                            <span class="btn-icon">&rarr;</span>
-                        </button>
-                    </div>
-
-                    <div class="panel output-panel" style="background: var(--card); border: 1px solid var(--border);">
-                        <div class="panel-header">
-                            <h2 style="font-size: 1.5rem; margin: 0;">Your Poem
-                            </h2>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <span id="usage-counter" style="font-size:0.7rem; color: var(--text-muted); font-family:'JetBrains Mono',monospace;"></span>
-                                <button id="copy-btn" class="icon-btn" title="Copy to Clipboard" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">Copy</button>
-                                <button id="share-btn" class="icon-btn" title="Share result" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">Share</button>
-                            </div>
-                        </div>
-                        <div class="output-wrapper">
-                            <div id="output-text" class="output-content" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);">
-                                <span class="placeholder" style="color:var(--text-faint);">Your poem will appear here...</span>
-                            </div>
-                            <div id="loading-indicator" class="hidden">
-                                <div class="spinner" style="border-top-color: var(--primary-soft);"></div>
-                                <p style="color: var(--primary);">Writing your poem with Gemini 3.1 Pro...</p>
-                            </div>
-                        </div>
-                        <div class="stats-bar" style="border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-muted);">
-                            <span id="word-count"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">Specific In, Specific Out</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">Poetry is the one form where abstraction is the enemy. "Love is beautiful" is a thought. "Your coffee cup still warm on the counter when I got home" is a poem waiting to happen. The generator drafts from what you give it &mdash; feed it a real image and it will give you a real poem back.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">Pick a form that fits the occasion. A haiku suits a quiet moment; a ballad suits a story with a beginning and an end; an ode suits the person or thing you cannot stop praising. Then read the draft aloud. A poem that works on the tongue works on the page.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;">The draft is a starting point, not a verdict. Swap the one line that feels off. Cut the stanza that does not earn its keep. The best version of any poem is the one you finished.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">How It Works</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 1: Describe the theme.</strong> One concrete image beats a paragraph of adjectives. A place, a moment, a person.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 2: Choose the form, tone, and length.</strong> Haiku for quiet moments, ballad for stories, ode for praise.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 3: Generate and read aloud.</strong> The ear catches what the eye misses &mdash; stumble points, forced rhymes, dead lines.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Step 4: Make it yours.</strong> Swap lines, cut stanzas, add the detail only you know. The poem is yours to use however you like.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h2 style="color: var(--primary-soft); font-family: var(--font-brand), Georgia, serif; font-size:1.3rem; margin-bottom:1rem;">Real Ways People Use It</h2>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Wedding readings:</strong> A short ode or free verse for the ceremony, shaped around the couple's actual story.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Cards and gifts:</strong> An acrostic spelling a name turns a blank card into something they keep.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Memorials:</strong> A quiet haiku or free verse for the program, the stone, or the toast.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Social captions:</strong> A two-stanza free verse that says more than a paragraph of hashtags.</p>
-                    <p style="color: var(--text-muted); line-height:1.8; margin-bottom:1rem;"><strong style="color: var(--text);">Classroom starters:</strong> A quick limerick to break the ice, then a real discussion of how form shapes meaning.</p>
-                </div>
-
-                <div class="geo-card" style="background: var(--card); border: 1px solid var(--border); margin-top: 2rem; padding: 2rem; border-radius: 12px;">
-                    <h3 style="color: var(--primary-soft); margin-bottom:1.5rem;">Frequently Asked Questions</h3>
-                    <details>
-                        <summary>Is what I type private?</summary>
-                        <p>Your input is sent to our AI service to generate your result. No account, no signup, and nothing is linked to your identity. We count anonymous usage per tool for analytics. Your text is never sold.</p>
-                    </details>
-                    <div class="faq-item"><h4>What poem types can the AI poem generator write?</h4><p>Haiku, sonnet, free verse, limerick, acrostic, ballad, and ode — each following the form's real rules.</p></div>
-                    <div class="faq-item"><h4>How do I get a good poem from an AI generator?</h4><p>Give it one concrete image instead of an abstraction. Specifics in, specifics out.</p></div>
-                    <div class="faq-item"><h4>Will the poem rhyme?</h4><p>Only where the form demands it — limericks and ballads rhyme; haiku and free verse generally do not.</p></div>
-                    <div class="faq-item"><h4>Is this poem generator free?</h4><p>Yes. 100% free with no accounts and no signup required.</p></div>
-                    <div class="faq-item"><h4>Who owns the poem the AI generates?</h4><p>You do. Use, edit, and share it anywhere — for published or commercial use, check your jurisdiction's rules on AI-assisted work.</p></div>
-                    <div class="faq-item"><h4>Is what I enter kept private?</h4><p>Your input is sent securely to our AI service to generate the poem and is not stored after the request completes.</p></div>
-                    <p style="margin-top:1.5rem; color: var(--text-muted);">Want to sharpen your own lines? Read our guide: <a href="/guides/how-to-write-a-poem/" style="color: var(--primary-soft);">How to Write a Poem</a>.</p>
-                </div>
-
-                <div class="related-tools" style="text-align: center; margin-top: 2rem;">
-                    <p>Related: <a href="/tools/wedding-speech-writer/">AI Wedding Speech Writer</a> | <a href="/tools/wedding-vow-generator/">AI Wedding Vow Generator</a> | <a href="/tools/dating-profile-writer/">AI Dating Profile Writer</a> | <a href="/tools/voice-writer/">AI Voice Writer</a></p>
-                </div>
-            </div>
-        </section>
-
-
-    <section style="max-width:900px; margin:2rem auto; padding:0 1rem; text-align:center;">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </section>
-
-    <section style="max-width:900px; margin:3rem auto; padding:2rem; background: var(--card); border: 1px solid var(--border); border-radius:12px;">
-        <h3 style="text-align:center; margin-bottom:1.5rem; color: var(--text);">Related Tools You Might Like</h3>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
-            <a href="/tools/wedding-speech-writer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Wedding Speech Writer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Best-man, maid-of-honor, and parent speeches that land.</span>
-            </a>
-            <a href="/tools/wedding-vow-generator/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Wedding Vow Generator</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Vows in your voice, from your actual story.</span>
-            </a>
-            <a href="/tools/dating-profile-writer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Dating Profile Writer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Bios with the same spark, pointed at your love life.</span>
-            </a>
-            <a href="/tools/voice-writer/" style="display:block; padding:1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius:8px; text-decoration:none; color: var(--text-muted);" onmouseover="this.style.borderColor='#dc2626'" onmouseout="this.style.borderColor='var(--border)'">
-                <strong style="color: var(--primary-soft); display:block; margin-bottom:0.25rem;">AI Voice Writer</strong>
-                <span style="font-size:0.85rem; color: var(--text-muted);">Make the poem sound like it came from your pen.</span>
-            </a>
+      <section class="hero" style="min-height: 40vh; padding-top: 80px">
+        <div class="hero-container">
+          <div
+            class="badge"
+            style="
+              background: rgba(220, 38, 38, 0.1);
+              color: var(--primary-soft);
+              padding: 5px 10px;
+              border-radius: 4px;
+              display: inline-block;
+              margin-bottom: 1rem;
+              border: 1px solid rgba(220, 38, 38, 0.3);
+            "
+          >
+            AI-Powered
+          </div>
+          <h1 class="hero-title" style="font-size: 2.5rem">
+            AI <span style="color: var(--primary)">Poem</span> Generator
+          </h1>
+          <p class="hero-subtitle">
+            Turn a feeling, a memory, or a single image into a real poem &mdash; haiku to ballad, in
+            your tone, in seconds.
+          </p>
         </div>
-    </section>
+      </section>
 
+      <section class="tool-content" style="padding: 2rem 0">
+        <div class="container">
+          <div class="humanizer-container" style="background: transparent; box-shadow: none">
+            <div
+              class="panel input-panel"
+              style="background: var(--card); border: 1px solid var(--border)"
+            >
+              <div class="panel-header">
+                <h2 style="font-size: 1.5rem; margin: 0">Your Theme</h2>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <button
+                    id="sample-btn"
+                    type="button"
+                    class="icon-btn"
+                    title="Load a realistic sample theme"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                      padding: 4px 10px;
+                      font-size: 0.8rem;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-weight: 500;
+                    "
+                  >
+                    Try Sample
+                  </button>
+                  <span class="step-badge" style="background: var(--primary); color: #000"
+                    >Step 1</span
+                  >
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="tool-input" style="color: var(--text-muted)"
+                  >Theme, Topic, or Image <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  aria-required="true"
+                  style="
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    height: 150px;
+                  "
+                  placeholder="What is the poem about? Give one concrete image: a place, a moment, a person, a feeling. The more specific, the better the poem."
+                ></textarea>
+              </div>
+
+              <div class="input-group">
+                <label for="acrostic-word" style="color: var(--text-muted)"
+                  >Name or Word
+                  <span style="color: var(--text-faint); font-size: 0.8rem"
+                    >(for acrostic, or to dedicate the poem)</span
+                  >
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <input
+                  id="acrostic-word"
+                  type="text"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-size: 0.9rem;
+                  "
+                  placeholder="e.g. MARA — the letters the acrostic will spell"
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="poem-type" style="color: var(--text-muted)"
+                  >Poem Type <span class="cs-optional">(optional)</span></label
+                >
+                <select
+                  id="poem-type"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 0.9rem;
+                  "
+                >
+                  <option value="Free Verse, no strict meter or rhyme" selected>Free Verse</option>
+                  <option value="Haiku, 3 lines in 5-7-5 syllables">Haiku</option>
+                  <option value="Sonnet, 14 lines">Sonnet</option>
+                  <option value="Limerick, 5 lines in AABBA rhyme">Limerick</option>
+                  <option value="Acrostic, first letters spell the given word">Acrostic</option>
+                  <option value="Ballad, storytelling quatrains">Ballad</option>
+                  <option value="Ode, a praise poem">Ode</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="poem-tone" style="color: var(--text-muted)"
+                  >Tone <span class="cs-optional">(optional)</span></label
+                >
+                <select
+                  id="poem-tone"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 0.9rem;
+                  "
+                >
+                  <option value="Nostalgic and tender" selected>Nostalgic</option>
+                  <option value="Romantic and intimate">Romantic</option>
+                  <option value="Playful and light">Playful</option>
+                  <option value="Melancholic and bittersweet">Melancholic</option>
+                  <option value="Hopeful and uplifting">Hopeful</option>
+                  <option value="Whimsical and strange">Whimsical</option>
+                  <option value="Dark and brooding">Dark</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="poem-length" style="color: var(--text-muted)"
+                  >Length <span class="cs-optional">(optional)</span></label
+                >
+                <select
+                  id="poem-length"
+                  style="
+                    width: 100%;
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 0.9rem;
+                  "
+                >
+                  <option value="Short, one or two stanzas" selected>Short</option>
+                  <option value="Medium, three or four stanzas">Medium</option>
+                  <option value="Long, five or more stanzas">Long</option>
+                </select>
+              </div>
+              <button
+                id="generate-btn"
+                class="primary-btn"
+                style="
+                  background: #ef4444;
+                  border: none;
+                  color: #000;
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 600;
+                "
+              >
+                <span class="btn-text">Write the Poem</span>
+                <span class="btn-icon">&rarr;</span>
+              </button>
+            </div>
+
+            <div
+              class="panel output-panel"
+              style="background: var(--card); border: 1px solid var(--border)"
+            >
+              <div class="panel-header">
+                <h2 style="font-size: 1.5rem; margin: 0">Your Poem</h2>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <span
+                    id="usage-counter"
+                    style="
+                      font-size: 0.7rem;
+                      color: var(--text-muted);
+                      font-family: 'JetBrains Mono', monospace;
+                    "
+                  ></span>
+                  <button
+                    id="copy-btn"
+                    class="icon-btn"
+                    title="Copy to Clipboard"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                    "
+                  >
+                    Copy
+                  </button>
+                  <button
+                    id="share-btn"
+                    class="icon-btn"
+                    title="Share result"
+                    style="
+                      background: var(--bg-elevated);
+                      border: 1px solid var(--border);
+                      color: var(--text);
+                    "
+                  >
+                    Share
+                  </button>
+                </div>
+              </div>
+              <div class="output-wrapper">
+                <div
+                  id="output-text"
+                  class="output-content"
+                  style="
+                    background: var(--bg-elevated);
+                    border: 1px solid var(--border);
+                    color: var(--text);
+                  "
+                >
+                  <span class="placeholder" style="color: var(--text-faint)"
+                    >Your poem will appear here...</span
+                  >
+                </div>
+                <div id="loading-indicator" class="hidden">
+                  <div class="spinner" style="border-top-color: var(--primary-soft)"></div>
+                  <p style="color: var(--primary)">Writing your poem with Gemini 3.1 Pro...</p>
+                </div>
+              </div>
+              <div
+                class="stats-bar"
+                style="border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted)"
+              >
+                <span id="word-count"></span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Specific In, Specific Out
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              Poetry is the one form where abstraction is the enemy. Love is beautiful is a thought,
+              not a poem. Your coffee cup still warm on the counter when I got home is a poem
+              waiting to happen. The generator drafts from what you give it, so a real image in
+              produces a real poem out, while a vague theme in produces greeting card filler out.
+              One place, one moment, one person, one object with a story attached. That is the whole
+              trick, and it works because images carry feeling without announcing it.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              When you click Write the Poem, your theme, the name or word you entered, and the form,
+              tone, and length you picked are sent to our AI service, which returns a draft built
+              around your image. The poem is not written inside your browser. That matters for
+              privacy, and it matters for quality: the service can hold the rules of a sonnet or a
+              5-7-5 haiku while it drafts, instead of stitching rhymes together at random.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              Pick a form that fits the occasion. A haiku suits a quiet moment you want to hold
+              still. A ballad suits a story with a beginning, a turn, and an end. An ode suits the
+              person, place, or thing you cannot stop praising. A limerick suits a toast, a roast,
+              or a classroom warm-up. A sonnet suits an argument about love or time that needs room
+              to turn. Free verse suits everything that refuses to sit still in a fixed shape. Form
+              is not decoration. Form is pressure, and pressure is what turns a nice thought into a
+              poem.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              Tone does the same work from the other side. Nostalgic slows the poem down and warms
+              it. Playful loosens the line breaks and lets the jokes land. Dark and brooding pulls
+              the same lake at dawn toward something colder. Length sets the budget: short for a
+              card or caption, medium for a reading, long when the story needs stanzas to breathe.
+              Change one setting at a time and regenerate, and you can hear exactly what each choice
+              does.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              The draft is a starting point, not a verdict. Read it aloud. Swap the one line that
+              feels off. Cut the stanza that does not earn its keep. Add the detail only you know:
+              the name of the street, the song that was playing, the thing nobody else noticed. The
+              best version of any poem is the one you finished, and finishing usually takes five
+              honest minutes, not a rewrite from zero.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              How It Works
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 1: Describe the theme.</strong> One concrete
+              image beats a paragraph of adjectives. A place, a moment, a person, an object. Write
+              it the way you would tell a friend: the porch at dusk, the swing chain creaking, your
+              grandmother humming while the light went. If you are stuck, click Try Sample and edit
+              the example until it sounds like your life instead of a lake.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 2: Add a name or word if it fits.</strong> For
+              an acrostic, the letters of the word start each line, so MARA becomes four lines that
+              spell the name down the side. For any other form, the name dedicates the poem and
+              gives the draft a person to write toward. Leave it blank when the poem is about a
+              place or a moment with nobody in it.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 3: Choose the form, tone, and length.</strong>
+              Haiku for quiet moments, ballad for stories, ode for praise, limerick for jokes,
+              sonnet for an argument that turns, free verse when the shape should follow the
+              feeling. Match tone to occasion, and keep length honest: a card wants short, a
+              ceremony reading wants medium, a story wants long.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 4: Generate and read aloud.</strong> The ear
+              catches what the eye misses: stumble points, forced rhymes, dead lines, the stanza
+              that repeats the one before it. If a line trips your tongue, it will trip a listener
+              too. Mark the weak lines, then generate again with one sharper detail in the theme
+              box.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Step 5: Make it yours.</strong> Swap lines, cut
+              stanzas, add the detail only you know. Use Copy to take the poem to a card, a program,
+              or a post, or Share to send it straight from your phone. The poem is yours to use
+              however you like.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h2
+              style="
+                color: var(--primary-soft);
+                font-family: var(--font-brand), Georgia, serif;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Real Ways People Use It
+            </h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Wedding readings:</strong> A short ode or free
+              verse for the ceremony, shaped around the couple's actual story instead of stock vows
+              about forever. Feed it the real meeting, the first apartment, the joke only the two of
+              them get, and the reading sounds like it belongs to them. Keep it medium length so it
+              lands in under a minute read aloud.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Cards and gifts:</strong> An acrostic spelling a
+              name turns a blank card into something they keep. Birthdays, anniversaries, Mother's
+              Day, a thank-you that needs more than thanks. One true memory in the theme box does
+              more work than any preprinted verse, because the poem could only be about that one
+              person.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Memorials:</strong> A quiet haiku or free verse for
+              the program, the stone, or the toast. Grief resists big statements, so give the
+              generator small ones: his chair by the window, the way she said your name, the last
+              ordinary Tuesday. Short length, nostalgic or melancholic tone, and read it aloud
+              before the service.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Social captions:</strong> A two-stanza free verse
+              that says more than a paragraph of hashtags. A photo of a lake, a road, a kid asleep
+              in the truck. The poem gives the picture a second layer, and short poems travel
+              further than long ones in a feed.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Classroom starters:</strong> A quick limerick to
+              break the ice, then a real discussion of how form shapes meaning. Generate the same
+              theme as a haiku and a ballad and ask what changed. Students learn meter, rhyme
+              scheme, and image faster when they can compare two drafts side by side.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Song and spoken word starters:</strong> A ballad
+              draft gives a story song its spine: verses that move, a turn near the end. A free
+              verse draft gives a spoken word piece its images. Treat the output as raw material,
+              then cut it to the rhythm you can actually perform.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem">
+              <strong style="color: var(--text)">Personal milestones:</strong> A poem for the day
+              the house sold, the kid started school, the year that nearly broke you. Poems mark
+              time better than posts do, because a poem holds one moment still instead of
+              summarizing a whole season. Write the moment down while it is still sharp.
+            </p>
+          </div>
+
+          <div
+            class="geo-card"
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              margin-top: 2rem;
+              padding: 2rem;
+              border-radius: 12px;
+            "
+          >
+            <h3 style="color: var(--primary-soft); margin-bottom: 1.5rem">
+              Frequently Asked Questions
+            </h3>
+            <div class="faq-item">
+              <h4>What poem types can the AI poem generator write?</h4>
+              <p>
+                Haiku (5-7-5 syllables), sonnet (14 lines), free verse, limerick (five lines,
+                AABBA), acrostic (first letters spell a word), ballad (storytelling quatrains), and
+                ode (a praise poem). Pick the form and the tone, and the draft follows the real
+                rules of that form.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>How do I get a good poem from an AI generator?</h4>
+              <p>
+                Give it one concrete image instead of an abstraction. My grandmother's porch at
+                dusk, the swing chain creaking, beats the word nostalgia every time. The generator
+                drafts from what you feed it, so specifics in means specifics out. If the first
+                draft feels flat, add one true detail only you know and generate again.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Will the poem rhyme?</h4>
+              <p>
+                Only where the form demands it. Limericks and ballads rhyme by design, and sonnets
+                usually carry a rhyme scheme. Haiku and free verse generally do not rhyme. Forcing
+                rhyme where it does not belong is how poems start sounding like greeting cards.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Is this poem generator free?</h4>
+              <p>
+                Yes. The poem generator is 100% free with no accounts and no signup required. Pick a
+                form, describe your theme, and generate as many drafts as you need.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Who owns the poem the AI generates?</h4>
+              <p>
+                You do. Treat the generated poem as yours to use, edit, and share, for a wedding, a
+                card, a post, or anywhere else. If the use is published or commercial, check the
+                rules in your own jurisdiction on AI-assisted work.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Is what I enter kept private?</h4>
+              <p>
+                Your theme and settings are sent to our AI service, which uses Google Gemini, to
+                generate the poem. CyberScryb does not intentionally store prompts or results in our
+                application database or use them to train our own models. Provider processing and
+                retention follow the policies described on our privacy page. Avoid entering
+                sensitive details you would not want sent to an AI service.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Can I write a poem for a specific person or occasion?</h4>
+              <p>
+                Yes. Put the name in the Name or Word field and describe one real memory or detail
+                about that person in the theme box. A dedication, a birthday, an anniversary, or a
+                wedding reading all work better when the poem carries one true detail instead of
+                general praise.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>What is the difference between a haiku, a sonnet, and free verse?</h4>
+              <p>
+                A haiku is three lines of 5, 7, and 5 syllables, usually built around one sharp
+                image. A sonnet is 14 lines, traditionally with a rhyme scheme and a turn in the
+                argument near the end. Free verse has no fixed meter or rhyme scheme, so the line
+                breaks and images carry the poem.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4>Can I edit the poem after it is generated?</h4>
+              <p>
+                Yes, and you should. Read the draft aloud, swap the line that feels off, cut any
+                stanza that does not earn its place, and add the detail only you know. The generator
+                gives you a strong first draft. The finished poem is the one you revised.
+              </p>
+            </div>
+            <p style="margin-top: 1.5rem; color: var(--text-muted)">
+              Want to sharpen your own lines? Read our guide:
+              <a href="/guides/how-to-write-a-poem/" style="color: var(--primary-soft)"
+                >How to Write a Poem</a
+              >.
+            </p>
+          </div>
+
+          <div class="related-tools" style="text-align: center; margin-top: 2rem">
+            <p>
+              Related: <a href="/tools/wedding-speech-writer/">AI Wedding Speech Writer</a> |
+              <a href="/tools/wedding-vow-generator/">AI Wedding Vow Generator</a> |
+              <a href="/tools/dating-profile-writer/">AI Dating Profile Writer</a> |
+              <a href="/tools/voice-writer/">AI Voice Writer</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+
+      <section
+        style="
+          max-width: 900px;
+          margin: 3rem auto;
+          padding: 2rem;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+        "
+      >
+        <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text)">
+          Related Tools You Might Like
+        </h3>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+          "
+        >
+          <a
+            href="/tools/wedding-speech-writer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Wedding Speech Writer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Best-man, maid-of-honor, and parent speeches that land.</span
+            >
+          </a>
+          <a
+            href="/tools/wedding-vow-generator/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Wedding Vow Generator</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Vows in your voice, from your actual story.</span
+            >
+          </a>
+          <a
+            href="/tools/dating-profile-writer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Dating Profile Writer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Bios with the same spark, pointed at your love life.</span
+            >
+          </a>
+          <a
+            href="/tools/voice-writer/"
+            style="
+              display: block;
+              padding: 1rem;
+              background: var(--bg-elevated);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              text-decoration: none;
+              color: var(--text-muted);
+            "
+            onmouseover="this.style.borderColor = '#dc2626'"
+            onmouseout="this.style.borderColor = 'var(--border)'"
+          >
+            <strong style="color: var(--primary-soft); display: block; margin-bottom: 0.25rem"
+              >AI Voice Writer</strong
+            >
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Make the poem sound like it came from your pen.</span
+            >
+          </a>
+        </div>
+      </section>
     </main>
-<footer>
-        <div class="footer-container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1rem; color: var(--text);">CyberScryb</span>
-                    <p>Free browser tools and AI writers for freelancers and builders.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="/tools/">Tools</a>
-                    <a href="/blog/">Blog</a>
-                    <a href="/about/">About</a>
-                    <a href="/privacy/">Privacy Policy</a>
-                    <a href="/terms/">Terms of Service</a>
-                    <a href="/guides/">Guides</a>
-                    <a href="/contact/">Contact</a>
-                    <a href="https://ko-fi.com/cyberscryb" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">Support</a>
-                                    <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener">Photo Identifier</a>
-</div>
-            </div>
-            <div class="footer-bottom"><p>&copy; 2026 CyberScryb. All rights reserved.</p></div>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Free browser tools and AI writers for freelancers and builders.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/tools/">Tools</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/guides/">Guides</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo Identifier</a
+            >
+          </div>
         </div>
+        <div class="footer-bottom"><p>&copy; 2026 CyberScryb. All rights reserved.</p></div>
+      </div>
     </footer>
 
-
-    <section style="max-width:900px; margin:1rem auto; padding:0 1rem; text-align:center;">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+      <ins
+        class="adsbygoogle"
+        style="display: block"
+        data-ad-client="ca-pub-5721233331247292"
+        data-ad-slot="9198647442"
+        data-ad-format="rectangle"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </section>
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "CyberScryb AI Poem Generator",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CyberScryb AI Poem Generator",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
     </script>
 
     <script src="/js/script.js?v=20261014ux"></script>
     <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
     <script src="/tools/poem-generator/poem-generator.js"></script>
     <script src="/tools/shared/affiliate-panel.js?v=20261006audit1"></script>
-
-</body>
-
+  </body>
 </html>
