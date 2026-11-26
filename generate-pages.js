@@ -1667,6 +1667,7 @@ function generateSitemap(generatedPages) {
     'how-to-dispute-a-toll-violation',
     'how-to-apply-for-borrower-defense',
     'how-to-get-a-closed-school-discharge',
+    'how-to-request-an-unemployment-overpayment-waiver',
     'what-to-type-to-get-a-good-answer-from-ai',
     'what-ai-actually-is-and-isnt',
     'why-ai-makes-things-up',
