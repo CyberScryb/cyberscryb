@@ -10,6 +10,11 @@
      instead of their light defaults. */
   color-scheme: dark;
 
+  /* Theme native checkboxes, radios, ranges, and progress bars in the
+     brand red with one inherited declaration; the browser keeps the
+     check mark readable against the accent fill. */
+  accent-color: var(--primary);
+
   /* Surfaces — deep obsidian & elevated graphite (Raycast / Linear style) */
   --bg: #09090b;
   --bg-elevated: #121215;
@@ -247,6 +252,9 @@ textarea,
 select {
   font-family: inherit;
   color: var(--text);
+  /* Match the text cursor to the brand; #f87171 is 6.76:1 on the
+     resting input bg and 6.40:1 on the focus bg. */
+  caret-color: var(--primary-soft);
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: 9px;
