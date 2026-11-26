@@ -1669,6 +1669,7 @@ function generateSitemap(generatedPages) {
     'how-to-apply-for-borrower-defense',
     'how-to-get-out-of-student-loan-default',
     'how-to-get-a-closed-school-discharge',
+    'how-to-request-an-unemployment-overpayment-waiver',
     'what-to-type-to-get-a-good-answer-from-ai',
     'what-ai-actually-is-and-isnt',
     'why-ai-makes-things-up',
