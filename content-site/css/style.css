@@ -2419,3 +2419,53 @@ main li a,
     padding-block: 2rem;
   }
 }
+
+/* ─── Forced colors (Windows High Contrast) ───
+   Forced-colors mode strips box-shadow, so the :focus glow above would
+   leave fields with no visible focus indicator at all. Outlines survive,
+   so restore an outline-based indicator in the system Highlight color.
+   Buttons and CTAs that rely on a background fill for their boundary get
+   a border, since forced colors replace the fill. */
+@media (forced-colors: active) {
+  input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not(
+      [type='reset']
+    ):focus,
+  textarea:focus,
+  select:focus,
+  .newsletter-form input:focus,
+  .search-wrapper input:focus {
+    /* !important so page-level outline:none rules cannot suppress the
+       only surviving focus indicator in forced-colors mode. */
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  .cta-button:focus-visible,
+  .cta-attention:focus-visible,
+  .cta-secondary:focus-visible,
+  .btn-primary:focus-visible {
+    outline-color: Highlight;
+  }
+
+  button,
+  .cta-button,
+  .cta-attention,
+  .cta-secondary,
+  .btn-primary,
+  .btn-cta,
+  .pro-cta-btn,
+  .newsletter-form button,
+  .filter-btn {
+    border: 1px solid currentColor;
+  }
+
+  /* Active filter state is a background fill, which forced colors
+     replace; use the system selection pair so it stays distinguishable. */
+  .filter-btn.active {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

@@ -875,3 +875,39 @@
     size: letter portrait;
   }
 }
+
+/* ─── Forced colors (Windows High Contrast) ───
+   Forced-colors mode strips box-shadow, so the :focus glow above would
+   leave fields with no visible focus indicator at all. Outlines survive,
+   so restore an outline-based indicator in the system Highlight color.
+   The .is-on chip state is a background fill, which forced colors
+   replace, so use the system selection pair (Highlight/HighlightText)
+   to keep it distinguishable. */
+@media (forced-colors: active) {
+  .lt-input:focus,
+  .lt-select:focus,
+  .lt-area:focus {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  .lt-input:focus-visible,
+  .lt-select:focus-visible,
+  .lt-area:focus-visible,
+  .lt-chip:focus-visible,
+  .lt-gen:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .lt-chip.is-on {
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+
+  .lt-gen {
+    border: 1px solid currentColor;
+  }
+}
