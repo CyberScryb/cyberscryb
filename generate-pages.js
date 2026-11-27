@@ -1612,6 +1612,7 @@ function generateSitemap(generatedPages) {
     'jury-duty-hardship-angles-guide',
     'how-to-write-a-complaint-letter',
     'how-to-write-a-thank-you-note',
+    'how-to-write-a-christmas-card-message',
     'how-to-write-a-farewell-message',
     'how-to-write-a-farewell-speech',
     'how-to-write-a-condolence-message',
