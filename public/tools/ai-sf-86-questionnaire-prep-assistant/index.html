@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI SF-86 Questionnaire Prep Assistant: Free Timeline and Packet Tool | CyberScryb</title>
+    <meta
+      name="description"
+      content="Free SF-86 prep assistant: build your 10-year residence, employment, and education timelines by month, catch gaps and overlaps, track verifiers and records to gather, and print a prep packet. Preparation only. It does not fill out or submit the SF-86."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://cyberscryb.com/tools/ai-sf-86-questionnaire-prep-assistant/"
+    />
+    <meta
+      property="og:title"
+      content="AI SF-86 Questionnaire Prep Assistant: Free Timeline and Packet Tool | CyberScryb"
+    />
+    <meta
+      property="og:description"
+      content="Build your 10-year SF-86 timelines by month, catch gaps and overlaps, track verifiers and records, and print a prep packet. Preparation only; it does not fill out or submit the form."
+    />
+    <meta
+      property="og:url"
+      content="https://cyberscryb.com/tools/ai-sf-86-questionnaire-prep-assistant/"
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI SF-86 Questionnaire Prep Assistant: Free Timeline and Packet Tool | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Build your 10-year SF-86 timelines by month, catch gaps and overlaps, track verifiers and records, and print a prep packet. Preparation only; it does not fill out or submit the form."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+      .pill-group input[type='radio'] {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s,
+          color 0.15s;
+        user-select: none;
+      }
+      .pill:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .pill-group input:checked + .pill {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--text);
+        box-shadow: 0 0 0 1px #ef4444 inset;
+      }
+      .pill-group input:focus-visible + .pill {
+        outline: 2px solid #f87171;
+        outline-offset: 2px;
+      }
+      .hist-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hist-item {
+        width: 100%;
+        text-align: left;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .hist-item:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .hist-item strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.82rem;
+      }
+      .hist-del {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+      .hist-del:hover {
+        color: #f87171;
+      }
+      .not-lawyer {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        max-width: 42rem;
+      }
+      .not-lawyer strong {
+        color: #f87171;
+      }
+      .deadline-box {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--text);
+      }
+      .deadline-box strong {
+        color: #f87171;
+      }
+      .draft-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .draft-row .lt-input {
+        flex: 1;
+      }
+      .tl-row {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.6rem 0.7rem;
+        margin-top: 0.5rem;
+        background: var(--bg-elevated);
+      }
+      .tl-row .lt-row {
+        margin-top: 0.4rem;
+      }
+      .tl-row-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .tl-row-head span {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .tl-del {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .tl-del:hover {
+        border-color: #dc2626;
+        color: #f87171;
+      }
+      .tl-check-line {
+        display: flex;
+        gap: 0.45rem;
+        align-items: center;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+        margin-top: 0.45rem;
+        cursor: pointer;
+      }
+      .checks-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.86rem;
+        color: var(--text);
+        background: var(--bg-elevated);
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .checks-box strong {
+        color: #f87171;
+      }
+      .rec-list {
+        list-style: none;
+        margin: 0.4rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      select.lt-input {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+          calc(100% - 20px) 50%,
+          calc(100% - 15px) 50%;
+        background-size:
+          5px 5px,
+          5px 5px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <style media="print">
+      * {
+        visibility: hidden !important;
+      }
+      #packet-text,
+      #packet-text * {
+        visibility: visible !important;
+      }
+      #packet-text {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        font-family: Georgia, serif;
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+        padding: 0.85in;
+        box-sizing: border-box;
+        white-space: pre-wrap;
+        border: none !important;
+        min-height: auto !important;
+      }
+      .lt-sticky-gen,
+      nav,
+      header,
+      footer,
+      .lt-toolbar,
+      .email-gate {
+        display: none !important;
+      }
+    </style>
+    <script>
+      function printPacket() {
+        var out = document.getElementById('packet-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Build your prep packet first, then print');
+          else alert('Build your prep packet first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI SF-86 Questionnaire Prep Assistant",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-sf-86-questionnaire-prep-assistant/",
+        "description": "Free SF-86 preparation assistant: 10-year residence, employment, and education timelines by month, gap and overlap checks, verifier and records tracking, and a printable prep packet. Preparation only; it does not fill out or submit the SF-86."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How far back does the SF-86 ask about where I lived and worked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The DCSA subject eApp guide for the SF-86 says most sections need information going back 10 years. Residence history works back 10 years from the present, employment activity goes back 10 years, and school information covers the past 10 years. The guide also says not to list information before your 18th birthday unless two years of history must be provided. Enter your month-year entries above and the tool checks them against a 10-year reference window. Confirm the window your eApp invitation shows before you rely on it. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as a gap in my residence or employment history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A gap is any month inside the window that no entry accounts for. The residence section asks for every address that served as a residence or mailing address, working back 10 years, and the employment section asks for every employment activity, including unemployment and self-employment. This tool counts months only: if one entry ends in March and the next starts in June, April and May show up as unaccounted months. Add an entry that truthfully covers those months, such as an unemployment or school period, instead of stretching another entry to cover them. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can verify a residence, and which addresses need one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For entries within the last three years, the DCSA eApp guide says to provide a verifier to validate time at the residency, and verifiers that are not acceptable include relatives already required to be listed and cohabitants. The SF-86 itself asks for a person who knew you at that address, preferably someone who still lives in that area, such as a neighbor or landlord. This tool flags any residence entry that touches the last three years and has no verifier initials yet. Use initials here; enter full contact details only in eApp. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I cannot remember exact dates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reconstruct month and year from records you already hold: leases, utility bills, tax returns and W-2s, pay records, transcripts, old mail, and email confirmations. This tool works in month-year only, so a best-supported month is enough to find gaps and overlaps. In eApp, follow the date options the system gives you and answer as accurately as your records allow. Do not invent a precise date you do not have, and ask your security official if you are unsure how to handle a date you cannot pin down. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do unemployment, self-employment, and school fit the employment timeline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are part of the timeline, not exceptions to it. The SF-86 employment history covers employment activity going back 10 years, and periods without a job still need to be accounted for rather than left blank. In this tool, add an employment entry for each stretch and pick its type: employed, self-employed, unemployed, full-time student, military, or other. That keeps the month count honest and shows you exactly which stretches still need a verifier or an explanation note. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do temporary stays need their own residence entry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The DCSA eApp guide builds the residence section from addresses that served as a residence or mailing address, and it treats temporary residences of less than 90 days separately. Whether a specific short stay belongs on your form depends on how eApp presents the question for your case. List every place that was your residence or mailing address in this tool, note short stays in your explanation notes, and verify in eApp before you decide a stay does not belong. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the SF-86 take to complete?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set aside several hours. The DCSA subject eApp guide warns that the form can take several hours and that your invitation can expire, so it advises starting as soon as possible. Most of the time goes to gathering a decade of addresses, jobs, schools, and people who can verify them, which is the part this tool helps you finish before you log in. Your sponsor sets your deadline, so confirm it with your security official. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool fill out or submit my SF-86?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is a preparation tool only. It helps you organize month-year timelines, find unaccounted months, track verifiers and records, and print a prep packet you can work from. It does not fill out the official form, submit anything, predict a clearance outcome, or give legal advice, and it will not help you omit, hide, or soften facts. You complete the SF-86 yourself in eApp, answer every question truthfully and completely, and verify details with your security official. For sensitive disclosure questions, consult counsel."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to prepare for the SF-86 questionnaire with this tool",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter your timelines by month",
+            "text": "Add residence, employment, and education entries with month-year start and end dates, plus verifier initials. No Social Security number, passport number, full date of birth, or exact home address is ever requested."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Review the gap, overlap, and verifier checks",
+            "text": "The tool counts months against a 10-year reference window and flags unaccounted months, overlaps to confirm, and recent residences that still need a verifier."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Build your prep packet and explanation worksheets",
+            "text": "Print or download the prep packet, then optionally use the AI worksheet to organize your own notes into factual explanation worksheets with placeholders for anything still missing."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI SF-86 Questionnaire Prep Assistant</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI life tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI SF-86 questionnaire
+            <span style="color: var(--primary)">prep assistant</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            The SF-86 asks for a decade of addresses, jobs, and schools with no unaccounted months.
+            Build those timelines here by month, catch the gaps and overlaps before eApp does,
+            track who can verify each stretch, and print a prep packet to work from.
+          </p>
+          <div class="not-lawyer">
+            <strong>Preparation only.</strong> This tool does not fill out or submit the SF-86,
+            predict a clearance outcome, or give legal advice. It will not help you omit, hide, or
+            soften facts. Never enter a Social Security number, passport number, full date of
+            birth, or exact home address here; month-year dates and initials are enough. Complete
+            the real form in eApp, verify details with your security official, and consult counsel
+            for sensitive disclosure questions.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Month-by-month gap and overlap checks</span>
+          <span><i></i> Verifier and records tracking</span>
+          <span><i></i> Printable prep packet artifact</span>
+          <span><i></i> Drafts save on this device</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>Enter your timelines by month</strong
+            ><span
+              >Residence, employment, and education entries with month-year dates and verifier
+              initials. No identifiers are ever requested.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Review the checks</strong
+            ><span
+              >Unaccounted months, overlaps to confirm, window coverage, and recent residences
+              still missing a verifier, counted from your entries only.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Build your prep packet</strong
+            ><span
+              >Print or download the packet, then optionally turn your own notes into factual
+              explanation worksheets with placeholders.</span
+            >
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; Timelines</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Checks &amp; packet</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Worksheets</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Build your SF-86 timelines</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Worksheet mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button
+                  type="button"
+                  class="lt-chip"
+                  data-mode="explanation-worksheet"
+                  aria-pressed="false"
+                >
+                  Explanation worksheets
+                </button>
+                <button type="button" class="lt-chip" data-mode="prep-packet" aria-pressed="false">
+                  Prep packet narrative
+                </button>
+              </div>
+              <input type="hidden" id="mode-value" value="explanation-worksheet" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Explanation worksheets mode</strong>Organizes your own notes into factual
+                worksheets: what happened, when, who can verify it, and what records support it.
+                Anything missing stays a placeholder for you to fill from your records.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top">
+                  <span>Prep strength</span><span id="lt-ready-pct">0%</span>
+                </div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">
+                  Add residence and employment entries by month, then review the checks and note
+                  anything that needs an explanation.
+                </p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="reference_month"
+                    >Reference month (your prep month)
+                    <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="reference_month"
+                    type="month"
+                    data-label="Reference month"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="turned18_month"
+                    >Month-year you turned 18, only if within 10 years
+                    <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="turned18_month"
+                    type="month"
+                    data-label="Month-year turned 18"
+                  />
+                </div>
+              </div>
+              <div class="deadline-box" id="window-box" aria-live="polite">
+                <strong>Reference window:</strong> the checks count 120 months back from your
+                reference month. The DCSA eApp guide says most SF-86 sections need 10 years and
+                that information before your 18th birthday is not listed unless two years of
+                history must be provided. Verify the window in eApp before you rely on it.
+              </div>
+              <input
+                type="hidden"
+                id="window_math"
+                data-label="Computed 10-year reference window (math from your months)"
+              />
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label" id="prep-context-label"
+                  >What are you preparing for <span class="cs-optional">(optional)</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="prep-context-label">
+                  <input
+                    type="radio"
+                    id="pc_first"
+                    name="prep_context"
+                    value="First SF-86"
+                  /><label class="pill" for="pc_first">First SF-86</label>
+                  <input
+                    type="radio"
+                    id="pc_update"
+                    name="prep_context"
+                    value="Reinvestigation or update"
+                  /><label class="pill" for="pc_update">Reinvestigation or update</label>
+                  <input
+                    type="radio"
+                    id="pc_unsure"
+                    name="prep_context"
+                    value="Not sure yet"
+                  /><label class="pill" for="pc_unsure">Not sure yet</label>
+                </div>
+                <input type="hidden" id="prep_context" data-label="Preparation context" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Residence timeline, month by month
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div id="residence-list"></div>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="residence-add"
+                  style="margin-top: 0.5rem"
+                >
+                  + Add residence
+                </button>
+                <p class="lt-hint">
+                  One entry per place that was your residence or mailing address. Use a city and
+                  state label, never an exact home address. Add verifier initials for addresses
+                  inside the last three years: a neighbor, landlord, or other person who knew you
+                  there, not a spouse, cohabitant, or relative.
+                </p>
+                <input
+                  type="hidden"
+                  id="residence_summary"
+                  data-label="Residence timeline entries"
+                  aria-required="true"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Employment timeline, month by month
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div id="employment-list"></div>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="employment-add"
+                  style="margin-top: 0.5rem"
+                >
+                  + Add employment entry
+                </button>
+                <p class="lt-hint">
+                  Account for every stretch, including unemployment, self-employment, school, and
+                  military service. Use employer initials or a short label, plus supervisor or
+                  verifier initials. Do not stretch a job to cover months it does not cover.
+                </p>
+                <input
+                  type="hidden"
+                  id="employment_summary"
+                  data-label="Employment timeline entries"
+                  aria-required="true"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Education timeline <span class="cs-optional">(optional)</span></label
+                >
+                <div id="education-list"></div>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="education-add"
+                  style="margin-top: 0.5rem"
+                >
+                  + Add school
+                </button>
+                <p class="lt-hint">
+                  Schools attended inside the window, with month-year attendance. Education does
+                  not need month-by-month coverage the way residence and employment do; the check
+                  only flags date problems. Verify in eApp how degrees outside the window are
+                  handled.
+                </p>
+                <input
+                  type="hidden"
+                  id="education_summary"
+                  data-label="Education timeline entries"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label">Timeline checks (counted on this device)</label>
+                <div class="checks-box" id="checks-box" aria-live="polite">
+                  Add entries above and the checks will count unaccounted months, overlaps, window
+                  coverage, and missing verifiers from your month-year entries only.
+                </div>
+                <input
+                  type="hidden"
+                  id="timeline_checks"
+                  data-label="Computed timeline checks (month math from your entries)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >People who know you well <span class="cs-optional">(optional)</span></label
+                >
+                <div id="reference-list"></div>
+                <p class="lt-hint">
+                  Three people, by initials, with roughly how many years each has known you. Do not
+                  reuse anyone already listed elsewhere on the form, such as a residence verifier
+                  or supervisor; the check flags matching initials. How many years their combined
+                  association must cover is a verify-in-eApp item: official sources consulted for
+                  this tool do not agree, so follow your eApp prompts.
+                </p>
+                <input
+                  type="hidden"
+                  id="references_summary"
+                  data-label="People who know you well (initials and years known)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Records to gather <span class="cs-optional">(optional)</span></label
+                >
+                <ul class="rec-list" id="records-list">
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Leases or mortgage statements" />
+                      Leases or mortgage statements</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Utility bills or old mail with dates" />
+                      Utility bills or old mail with dates</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Tax returns and W-2s" />
+                      Tax returns and W-2s</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Pay records or employer letters" />
+                      Pay records or employer letters</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Transcripts or diplomas" />
+                      Transcripts or diplomas</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Military service records, if applicable" />
+                      Military service records, if applicable</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Verifier contact details, kept outside this tool" />
+                      Verifier contact details, kept outside this tool</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="rec-check" value="Notes on stretches that need an explanation" />
+                      Notes on stretches that need an explanation</label
+                    >
+                  </li>
+                </ul>
+                <input
+                  type="hidden"
+                  id="records_summary"
+                  data-label="Records gathered checklist"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input"
+                  >Your factual notes for explanations
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  class="lt-area"
+                  placeholder="Example: Unemployed June 2021 to September 2021 after a layoff; job search records in email. Lived with family in Dayton, OH during that stretch; neighbor initials R.K. can verify. Self-employed 2023, tax return filed."
+                ></textarea>
+                <p class="lt-hint">
+                  <span id="char-live">0</span> characters &middot; Plain facts in month-year terms,
+                  initials instead of names. Never paste a Social Security number, passport number,
+                  full date of birth, exact address, or account numbers. These notes organize your
+                  prep; they do not decide what belongs on the form.
+                </p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen">
+                <span class="btn-text">Generate</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="lt-gen-sub">
+                Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot;
+                <span id="lt-save-hint">Autosaves as you type</span>
+              </p>
+              <div class="lt-actions">
+                <button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button>
+              </div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)"
+                  >Preparation only. This tool does not fill out or submit the SF-86, predict a
+                  clearance outcome, or give legal advice.</strong
+                >
+                The timeline checks run on this device from your month-year entries. When you
+                generate worksheets, your prompt is sent to our AI service to produce the output,
+                so keep identifiers out of your notes. The AI only organizes facts you supplied,
+                leaves placeholders for anything missing, and will not help omit, hide, or soften
+                facts. Answer every eApp question truthfully and completely, verify details with
+                your security official, and consult counsel for sensitive disclosure questions.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your worksheets</h2>
+                <div class="lt-toolbar">
+                  <span
+                    id="usage-counter"
+                    style="font-size: 0.72rem; color: var(--text-faint)"
+                  ></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>
+                    Download
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="lt-loading hidden">
+                  <div class="lt-spin"></div>
+                  <p>Organizing your worksheets&hellip;</p>
+                  <small>From your notes, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your explanation worksheets will appear here.<br /><br />1. Enter your
+                    residence and employment timelines<br />2. Review the checks and add factual
+                    notes<br />3. Generate worksheets with placeholders for anything still
+                    missing</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="lt-card" id="packet-card">
+              <div class="lt-card-h">
+                <h2>Prep packet</h2>
+                <div class="lt-toolbar">
+                  <button type="button" class="lt-icon-btn" onclick="printPacket()">
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Built on this device from your entries and checks: timelines, unaccounted
+                  months, verifier list, and records status. Print it or download it and work from
+                  it in eApp.
+                </p>
+                <div id="packet-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep packet will appear here after you build it.</span
+                  >
+                </div>
+                <div class="draft-row">
+                  <button type="button" class="lt-gen" id="packet-build-btn" style="flex: 1">
+                    <span class="btn-text">Build prep packet</span>
+                  </button>
+                </div>
+                <div class="draft-row">
+                  <button
+                    type="button"
+                    class="lt-ghost"
+                    id="packet-download-btn"
+                    style="width: 100%"
+                  >
+                    Download prep packet (.txt)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved drafts</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-drafts-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Name a draft to save these timelines, checks, records status, and worksheets on
+                  this device. Reload it anytime to keep preparing.
+                </p>
+                <div class="draft-row">
+                  <input
+                    class="lt-input"
+                    id="draft-name"
+                    type="text"
+                    aria-label="Draft name"
+                    placeholder="Draft name, e.g. SF-86 prep v1"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="save-draft-btn">Save draft</button>
+                </div>
+                <ul class="hist-list" id="drafts-list" style="margin-top: 0.75rem">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No saved drafts yet.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-history-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Saved on this device when you generate. Tap one to reload it.
+                </p>
+                <ul class="hist-list" id="past-letters-list">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>
+                  Your eApp invitation arrived and a decade of addresses, jobs, and schools has to
+                  line up month by month before you can finish
+                </li>
+                <li>
+                  You moved often, changed jobs, or had stretches of unemployment or school, and
+                  you need to see exactly which months are still unaccounted for
+                </li>
+                <li>
+                  You cannot remember exact move or job dates and need a records list to rebuild
+                  them month by month
+                </li>
+                <li>
+                  You need to know which recent addresses still lack a verifier and whether your
+                  people who know you well overlap with people listed elsewhere
+                </li>
+                <li>
+                  You want a printable packet to work from in eApp instead of reconstructing your
+                  history inside the form
+                </li>
+                <li>
+                  You want your own explanation notes organized into factual worksheets before you
+                  write anything in eApp
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">
+            What actually matters
+          </h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>Every month needs an entry</h3>
+              <p>
+                The residence section works back 10 years from the present and the employment
+                section covers 10 years of activity, including unemployment and self-employment.
+                Months with no entry are the first thing to fix. This tool counts them for you;
+                your job is to add the truthful entry that covers them, not to stretch a neighbor
+                entry over a stretch it does not cover.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Verifiers are recent and specific</h3>
+              <p>
+                Residence verifiers cover addresses inside the last three years, and a spouse,
+                cohabitant, or relative already required to be listed does not qualify. A neighbor
+                or landlord who knew you at that address is the right kind of person. Track
+                initials here and keep full contact details outside this tool until eApp asks for
+                them.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Records beat memory</h3>
+              <p>
+                Leases, utility bills, tax returns, W-2s, pay records, and transcripts pin down
+                month-year dates better than memory does. Gather them before you log in, because
+                the eApp guide warns the form can take several hours and invitations can expire.
+                Where records disagree with your memory, trust the records and note the
+                difference.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Preparation is not the form</h3>
+              <p>
+                This tool organizes your prep. It does not fill out the SF-86, submit anything,
+                predict an outcome, or decide what belongs on the form. You answer every eApp
+                question truthfully and completely yourself, verify details with your security
+                official, and consult counsel for sensitive disclosure questions. Nothing here
+                helps omit, hide, or soften a fact.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="cta-box"
+          style="
+            margin-top: 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-radius: 12px;
+            background: rgba(220, 38, 38, 0.06);
+          "
+        >
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem">
+            <div>
+              <strong>Want the full walkthrough first?</strong>
+              <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem">
+                Read the companion guide: section-by-section prep steps, gap and verifier
+                mistakes, and records to gather.
+              </div>
+            </div>
+            <a href="/guides/how-to-prepare-for-the-sf-86-questionnaire/" class="cta-btn">Read How to Prepare for the SF-86 Questionnaire &rarr;</a>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>How far back does the SF-86 ask about where I lived and worked?</summary>
+              <p>
+                The DCSA subject eApp guide for the SF-86 says most sections need information
+                going back 10 years. Residence history works back 10 years from the present,
+                employment activity goes back 10 years, and school information covers the past 10
+                years. The guide also says not to list information before your 18th birthday
+                unless two years of history must be provided. Enter your month-year entries above
+                and the tool checks them against a 10-year reference window. Confirm the window
+                your eApp invitation shows before you rely on it. This is general information, not
+                legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What counts as a gap in my residence or employment history?</summary>
+              <p>
+                A gap is any month inside the window that no entry accounts for. The residence
+                section asks for every address that served as a residence or mailing address,
+                working back 10 years, and the employment section asks for every employment
+                activity, including unemployment and self-employment. This tool counts months only:
+                if one entry ends in March and the next starts in June, April and May show up as
+                unaccounted months. Add an entry that truthfully covers those months, such as an
+                unemployment or school period, instead of stretching another entry to cover them.
+                This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Who can verify a residence, and which addresses need one?</summary>
+              <p>
+                For entries within the last three years, the DCSA eApp guide says to provide a
+                verifier to validate time at the residency, and verifiers that are not acceptable
+                include relatives already required to be listed and cohabitants. The SF-86 itself
+                asks for a person who knew you at that address, preferably someone who still lives
+                in that area, such as a neighbor or landlord. This tool flags any residence entry
+                that touches the last three years and has no verifier initials yet. Use initials
+                here; enter full contact details only in eApp. This is general information, not
+                legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What if I cannot remember exact dates?</summary>
+              <p>
+                Reconstruct month and year from records you already hold: leases, utility bills,
+                tax returns and W-2s, pay records, transcripts, old mail, and email confirmations.
+                This tool works in month-year only, so a best-supported month is enough to find
+                gaps and overlaps. In eApp, follow the date options the system gives you and answer
+                as accurately as your records allow. Do not invent a precise date you do not have,
+                and ask your security official if you are unsure how to handle a date you cannot
+                pin down. This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>
+                How do unemployment, self-employment, and school fit the employment timeline?
+              </summary>
+              <p>
+                They are part of the timeline, not exceptions to it. The SF-86 employment history
+                covers employment activity going back 10 years, and periods without a job still
+                need to be accounted for rather than left blank. In this tool, add an employment
+                entry for each stretch and pick its type: employed, self-employed, unemployed,
+                full-time student, military, or other. That keeps the month count honest and shows
+                you exactly which stretches still need a verifier or an explanation note. This is
+                general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Do temporary stays need their own residence entry?</summary>
+              <p>
+                The DCSA eApp guide builds the residence section from addresses that served as a
+                residence or mailing address, and it treats temporary residences of less than 90
+                days separately. Whether a specific short stay belongs on your form depends on how
+                eApp presents the question for your case. List every place that was your residence
+                or mailing address in this tool, note short stays in your explanation notes, and
+                verify in eApp before you decide a stay does not belong. This is general
+                information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>How long does the SF-86 take to complete?</summary>
+              <p>
+                Set aside several hours. The DCSA subject eApp guide warns that the form can take
+                several hours and that your invitation can expire, so it advises starting as soon
+                as possible. Most of the time goes to gathering a decade of addresses, jobs,
+                schools, and people who can verify them, which is the part this tool helps you
+                finish before you log in. Your sponsor sets your deadline, so confirm it with your
+                security official. This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Does this tool fill out or submit my SF-86?</summary>
+              <p>
+                No. This is a preparation tool only. It helps you organize month-year timelines,
+                find unaccounted months, track verifiers and records, and print a prep packet you
+                can work from. It does not fill out the official form, submit anything, predict a
+                clearance outcome, or give legal advice, and it will not help you omit, hide, or
+                soften facts. You complete the SF-86 yourself in eApp, answer every question
+                truthfully and completely, and verify details with your security official. For
+                sensitive disclosure questions, consult counsel.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">
+            Related tools and guides
+          </h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-prepare-for-the-sf-86-questionnaire/"
+              ><strong>How to Prepare for the SF-86 Questionnaire</strong
+              ><small
+                >The companion guide: section-by-section prep steps, gap and verifier mistakes,
+                and records to gather</small
+              ></a
+            >
+            <a href="/tools/ai-military-discharge-upgrade-packet-builder/"
+              ><strong>AI Military Discharge Upgrade Packet Builder</strong
+              ><small>Build a records packet for a different federal process</small></a
+            >
+            <a href="/tools/ai-rental-application-companion/"
+              ><strong>AI Rental Application Companion</strong
+              ><small>Organize address and employment history for a housing application</small></a
+            >
+            <a href="/tools/resume-bullets/"
+              ><strong>Resume Bullets</strong
+              ><small>Turn the same employment history into resume lines</small></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true">
+        <button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button>
+      </div>
+      <!-- AdSense: Below Tool -->
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      <!-- AdSense: After Footer -->
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="rectangle"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Practical AI life tools. Not legal, medical, or tax advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo identifier</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CyberScryb. Preparation only: this tool does not fill out or submit the
+            SF-86. Verify details in eApp and with your security official.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/shared/tool-handoff.js?v=20261031handoff"></script>
+    <script src="/tools/ai-sf-86-questionnaire-prep-assistant/ai-sf-86-questionnaire-prep-assistant.js?v=20261128a1"></script>
+  </body>
+</html>
