@@ -7,20 +7,20 @@
     <meta charset="UTF-8">
 <meta name="theme-color" content="#09090b">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text Diff Checker &mdash; Compare Two Texts Online Free | CyberScryb</title>
-    <meta name="description" content="Paste two versions of any text and instantly see every added, removed, and unchanged line. Free online diff checker that runs 100% in your browser. No signup, no upload.">
+    <title>Text Diff Checker: Compare Two Texts Online Free | CyberScryb</title>
+    <meta name="description" content="Paste two versions of any text and see every added, removed, and unchanged line. Free online diff checker. The comparison runs in your browser. No signup.">
     <link rel="canonical" href="https://cyberscryb.com/tools/text-diff/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-    <meta property="og:title" content="Text Diff Checker &mdash; Compare Two Texts Online Free | CyberScryb">
-    <meta property="og:description" content="Paste two versions of any text and instantly see every added, removed, and unchanged line. Free online diff checker that runs 100% in your browser. No signup, no upload.">
+    <meta property="og:title" content="Text Diff Checker: Compare Two Texts Online Free | CyberScryb">
+    <meta property="og:description" content="Paste two versions of any text and see every added, removed, and unchanged line. Free online diff checker. The comparison runs in your browser. No signup.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cyberscryb.com/tools/text-diff/">
     <meta property="og:site_name" content="CyberScryb">
     <meta property="og:image" content="https://cyberscryb.com/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Text Diff Checker &mdash; Compare Two Texts Online Free | CyberScryb">
-    <meta name="twitter:description" content="Paste two versions of any text and instantly see every added, removed, and unchanged line. Free online diff checker that runs 100% in your browser. No signup, no upload.">
+    <meta name="twitter:title" content="Text Diff Checker: Compare Two Texts Online Free | CyberScryb">
+    <meta name="twitter:description" content="Paste two versions of any text and see every added, removed, and unchanged line. Free online diff checker. The comparison runs in your browser. No signup.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
         "@context": "https://schema.org", "@type": "WebApplication",
         "name": "CyberScryb Text Diff Checker",
         "url": "https://cyberscryb.com/tools/text-diff/",
-        "description": "Compare two text blocks and see added, removed, and unchanged lines highlighted.",
+        "description": "Compare two text blocks line by line and see added, removed, and unchanged lines highlighted. The comparison runs in your browser.",
         "applicationCategory": "DeveloperApplication", "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "isPartOf": { "@type": "WebSite", "name": "CyberScryb", "url": "https://cyberscryb.com" }
@@ -58,14 +58,16 @@
     {
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [
-            { "@type": "Question", "name": "How does the text diff checker work?", "acceptedAnswer": { "@type": "Answer", "text": "It runs a line-based LCS (longest common subsequence) algorithm in your browser to find the longest matching sequence of lines. Anything not in that sequence is marked as added or removed." }},
-            { "@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. All processing is 100% client-side in vanilla JavaScript. Your text never leaves your device." }},
-            { "@type": "Question", "name": "What's the difference between line-level and character-level diffs?", "acceptedAnswer": { "@type": "Answer", "text": "Line-level compares whole lines as units, which is faster and matches how Git and most code review tools display diffs. Character-level highlights individual characters." }},
-            { "@type": "Question", "name": "Can I diff code files?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste the old and new versions of any plain text — source code, config, markdown, or logs." }},
-            { "@type": "Question", "name": "Is there a size limit?", "acceptedAnswer": { "@type": "Answer", "text": "No hard limit, but LCS is O(n*m). Keep each side under a few thousand lines for instant results." }},
-            { "@type": "Question", "name": "Can I compare two Word documents or PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "Not directly. Copy the plain text out of each document and paste it into the two panes. The tool compares text only, so fonts, colors, images, and formatting are not compared." }},
-            { "@type": "Question", "name": "Can I ignore whitespace or letter-case differences?", "acceptedAnswer": { "@type": "Answer", "text": "No. This tool compares lines exactly, so an indentation change or a capitalization change shows up as a changed line. Nothing is silently hidden, so no real edit slips past." }},
-            { "@type": "Question", "name": "Why does a moved paragraph show as deleted and added?", "acceptedAnswer": { "@type": "Answer", "text": "Line-level diffs do not detect moves. When a block disappears from one place and reappears elsewhere, it is reported once as removed and once as added. That is the same behavior as Git's default diff." }}
+            { "@type": "Question", "name": "How do I compare two texts for differences?", "acceptedAnswer": { "@type": "Answer", "text": "Paste the original text in the left pane and the revised text in the right pane, then click Compare. Added lines appear in green with a plus sign, removed lines appear in red with a minus sign, and unchanged lines stay neutral. The counts above the result summarize how many lines were added, removed, and unchanged." }},
+            { "@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The comparison runs in your browser in JavaScript, and the text you paste is not uploaded or stored by this tool. If page analytics are loaded, the tool reports only the counts of added and removed lines, never your text." }},
+            { "@type": "Question", "name": "What is the difference between line-level and character-level diffs?", "acceptedAnswer": { "@type": "Answer", "text": "A line-level diff compares whole lines as units, so a line with one changed word shows as one removed line and one added line. A character-level diff highlights individual characters inside a line. This tool is line-level, which matches how Git and most code review tools present changes and keeps long texts fast to scan." }},
+            { "@type": "Question", "name": "Can I ignore whitespace or letter-case differences?", "acceptedAnswer": { "@type": "Answer", "text": "No. This tool compares lines exactly, so an indentation change, extra spaces, or a capitalization change counts as a changed line. Nothing is silently hidden, so no real edit slips past. If formatting noise is drowning the real changes, normalize both texts first, for example with the Case Converter, then compare again." }},
+            { "@type": "Question", "name": "Why does a paragraph I barely edited show up as completely different?", "acceptedAnswer": { "@type": "Answer", "text": "The comparison works line by line, so line breaks matter. If the same paragraph is wrapped at different places in the two versions, the lines no longer match exactly and the whole block can show as removed and added. Paste both versions with the same line breaks, or compare shorter sections, to see the smaller edit." }},
+            { "@type": "Question", "name": "Why does a moved paragraph show as deleted and added?", "acceptedAnswer": { "@type": "Answer", "text": "Line-level diffs do not detect moves. When a block disappears from one place and reappears elsewhere, it is reported once as removed and once as added. That is the same behavior as the default Git diff, and the unchanged-line count still tells you how much of the text survived the move." }},
+            { "@type": "Question", "name": "Can I compare code files with this diff checker?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste the old and new versions of any plain text, including source code, config files, Markdown, JSON, CSV, and logs. Open each file, select all, copy, and paste. The two sides do not need to be the same length." }},
+            { "@type": "Question", "name": "Can I compare two Word documents or PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "Not directly. Copy the plain text out of each document and paste it into the two panes. The tool compares text only, so fonts, colors, images, tables, and formatting are not compared. If formatting changes matter, use the compare feature in your word processor instead." }},
+            { "@type": "Question", "name": "How large can the texts be?", "acceptedAnswer": { "@type": "Answer", "text": "There is no hard limit in the tool, but the line-matching work grows with the product of the two line counts. Each side under a few thousand lines compares instantly. Very large texts with little in common can take longer, so compare the relevant section instead of pasting two huge files at once." }},
+            { "@type": "Question", "name": "Does this tool merge changes or create a patch file?", "acceptedAnswer": { "@type": "Answer", "text": "No. This is a read-only comparison. It shows what changed, and Copy Diff copies the result with a plus sign, a minus sign, or a space at the start of each line. It does not merge the two versions and it does not produce a Git patch file with file headers." }}
         ]
     }
     </script>
@@ -185,8 +187,8 @@
         <div class="td-container">
             <div style="padding: 1.5rem 0 0;">
                 <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Text Diff Checker</h1>
-                <p style="color:var(--text-faint); margin-bottom: 0.75rem;">Paste two versions of the same text and instantly see exactly what changed. Added lines show in green, removed lines in red, and unchanged lines stay neutral, with a count of each above the result.</p>
-                <p style="color:var(--text-faint); margin-bottom: 0;">Built for code reviews, draft revisions, config files, and contract redlines. The comparison runs entirely in your browser, so the text you paste is never uploaded, stored, or sent anywhere.</p>
+                <p style="color:var(--text-faint); margin-bottom: 0.75rem;">Paste two versions of the same text and see exactly what changed, line by line. Added lines show in green, removed lines in red, and unchanged lines stay neutral, with a count of each above the result. Use it when you need proof of what an edit actually did, not a guess from reading both versions side by side.</p>
+                <p style="color:var(--text-faint); margin-bottom: 0;">Built for code reviews, draft revisions, config files, contract redlines, data exports, and before-and-after AI output. The comparison runs in your browser, so the text you paste is not uploaded or stored. Free, with no signup and no file upload step: paste, compare, and read the result.</p>
             </div>
 
             <div class="td-grid">
@@ -221,36 +223,63 @@
             <section style="margin-top: 3rem;">
                 <h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--text);">How to Compare Two Texts</h2>
                 <ol style="color: var(--text-muted); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
-                    <li><strong style="color: var(--text);">Paste the original</strong> in the left pane and the revised version in the right pane. Open a file, select all, copy, and paste if you are comparing files.</li>
-                    <li><strong style="color: var(--text);">Click Compare.</strong> The tool runs a line-based LCS diff and lines the two versions up, even when whole blocks were added or removed.</li>
-                    <li><strong style="color: var(--text);">Read the colors.</strong> Green lines with a + were added, red lines with a &minus; were removed, and neutral lines are unchanged.</li>
-                    <li><strong style="color: var(--text);">Check the counts</strong> above the result for a quick summary of lines added, removed, and unchanged.</li>
-                    <li><strong style="color: var(--text);">Reuse the result.</strong> Swap Sides reverses the comparison, Copy Diff copies the marked-up result, and Clear resets both panes.</li>
+                    <li><strong style="color: var(--text);">Paste the original</strong> in the left pane and the revised version in the right pane. To compare files, open each file, select all, copy, and paste. The two sides do not need to be the same length.</li>
+                    <li><strong style="color: var(--text);">Click Compare.</strong> The tool lines the two versions up line by line, even when whole blocks were added or removed. New to diffs? Click Load Sample first to see the format on a short code example.</li>
+                    <li><strong style="color: var(--text);">Read the colors.</strong> Green lines with a plus sign were added, red lines with a minus sign were removed, and neutral lines are unchanged.</li>
+                    <li><strong style="color: var(--text);">Check the counts</strong> above the result for a quick summary of lines added, removed, and unchanged. If nothing changed, every line stays neutral and the added and removed counts stay at zero.</li>
+                    <li><strong style="color: var(--text);">Reuse the result.</strong> Swap Sides reverses the direction of the comparison, Copy Diff copies the marked-up result for a message or review note, and Clear resets both panes.</li>
+                    <li><strong style="color: var(--text);">Narrow long texts.</strong> If a long document produces a noisy result, compare one section at a time. Smaller comparisons make rewrapped paragraphs and moved blocks easier to spot.</li>
                 </ol>
+            </section>
+
+            <section style="margin-top: 3rem;">
+                <h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--text);">How the Diff Works</h2>
+                <p style="color: var(--text-muted); line-height: 1.7; margin: 0 0 1rem;">The tool splits both texts into lines, then finds the longest common subsequence: the longest list of lines that appear in both versions in the same order. Lines in that shared sequence are unchanged. Lines found only in the original are removed, and lines found only in the revised version are added. That is the same core idea behind classic diff tools, implemented here as line matching in JavaScript in your browser.</p>
+                <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">Matching is exact. A line counts as the same only if every character matches, including spaces and capitalization. That strictness is a feature for code, config files, and contracts, where one changed digit or one extra space can matter. The trade-off is that rewrapped prose can look more changed than it really is, because the lines themselves no longer line up.</p>
+            </section>
+
+            <section style="margin-top: 3rem;">
+                <h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--text);">How to Read the Result</h2>
+                <ul style="color: var(--text-muted); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
+                    <li><strong style="color: var(--text);">Green with a plus sign:</strong> the line exists only in the modified text. It was added.</li>
+                    <li><strong style="color: var(--text);">Red with a minus sign:</strong> the line exists only in the original text. It was removed.</li>
+                    <li><strong style="color: var(--text);">Neutral:</strong> the line appears in both versions, in the same relative order. It is unchanged.</li>
+                    <li><strong style="color: var(--text);">An edited line</strong> appears as a red old line followed by a green new line. Read the pair together to spot the changed word, number, or value.</li>
+                    <li><strong style="color: var(--text);">A moved block</strong> appears red where it used to be and green where it went. The tool reports the move as a removal plus an addition.</li>
+                    <li><strong style="color: var(--text);">The counts</strong> tell you the size of the change at a glance. Large added and removed counts with a small unchanged count often mean the text was rewrapped or reformatted, not rewritten.</li>
+                </ul>
             </section>
 
             <section style="margin-top: 3rem;">
                 <h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--text);">What You Can Compare</h2>
                 <ul style="color: var(--text-muted); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
-                    <li><strong style="color: var(--text);">Code revisions:</strong> check what changed between two versions of a function, script, or config file before committing or reviewing.</li>
-                    <li><strong style="color: var(--text);">Drafts and essays:</strong> see every edit between drafts of an article, resume, or cover letter at a glance.</li>
-                    <li><strong style="color: var(--text);">Contracts and policies:</strong> spot added or deleted clauses between two versions of an agreement.</li>
-                    <li><strong style="color: var(--text);">Data and lists:</strong> find missing or extra rows between two CSV exports, inventories, or changelogs.</li>
-                    <li><strong style="color: var(--text);">Logs and output:</strong> compare a before-and-after run to isolate what a change actually did.</li>
+                    <li><strong style="color: var(--text);">Code revisions:</strong> paste two versions of a function or script before a commit or review, and confirm that only the intended lines changed. The Load Sample button shows this pattern on a short JavaScript example.</li>
+                    <li><strong style="color: var(--text);">Config and environment files:</strong> compare staging and production settings to catch a changed port, flag, endpoint, or key name before it causes a failed deploy.</li>
+                    <li><strong style="color: var(--text);">Contracts and policies:</strong> paste the signed version and the redlined version to spot added or deleted clauses and changed dates, amounts, or obligations.</li>
+                    <li><strong style="color: var(--text);">Drafts, resumes, and cover letters:</strong> see every sentence an edit touched between drafts, instead of rereading two full documents to find the differences.</li>
+                    <li><strong style="color: var(--text);">Data exports and lists:</strong> paste two CSV exports, inventories, or changelogs as lines of text to find missing or extra rows.</li>
+                    <li><strong style="color: var(--text);">Logs and AI output:</strong> compare a before-and-after run, or an AI draft against your human edit, to isolate exactly what the change did.</li>
                 </ul>
-                <p style="color: var(--text-muted); line-height: 1.6; margin-top: 1rem;">This is a read-only comparison: it shows differences, it does not merge them. Line-level diffs also do not detect moved blocks, so a paragraph moved elsewhere appears once as removed and once as added, the same behavior as Git&apos;s default diff.</p>
+            </section>
+
+            <section style="margin-top: 3rem;">
+                <h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--text);">Limits of a Line Diff</h2>
+                <p style="color: var(--text-muted); line-height: 1.7; margin: 0 0 1rem;">This is a read-only comparison. It shows differences, but it does not merge them, and Copy Diff produces marked-up text rather than a Git patch file. It compares text only, so fonts, colors, images, tables, and formatting in Word documents and PDFs are not compared. Paste the plain text from each document instead.</p>
+                <p style="color: var(--text-muted); line-height: 1.7; margin: 0;">There are no ignore-whitespace or ignore-case switches, by design: indentation and capitalization changes stay visible, which is what you want in code and config files. If formatting noise is drowning the real edits in prose, normalize both versions first and compare again. Line-level matching also means a one-word edit marks the whole line, so read each removed and added pair together.</p>
             </section>
 
             <div class="faq-section">
                 <h2>Frequently Asked Questions</h2>
-                <details><summary>How does the text diff checker work?</summary><p>It runs a line-based LCS (longest common subsequence) algorithm in your browser to find the longest matching sequence of lines. Anything not in that sequence is marked as added or removed.</p></details>
-                <details><summary>Is my text uploaded anywhere?</summary><p>No. All processing is 100% client-side in vanilla JavaScript. Your text never leaves your device.</p></details>
-                <details><summary>What's the difference between line-level and character-level diffs?</summary><p>Line-level compares whole lines as units, which is faster and matches how Git and most code review tools display diffs. Character-level highlights individual characters.</p></details>
-                <details><summary>Can I diff code files?</summary><p>Yes. Paste the old and new versions of any plain text &mdash; source code, config, markdown, or logs.</p></details>
-                <details><summary>Is there a size limit?</summary><p>No hard limit, but LCS is O(n*m). Keep each side under a few thousand lines for instant results.</p></details>
-                <details><summary>Can I compare two Word documents or PDFs?</summary><p>Not directly. Copy the plain text out of each document and paste it into the two panes. The tool compares text only, so fonts, colors, images, and formatting are not compared.</p></details>
-                <details><summary>Can I ignore whitespace or letter-case differences?</summary><p>No. This tool compares lines exactly, so an indentation change or a capitalization change shows up as a changed line. Nothing is silently hidden, so no real edit slips past.</p></details>
-                <details><summary>Why does a moved paragraph show as deleted and added?</summary><p>Line-level diffs do not detect moves. When a block disappears from one place and reappears elsewhere, it is reported once as removed and once as added. That is the same behavior as Git&apos;s default diff.</p></details>
+                <details><summary>How do I compare two texts for differences?</summary><p>Paste the original text in the left pane and the revised text in the right pane, then click Compare. Added lines appear in green with a plus sign, removed lines appear in red with a minus sign, and unchanged lines stay neutral. The counts above the result summarize how many lines were added, removed, and unchanged.</p></details>
+                <details><summary>Is my text uploaded anywhere?</summary><p>No. The comparison runs in your browser in JavaScript, and the text you paste is not uploaded or stored by this tool. If page analytics are loaded, the tool reports only the counts of added and removed lines, never your text.</p></details>
+                <details><summary>What is the difference between line-level and character-level diffs?</summary><p>A line-level diff compares whole lines as units, so a line with one changed word shows as one removed line and one added line. A character-level diff highlights individual characters inside a line. This tool is line-level, which matches how Git and most code review tools present changes and keeps long texts fast to scan.</p></details>
+                <details><summary>Can I ignore whitespace or letter-case differences?</summary><p>No. This tool compares lines exactly, so an indentation change, extra spaces, or a capitalization change counts as a changed line. Nothing is silently hidden, so no real edit slips past. If formatting noise is drowning the real changes, normalize both texts first, for example with the Case Converter, then compare again.</p></details>
+                <details><summary>Why does a paragraph I barely edited show up as completely different?</summary><p>The comparison works line by line, so line breaks matter. If the same paragraph is wrapped at different places in the two versions, the lines no longer match exactly and the whole block can show as removed and added. Paste both versions with the same line breaks, or compare shorter sections, to see the smaller edit.</p></details>
+                <details><summary>Why does a moved paragraph show as deleted and added?</summary><p>Line-level diffs do not detect moves. When a block disappears from one place and reappears elsewhere, it is reported once as removed and once as added. That is the same behavior as the default Git diff, and the unchanged-line count still tells you how much of the text survived the move.</p></details>
+                <details><summary>Can I compare code files with this diff checker?</summary><p>Yes. Paste the old and new versions of any plain text, including source code, config files, Markdown, JSON, CSV, and logs. Open each file, select all, copy, and paste. The two sides do not need to be the same length.</p></details>
+                <details><summary>Can I compare two Word documents or PDFs?</summary><p>Not directly. Copy the plain text out of each document and paste it into the two panes. The tool compares text only, so fonts, colors, images, tables, and formatting are not compared. If formatting changes matter, use the compare feature in your word processor instead.</p></details>
+                <details><summary>How large can the texts be?</summary><p>There is no hard limit in the tool, but the line-matching work grows with the product of the two line counts. Each side under a few thousand lines compares instantly. Very large texts with little in common can take longer, so compare the relevant section instead of pasting two huge files at once.</p></details>
+                <details><summary>Does this tool merge changes or create a patch file?</summary><p>No. This is a read-only comparison. It shows what changed, and Copy Diff copies the result with a plus sign, a minus sign, or a space at the start of each line. It does not merge the two versions and it does not produce a Git patch file with file headers.</p></details>
             </div>
         </div>
 
