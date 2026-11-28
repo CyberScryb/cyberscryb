@@ -2469,3 +2469,155 @@ main li a,
     color: HighlightText;
   }
 }
+
+/* ─── Print ───
+   Paper is a separate medium: the viewport becomes a fixed sheet,
+   links cannot be clicked, and browsers drop backgrounds by
+   default. This block hides screen-only chrome, flips the dark
+   tokens to light values so token-driven text stays readable on
+   white, keeps cards and rows from splitting across pages, and
+   prints external link URLs after the link text.
+   Tool pages load ai-tool.css and life-tool.css after this sheet,
+   and their print blocks (tool output only, white/black) win ties,
+   so body and type rules below carry no !important and leave tool
+   output in charge of itself. Output panels are also excluded
+   from the break-inside and link-URL rules so long generated
+   results flow across pages exactly as before. */
+@page {
+  margin: 18mm 16mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-elevated: #fff;
+    --card: #fff;
+    --card-glass: #fff;
+    --text: #000;
+    --text-muted: #1f2937;
+    --text-faint: #4b5563;
+    --border: #d1d5db;
+    --border-strong: #9ca3af;
+    --cta-link: #000;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* Screen-only chrome does not belong on paper. */
+  header,
+  nav,
+  footer,
+  .navbar,
+  button,
+  form,
+  input,
+  select,
+  textarea,
+  .newsletter,
+  .search-wrapper,
+  .adsbygoogle,
+  .cookie-banner,
+  #iubenda-cs-banner,
+  .cs-skip-link,
+  .cs-cursor-glow,
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  /* Content uses the full sheet instead of the screen measure. */
+  .container,
+  main {
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tool-card,
+  .blog-card,
+  .geo-card,
+  .intent-card {
+    box-shadow: none;
+  }
+
+  /* Keep semantic units whole; headings stay with what follows. */
+  .tool-card,
+  .blog-card,
+  .geo-card,
+  .intent-card,
+  figure,
+  pre,
+  blockquote,
+  tr,
+  .faq-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* A printed link cannot be clicked, so show where it goes.
+     Only external links get a URL; in-page anchors stay silent. */
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+    color: #4b5563;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tool output prints exactly as generated: no appended URLs,
+     and long results flow across pages instead of being held
+     together by the generic break rules. */
+  main .output-content a::after,
+  main .output-panel a::after,
+  main .lt-out a::after {
+    content: none;
+  }
+
+  .output-panel,
+  .output-content,
+  .lt-out {
+    break-inside: auto;
+  }
+}
