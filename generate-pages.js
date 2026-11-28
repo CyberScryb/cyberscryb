@@ -1614,6 +1614,7 @@ function generateSitemap(generatedPages) {
     'how-to-write-a-complaint-letter',
     'how-to-write-a-thank-you-note',
     'how-to-write-a-christmas-card-message',
+    'holiday-shipping-deadlines-2026',
     'how-to-write-a-farewell-message',
     'how-to-write-a-farewell-speech',
     'how-to-write-a-condolence-message',
