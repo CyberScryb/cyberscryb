@@ -1664,6 +1664,7 @@ function generateSitemap(generatedPages) {
     'how-to-respond-to-an-irs-audit-notice',
     'how-to-prepare-for-a-special-education-due-process-hearing',
     'how-to-prepare-for-the-sf-86-questionnaire',
+    'how-to-apply-for-liheap-heating-assistance',
     'how-to-upgrade-a-military-discharge',
     'how-to-prepare-for-a-bankruptcy-341-meeting',
     'how-to-prepare-for-a-traffic-court-hearing',
