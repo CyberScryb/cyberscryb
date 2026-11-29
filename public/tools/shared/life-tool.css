@@ -911,3 +911,39 @@
     border: 1px solid currentColor;
   }
 }
+
+/* Reduced motion: collapse durations instead of removing transitions, so
+   end states still land (the toast .show position, the readiness fill
+   width, focus and chip colors) and nothing waits on motion to appear.
+   The spinner stops; the loading text carries the status. Hover lifts
+   are removed, matching style.css, while color feedback stays. */
+@media (prefers-reduced-motion: reduce) {
+  .lt-input,
+  .lt-select,
+  .lt-area,
+  .lt-chip,
+  .lt-mode-tip,
+  .lt-ex,
+  .lt-ready-fill,
+  .lt-gen,
+  .lt-icon-btn,
+  .lt-check li,
+  .lt-step,
+  .lt-toast,
+  .lt-related a {
+    transition-duration: 0.01ms !important;
+  }
+
+  .lt-spin {
+    animation: none;
+  }
+
+  .lt-gen:hover,
+  .lt-related a:hover {
+    transform: none;
+  }
+
+  .lt-toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+}

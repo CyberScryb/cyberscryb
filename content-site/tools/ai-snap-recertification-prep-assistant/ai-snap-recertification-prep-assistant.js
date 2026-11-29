@@ -223,8 +223,7 @@
     var box = $('deadline-box');
     if (box) {
       box.innerHTML =
-        '<strong>Reference dates:</strong> ' +
-        escapeHtml(text).replace(/\n/g, '<br />');
+        '<strong>Reference dates:</strong> ' + escapeHtml(text).replace(/\n/g, '<br />');
     }
     return text;
   }
@@ -327,12 +326,7 @@
     pair.appendChild(
       makeField(
         'Change since last certification',
-        makeSelect(
-          'hh-change-input',
-          MEMBER_CHANGE_OPTIONS,
-          'Household member change',
-          data.change
-        )
+        makeSelect('hh-change-input', MEMBER_CHANGE_OPTIONS, 'Household member change', data.change)
       )
     );
     row.appendChild(pair);
@@ -426,9 +420,7 @@
     if (format) parts.push('Format: ' + format);
     if (dates.interviewDate) parts.push('Interview date entered: ' + fmtDate(dates.interviewDate));
     if (dates.verificationRequested)
-      parts.push(
-        'Verification request date entered: ' + fmtDate(dates.verificationRequested)
-      );
+      parts.push('Verification request date entered: ' + fmtDate(dates.verificationRequested));
     var hidden = $('interview_summary');
     if (hidden) {
       hidden.value = parts.join('; ');
@@ -593,7 +585,9 @@
   function buildChecksText(dates, refs, household, changes, docInfo, interview) {
     var lines = [];
     var state = $('snap_state') ? $('snap_state').value : '';
-    lines.push('State: ' + (state || 'not picked yet (pick your state to label state-specific steps)'));
+    lines.push(
+      'State: ' + (state || 'not picked yet (pick your state to label state-specific steps)')
+    );
     if (dates.certEnd) {
       lines.push('Certification end date entered: ' + fmtDate(dates.certEnd) + '.');
       if (refs.daysRemaining >= 0) {
@@ -605,7 +599,9 @@
             ' ago. Act now and verify your options with your state.'
         );
       }
-      lines.push('Timely-filing reference (15th of last month): ' + fmtDate(refs.timelyFifteenth) + '.');
+      lines.push(
+        'Timely-filing reference (15th of last month): ' + fmtDate(refs.timelyFifteenth) + '.'
+      );
       if (refs.timelyNotice) {
         lines.push(
           'Timely-filing reference (15 days after notice date entered): ' +
@@ -626,9 +622,13 @@
           'Verification request plus 10 days reference: ' + fmtDate(refs.verificationPlus10) + '.'
         );
       }
-      lines.push('Late-window reference (end date plus 30 days): ' + fmtDate(refs.lateWindowEnd) + '.');
+      lines.push(
+        'Late-window reference (end date plus 30 days): ' + fmtDate(refs.lateWindowEnd) + '.'
+      );
     } else {
-      lines.push('Fix: enter your certification end date from your notice so the dates can be counted.');
+      lines.push(
+        'Fix: enter your certification end date from your notice so the dates can be counted.'
+      );
     }
     lines.push(
       'Household: ' +
@@ -755,12 +755,15 @@
     } else {
       lines.push('(no changes flagged yet)');
     }
-    lines.push('Report every change truthfully. Verify with your state what must be reported and when.');
+    lines.push(
+      'Report every change truthfully. Verify with your state what must be reported and when.'
+    );
     lines.push('');
     lines.push('=== INTERVIEW ===');
     lines.push('Format: ' + (state.interview.format || '(not picked yet)'));
     lines.push(
-      'Interview date entered: ' + (dates.interviewDate ? fmtDate(dates.interviewDate) : '(not entered)')
+      'Interview date entered: ' +
+        (dates.interviewDate ? fmtDate(dates.interviewDate) : '(not entered)')
     );
     lines.push(
       'Verification request date entered: ' +
@@ -771,18 +774,24 @@
     );
     lines.push('');
     lines.push('=== DOCUMENT CHECKLIST ===');
-    lines.push('Have it: ' + (state.docInfo.have.length ? state.docInfo.have.join('; ') : 'none marked yet'));
     lines.push(
-      'Need to get it: ' + (state.docInfo.get.length ? state.docInfo.get.join('; ') : 'none marked yet')
+      'Have it: ' + (state.docInfo.have.length ? state.docInfo.have.join('; ') : 'none marked yet')
     );
     lines.push(
-      'Does not apply: ' + (state.docInfo.na.length ? state.docInfo.na.join('; ') : 'none marked yet')
+      'Need to get it: ' +
+        (state.docInfo.get.length ? state.docInfo.get.join('; ') : 'none marked yet')
+    );
+    lines.push(
+      'Does not apply: ' +
+        (state.docInfo.na.length ? state.docInfo.na.join('; ') : 'none marked yet')
     );
     lines.push(
       'Not checked yet: ' +
         (state.docInfo.unchecked.length ? state.docInfo.unchecked.join('; ') : 'none')
     );
-    lines.push('Your state notice of required verification names the exact documents and deadline.');
+    lines.push(
+      'Your state notice of required verification names the exact documents and deadline.'
+    );
     lines.push('');
     lines.push('=== PREP CHECKS ===');
     lines.push(state.checks);

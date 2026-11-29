@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI SNAP Recertification Prep Assistant: Free Renewal Checklist and Interview Prep | CyberScryb</title>
+    <meta
+      name="description"
+      content="Free SNAP recertification prep assistant: count timely-filing and verification reference dates from your certification end date, track documents to gather, and build an interview worksheet and printable prep packet. Preparation only; it does not submit your renewal or decide benefits."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://cyberscryb.com/tools/ai-snap-recertification-prep-assistant/"
+    />
+    <meta
+      property="og:title"
+      content="AI SNAP Recertification Prep Assistant: Free Renewal Checklist and Interview Prep | CyberScryb"
+    />
+    <meta
+      property="og:description"
+      content="Count your SNAP renewal reference dates, track documents to gather, and build an interview worksheet and printable prep packet. Preparation only; it does not submit your renewal or decide benefits."
+    />
+    <meta
+      property="og:url"
+      content="https://cyberscryb.com/tools/ai-snap-recertification-prep-assistant/"
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI SNAP Recertification Prep Assistant: Free Renewal Checklist and Interview Prep | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Count your SNAP renewal reference dates, track documents to gather, and build an interview worksheet and printable prep packet. Preparation only; it does not submit your renewal or decide benefits."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+      .pill-group input[type='radio'] {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s,
+          color 0.15s;
+        user-select: none;
+      }
+      .pill:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .pill-group input:checked + .pill {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--text);
+        box-shadow: 0 0 0 1px #ef4444 inset;
+      }
+      .pill-group input:focus-visible + .pill {
+        outline: 2px solid #f87171;
+        outline-offset: 2px;
+      }
+      .hist-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hist-item {
+        width: 100%;
+        text-align: left;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .hist-item:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .hist-item strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.82rem;
+      }
+      .hist-del {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+      .hist-del:hover {
+        color: #f87171;
+      }
+      .not-lawyer {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        max-width: 42rem;
+      }
+      .not-lawyer strong {
+        color: #f87171;
+      }
+      .not-lawyer a {
+        color: var(--primary);
+      }
+      .deadline-box {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .deadline-box strong {
+        color: #f87171;
+      }
+      .draft-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .draft-row .lt-input {
+        flex: 1;
+      }
+      .tl-row {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.6rem 0.7rem;
+        margin-top: 0.5rem;
+        background: var(--bg-elevated);
+      }
+      .tl-row .lt-row {
+        margin-top: 0.4rem;
+      }
+      .tl-row-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .tl-row-head span {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .tl-del {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .tl-del:hover {
+        border-color: #dc2626;
+        color: #f87171;
+      }
+      .tl-check-line {
+        display: flex;
+        gap: 0.45rem;
+        align-items: center;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+        margin-top: 0.45rem;
+        cursor: pointer;
+      }
+      .checks-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.86rem;
+        color: var(--text);
+        background: var(--bg-elevated);
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .checks-box strong {
+        color: #f87171;
+      }
+      .rec-list {
+        list-style: none;
+        margin: 0.4rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .doc-row {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.55rem 0.7rem;
+        margin-top: 0.45rem;
+        background: var(--bg-elevated);
+      }
+      .doc-row .lt-row {
+        margin-top: 0.35rem;
+        align-items: end;
+      }
+      .doc-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .doc-hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 0.15rem;
+        line-height: 1.45;
+      }
+      select.lt-input {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+          calc(100% - 20px) 50%,
+          calc(100% - 15px) 50%;
+        background-size:
+          5px 5px,
+          5px 5px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <style media="print">
+      * {
+        visibility: hidden !important;
+      }
+      #packet-text,
+      #packet-text * {
+        visibility: visible !important;
+      }
+      #packet-text {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        font-family: Georgia, serif;
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+        padding: 0.85in;
+        box-sizing: border-box;
+        white-space: pre-wrap;
+        border: none !important;
+        min-height: auto !important;
+      }
+      .lt-sticky-gen,
+      nav,
+      header,
+      footer,
+      .lt-toolbar,
+      .email-gate {
+        display: none !important;
+      }
+    </style>
+    <script>
+      function printPacket() {
+        var out = document.getElementById('packet-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Build your prep packet first, then print');
+          else alert('Build your prep packet first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI SNAP Recertification Prep Assistant",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-snap-recertification-prep-assistant/",
+        "description": "Free SNAP recertification preparation assistant: reference date math from your certification end date, a document checklist with have and get tracking, an interview prep worksheet, and a printable prep packet. Preparation only; it does not submit a renewal or decide benefits."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When do I need to recertify for SNAP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your SNAP case is approved for a certification period with an end date, and benefits cannot continue past that date without a new eligibility decision. Your state must send a notice of expiration before the first day of the last month of your certification period, and the notice states the date your period expires and the date by which you must submit a recertification application to receive uninterrupted benefits. For most households, an application submitted by the 15th day of the last month of the certification period counts as timely. Enter your end date above and the tool counts the reference dates from it. Your notice and your state control the exact dates, so verify them with your state agency. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What documents do I need for SNAP recertification?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your state tells you exactly what it needs: federal rules require the state to give you a notice of required verification naming the information to verify and the date by which it must be satisfied. Common categories include proof of income such as recent pay stubs or benefit award letters, proof of address, rent or mortgage proof, utility bills, dependent care receipts, and medical costs for household members who are 60 or older or disabled. You must be allowed a minimum of 10 days to provide required verification. Use the checklist above to track what you have and what you still need to get, and verify the exact list with your state. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to do an interview to recertify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually, yes. Federal rules require the state to conduct an interview with a member of the household or its authorized representative at least once every 12 months for households certified for 12 months or less. The state may skip the interview at interim recertifications inside that 12-month period, and the yearly interview requirement can be waived in some situations. Interviews are commonly done by telephone or in person, and your notice or appointment letter says which format your state uses. Verify your interview requirement with your state agency. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I miss my recertification interview?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask for another one right away. If a household misses its scheduled interview, the state must send a Notice of Missed Interview, and if the household requests another interview, the state must schedule a second one. Rescheduling is your responsibility, and your expiration notice warns that failure to attend an interview may result in delay or denial of benefits. Contact your local office or state portal as soon as you know you missed it, and keep a record of the request. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do I have to send verification documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least 10 days. Federal rules require the state to allow a minimum of 10 days to provide required verification information, and interviews must be scheduled so the household has at least 10 days after the interview to provide verification before the certification period expires. If your eligibility is not decided by the end of your period only because of the time allowed for missing verification, and you are eligible, you must receive an opportunity to participate within 5 working days after you submit the missing verification, and benefits cannot be prorated. Your verification notice states your actual deadline, so verify it with your state. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I file my recertification late?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "File as soon as you can. If you apply before your certification period ends but miss a required step, you have 30 days after the period ends to complete the process and still have the application treated as a recertification; completing the step after the period ends means benefits run from the date you complete it. An application filed within 30 days after the period ends is still considered a recertification application, but benefits are prorated. After that 30-day window, the recertification process no longer applies and you would apply as a new applicant. Verify your situation with your state agency. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my benefits be interrupted if I recertify on time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Timely filing protects your normal schedule. Households that submit a recertification application by the 15th day of the last month of the certification period and meet all application requirements must be notified of their eligibility or ineligibility by the end of the current certification period, and eligible households must be given an opportunity to participate by their normal issuance cycle in the following month. Missing the interview or the verification deadline can still delay or deny benefits, which is why the dates matter. This tool counts reference dates from the end date you enter; your state makes the decision. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool recertify me or decide my SNAP benefits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is a preparation tool only. It counts reference dates from dates you enter, tracks your document checklist, and organizes your own facts into a prep packet and interview worksheet. It does not submit a recertification application, decide eligibility, state a benefit amount, or predict an outcome, and it will not help you omit or misreport a change. File through your state portal or local office, report every change truthfully, and verify deadlines with your state agency. If your benefits were denied or reduced and you want to challenge that decision, that is a different process: see the AI SNAP Benefits Appeal Letter tool."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to prepare for SNAP recertification with this tool",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter your certification end date and household labels",
+            "text": "Pick your state, enter the certification end date from your notice, list household members by label only, and flag every change since your last certification. No Social Security number, full date of birth, case number, or EBT card number is ever requested."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Review the reference dates and document checklist",
+            "text": "The tool counts timely-filing and verification reference dates from the dates you entered and tracks which documents you have and which you still need to get. Your state notice controls the real deadlines."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Build your prep packet and interview worksheet",
+            "text": "Print or download the prep packet, then optionally use the AI worksheet to organize your own facts for the interview, with placeholders for anything still missing. File the real renewal through your state portal or local office."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI SNAP Recertification Prep Assistant</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI life tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI SNAP recertification
+            <span style="color: var(--primary)">prep assistant</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            SNAP does not renew itself. Before your certification period ends you file a renewal,
+            complete an interview, and send the documents your state asks for. Count your
+            reference dates here, track what you still need to gather, and walk into the interview
+            with your facts in order.
+          </p>
+          <div class="not-lawyer">
+            <strong>Preparation only.</strong> This tool does not submit a recertification
+            application, decide eligibility, state a benefit amount, or predict an outcome. It
+            will not help you omit or misreport a change. Never enter a Social Security number,
+            full date of birth, case number, or EBT card number here; household labels and dates
+            are enough. File the real renewal through your state portal or local office and verify
+            deadlines with your state agency. Already denied or reduced? That is an appeal, a
+            different process:
+            <a href="/tools/ai-snap-benefits-appeal-letter/">AI SNAP Benefits Appeal Letter</a>.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Reference dates counted from your end date</span>
+          <span><i></i> Document checklist with have and get tracking</span>
+          <span><i></i> Printable prep packet artifact</span>
+          <span><i></i> Drafts save on this device</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>Enter your end date and changes</strong
+            ><span
+              >State, certification end date from your notice, household labels, and every change
+              since your last certification. No identifiers are ever requested.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Review dates and documents</strong
+            ><span
+              >Timely-filing and verification reference dates counted on this device, plus a
+              checklist of what you have and what you still need to get.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Build your prep packet</strong
+            ><span
+              >Print or download the packet and interview worksheet, then file the real renewal
+              through your state portal or local office.</span
+            >
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; Your renewal facts</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Dates &amp; documents</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Packet &amp; worksheet</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Prepare your SNAP renewal</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Worksheet mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button type="button" class="lt-chip" data-mode="prep-packet" aria-pressed="false">
+                  Prep packet narrative
+                </button>
+                <button
+                  type="button"
+                  class="lt-chip"
+                  data-mode="interview-worksheet"
+                  aria-pressed="false"
+                >
+                  Interview worksheet
+                </button>
+              </div>
+              <input type="hidden" id="mode-value" value="prep-packet" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Prep packet narrative mode</strong>A narrative companion to the on-device
+                packet: your dates, household and changes, document status, and interview prep in
+                order, with placeholders for anything still missing. Dates are taken as given,
+                never recomputed.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top">
+                  <span>Prep strength</span><span id="lt-ready-pct">0%</span>
+                </div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">
+                  Pick your state, enter your certification end date, and list your household by
+                  label so the reference dates and worksheet can be counted.
+                </p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="snap_state"
+                    >Your state <span class="cs-req" aria-hidden="true">*</span></label
+                  ><select
+                    class="lt-input"
+                    id="snap_state"
+                    data-label="State (verify state-specific steps and deadlines with your state agency)"
+                    aria-required="true"
+                  >
+                    <option value="">Select your state</option>
+                    <option>Alabama</option>
+                    <option>Alaska</option>
+                    <option>Arizona</option>
+                    <option>Arkansas</option>
+                    <option>California</option>
+                    <option>Colorado</option>
+                    <option>Connecticut</option>
+                    <option>Delaware</option>
+                    <option>Florida</option>
+                    <option>Georgia</option>
+                    <option>Hawaii</option>
+                    <option>Idaho</option>
+                    <option>Illinois</option>
+                    <option>Indiana</option>
+                    <option>Iowa</option>
+                    <option>Kansas</option>
+                    <option>Kentucky</option>
+                    <option>Louisiana</option>
+                    <option>Maine</option>
+                    <option>Maryland</option>
+                    <option>Massachusetts</option>
+                    <option>Michigan</option>
+                    <option>Minnesota</option>
+                    <option>Mississippi</option>
+                    <option>Missouri</option>
+                    <option>Montana</option>
+                    <option>Nebraska</option>
+                    <option>Nevada</option>
+                    <option>New Hampshire</option>
+                    <option>New Jersey</option>
+                    <option>New Mexico</option>
+                    <option>New York</option>
+                    <option>North Carolina</option>
+                    <option>North Dakota</option>
+                    <option>Ohio</option>
+                    <option>Oklahoma</option>
+                    <option>Oregon</option>
+                    <option>Pennsylvania</option>
+                    <option>Rhode Island</option>
+                    <option>South Carolina</option>
+                    <option>South Dakota</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Utah</option>
+                    <option>Vermont</option>
+                    <option>Virginia</option>
+                    <option>Washington</option>
+                    <option>West Virginia</option>
+                    <option>Wisconsin</option>
+                    <option>Wyoming</option>
+                    <option>District of Columbia</option>
+                    <option>Guam</option>
+                    <option>U.S. Virgin Islands</option>
+                  </select>
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="cert_end_date"
+                    >Certification end date from your notice
+                    <span class="cs-req" aria-hidden="true">*</span></label
+                  ><input
+                    class="lt-input"
+                    id="cert_end_date"
+                    type="date"
+                    data-label="Certification end date you entered"
+                    aria-required="true"
+                    style="color-scheme: dark"
+                  />
+                </div>
+              </div>
+              <div class="lt-row">
+                <div class="lt-field">
+                  <label class="lt-label" for="cert_length"
+                    >Length of your certification period
+                    <span class="cs-optional">(optional)</span></label
+                  ><select
+                    class="lt-input"
+                    id="cert_length"
+                    data-label="Certification period length you entered"
+                  >
+                    <option value="">Not sure</option>
+                    <option>1 month</option>
+                    <option>2 months</option>
+                    <option>3 months or more</option>
+                  </select>
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="notice_received_date"
+                    >Date you received the expiration notice
+                    <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="notice_received_date"
+                    type="date"
+                    data-label="Date you received the expiration notice"
+                    style="color-scheme: dark"
+                  />
+                </div>
+              </div>
+              <div class="deadline-box" id="deadline-box" aria-live="polite">
+                <strong>Reference dates:</strong> enter your certification end date and the tool
+                counts the timely-filing reference (the 15th day of the last month of your
+                certification period for most households), your days remaining, and the
+                verification references from the dates you enter. These are calendar references
+                from your dates only. Your expiration notice states the date by which you must
+                apply to receive uninterrupted benefits; verify every deadline with your state
+                agency.
+              </div>
+              <input
+                type="hidden"
+                id="deadline_math"
+                data-label="Computed reference dates (math from dates you entered; verify with your state)"
+              />
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label"
+                  >Household members, labels only <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div id="household-list"></div>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="household-add"
+                  style="margin-top: 0.5rem"
+                >
+                  + Add household member
+                </button>
+                <p class="lt-hint">
+                  One row per person who buys and prepares food together, by label only: Me,
+                  Partner, Child 1. Never enter names with birth dates, Social Security numbers,
+                  case numbers, or EBT card numbers. Flag anyone who moved in or out, a new baby,
+                  or another change since your last certification.
+                </p>
+                <input
+                  type="hidden"
+                  id="household_summary"
+                  data-label="Household members (labels only) and member changes"
+                  aria-required="true"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Changes since your last certification
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <ul class="rec-list" id="changes-list">
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="change-check" value="Income amount changed" />
+                      Income amount changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="change-check" value="Job started or ended" />
+                      Job started or ended</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="change-check" value="Work hours changed" />
+                      Work hours changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="change-check"
+                        value="New income source (benefits, pension, child support received, or other)"
+                      />
+                      New income source (benefits, pension, child support received, or other)</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="change-check" value="Rent or mortgage changed" />
+                      Rent or mortgage changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="change-check" value="Utility costs changed" />
+                      Utility costs changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="change-check"
+                        value="Moved or address changed"
+                      />
+                      Moved or address changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="change-check"
+                        value="Household size changed"
+                      />
+                      Household size changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="change-check"
+                        value="Dependent care costs changed"
+                      />
+                      Dependent care costs changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="change-check"
+                        value="Medical costs changed for a member age 60 or older or with a disability"
+                      />
+                      Medical costs changed for a member age 60 or older or with a disability</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="change-check"
+                        value="Child support paid changed"
+                      />
+                      Child support paid changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="change-check" value="Another change (note below)" />
+                      Another change (note below)</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="change-check"
+                        value="No changes since my last certification"
+                      />
+                      No changes since my last certification</label
+                    >
+                  </li>
+                </ul>
+                <p class="lt-hint">
+                  Flag every change, including ones that feel small. Recertification asks for your
+                  current circumstances, and this tool will not help you leave a change out.
+                  Verify with your state what must be reported and when.
+                </p>
+                <input
+                  type="hidden"
+                  id="changes_summary"
+                  data-label="Changes flagged since last certification"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="interview-format-label"
+                  >Interview format <span class="cs-optional">(optional)</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="interview-format-label">
+                  <input
+                    type="radio"
+                    id="if_phone"
+                    name="interview_format"
+                    value="Phone interview"
+                  /><label class="pill" for="if_phone">Phone interview</label>
+                  <input
+                    type="radio"
+                    id="if_inperson"
+                    name="interview_format"
+                    value="In-person interview"
+                  /><label class="pill" for="if_inperson">In-person interview</label>
+                  <input
+                    type="radio"
+                    id="if_video"
+                    name="interview_format"
+                    value="Video or online interview"
+                  /><label class="pill" for="if_video">Video or online interview</label>
+                  <input
+                    type="radio"
+                    id="if_unscheduled"
+                    name="interview_format"
+                    value="Not scheduled yet"
+                  /><label class="pill" for="if_unscheduled">Not scheduled yet</label>
+                  <input
+                    type="radio"
+                    id="if_unsure"
+                    name="interview_format"
+                    value="Not sure"
+                  /><label class="pill" for="if_unsure">Not sure</label>
+                </div>
+                <input type="hidden" id="interview_format" data-label="Interview format" />
+              </div>
+              <div class="lt-row">
+                <div class="lt-field">
+                  <label class="lt-label" for="interview_date"
+                    >Interview date, if scheduled <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="interview_date"
+                    type="date"
+                    data-label="Interview date you entered"
+                    style="color-scheme: dark"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="verification_requested_date"
+                    >Date verification was requested <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="verification_requested_date"
+                    type="date"
+                    data-label="Date verification was requested, as you entered it"
+                    style="color-scheme: dark"
+                  />
+                </div>
+              </div>
+              <input
+                type="hidden"
+                id="interview_summary"
+                data-label="Interview format and dates you entered"
+              />
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Document checklist <span class="cs-optional">(optional)</span></label
+                >
+                <p class="lt-hint" style="margin-top: 0">
+                  Mark each item have it, need to get it, or does not apply. Your state notice of
+                  required verification names the exact documents and deadline for your case;
+                  verify the list with your state. Send copies, not originals, unless your state
+                  tells you otherwise.
+                </p>
+                <div id="documents-list">
+                  <div class="doc-row">
+                    <div class="doc-name">Proof of identity for household members applying</div>
+                    <div class="doc-hint">
+                      Your state names what it accepts. Never enter document numbers here.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Proof of identity for household members applying"
+                          aria-label="Status for proof of identity"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Proof of current address</div>
+                    <div class="doc-hint">A recent bill or statement showing the address.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Proof of current address"
+                          aria-label="Status for proof of current address"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Earned income: recent pay stubs or employer letter</div>
+                    <div class="doc-hint">For every household member with a job.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Earned income: recent pay stubs or employer letter"
+                          aria-label="Status for earned income proof"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Self-employment income records</div>
+                    <div class="doc-hint">Ledger, invoices, or tax records your state asks for.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Self-employment income records"
+                          aria-label="Status for self-employment records"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">
+                      Other income: benefit award letters, unemployment, pension, child support
+                      received
+                    </div>
+                    <div class="doc-hint">The most recent letter or statement for each source.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Other income: benefit award letters, unemployment, pension, child support received"
+                          aria-label="Status for other income proof"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">
+                      Rent or mortgage proof: lease, rent receipt, or mortgage statement
+                    </div>
+                    <div class="doc-hint">A landlord statement may work; verify with your state.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Rent or mortgage proof: lease, rent receipt, or mortgage statement"
+                          aria-label="Status for rent or mortgage proof"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Utility bills</div>
+                    <div class="doc-hint">
+                      Electric, gas, water, or phone bills if your state asks for them.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Utility bills"
+                          aria-label="Status for utility bills"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Dependent care receipts</div>
+                    <div class="doc-hint">Day care or after-school receipts or provider letters.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Dependent care receipts"
+                          aria-label="Status for dependent care receipts"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">
+                      Medical costs for members age 60 or older or with a disability
+                    </div>
+                    <div class="doc-hint">
+                      Pharmacy receipts, insurance premiums, and bills your state asks for.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Medical costs for members age 60 or older or with a disability"
+                          aria-label="Status for medical cost proof"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Child support paid: court order and proof of payment</div>
+                    <div class="doc-hint">Only if a household member pays child support.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Child support paid: court order and proof of payment"
+                          aria-label="Status for child support paid proof"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Immigration status documents, if your state asks</div>
+                    <div class="doc-hint">
+                      Your state will specify what it needs; never enter document numbers here.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Immigration status documents, if your state asks"
+                          aria-label="Status for immigration status documents"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Bank or resource statements, only if your state requests them</div>
+                    <div class="doc-hint">Send only what your state asks for.</div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Bank or resource statements, only if your state requests them"
+                          aria-label="Status for bank or resource statements"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <input
+                  type="hidden"
+                  id="documents_summary"
+                  data-label="Document checklist status"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label">Prep checks (counted on this device)</label>
+                <div class="checks-box" id="checks-box" aria-live="polite">
+                  Enter your end date, household labels, changes, and document status, and the
+                  checks will count your reference dates and list what still needs attention.
+                </div>
+                <input
+                  type="hidden"
+                  id="prep_checks"
+                  data-label="Computed prep checks (math from your dates and entries)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label">Interview prep worksheet (built on this device)</label>
+                <div class="checks-box" id="worksheet-box" aria-live="polite">
+                  Flag your changes and document status above, and the worksheet will line up the
+                  topics to be ready to answer, the documents tied to each one, and space for your
+                  own words.
+                </div>
+                <input
+                  type="hidden"
+                  id="worksheet_summary"
+                  data-label="Computed interview prep worksheet (from your entries)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input"
+                  >Your factual notes <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  class="lt-area"
+                  placeholder="Example: Partner started a part-time job in October; pay stubs in a folder. Rent went up in September; new lease signed. Child 1 started day care in August; receipts saved. Address unchanged."
+                ></textarea>
+                <p class="lt-hint">
+                  <span id="char-live">0</span> characters &middot; Plain facts with dates, labels
+                  instead of full names. Never paste a Social Security number, full date of birth,
+                  case number, EBT card number, or account numbers. These notes organize your
+                  prep; your state decides your case.
+                </p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen">
+                <span class="btn-text">Generate</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="lt-gen-sub">
+                Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot;
+                <span id="lt-save-hint">Autosaves as you type</span>
+              </p>
+              <div class="lt-actions">
+                <button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button>
+              </div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)"
+                  >Preparation only. This tool does not submit a recertification application,
+                  decide eligibility, state a benefit amount, or predict an outcome.</strong
+                >
+                The reference dates and checks run on this device from dates and facts you
+                entered. When you generate a packet narrative or worksheet, your prompt is sent to
+                our AI service to produce the output, so keep identifiers out of your notes. The
+                AI only organizes facts you supplied, leaves placeholders for anything missing,
+                and will not help omit or misreport a change. File through your state portal or
+                local office, report every change truthfully, and verify deadlines with your
+                state agency.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your packet and worksheet</h2>
+                <div class="lt-toolbar">
+                  <span
+                    id="usage-counter"
+                    style="font-size: 0.72rem; color: var(--text-faint)"
+                  ></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>
+                    Download
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="lt-loading hidden">
+                  <div class="lt-spin"></div>
+                  <p>Organizing your prep&hellip;</p>
+                  <small>From your facts, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep packet narrative or interview worksheet will appear here.<br /><br />1.
+                    Enter your end date, household labels, and changes<br />2. Mark your document
+                    checklist and review the reference dates<br />3. Generate with placeholders for
+                    anything still missing</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="lt-card" id="packet-card">
+              <div class="lt-card-h">
+                <h2>Prep packet</h2>
+                <div class="lt-toolbar">
+                  <button type="button" class="lt-icon-btn" onclick="printPacket()">
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Built on this device from your entries: reference dates, household and changes,
+                  document status, and the interview worksheet. Print it or download it and work
+                  from it when you file and interview.
+                </p>
+                <div id="packet-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep packet will appear here after you build it.</span
+                  >
+                </div>
+                <div class="draft-row">
+                  <button type="button" class="lt-gen" id="packet-build-btn" style="flex: 1">
+                    <span class="btn-text">Build prep packet</span>
+                  </button>
+                </div>
+                <div class="draft-row">
+                  <button
+                    type="button"
+                    class="lt-ghost"
+                    id="packet-download-btn"
+                    style="width: 100%"
+                  >
+                    Download prep packet (.txt)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved drafts</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-drafts-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Name a draft to save these dates, changes, document status, and outputs on this
+                  device. Reload it anytime to keep preparing.
+                </p>
+                <div class="draft-row">
+                  <input
+                    class="lt-input"
+                    id="draft-name"
+                    type="text"
+                    aria-label="Draft name"
+                    placeholder="Draft name, e.g. SNAP renewal prep"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="save-draft-btn">Save draft</button>
+                </div>
+                <ul class="hist-list" id="drafts-list" style="margin-top: 0.75rem">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No saved drafts yet.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-history-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Saved on this device when you generate. Tap one to reload it.
+                </p>
+                <ul class="hist-list" id="past-letters-list">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>
+                  Your expiration notice arrived and you need the timely-filing date, the interview
+                  step, and the document list in one place before you file
+                </li>
+                <li>
+                  Your income, job, rent, or household changed since your last certification and you
+                  need every change lined up with the document that supports it
+                </li>
+                <li>
+                  You have a phone interview coming and want the likely topics and your facts in
+                  order before the call
+                </li>
+                <li>
+                  You are not sure which documents you already have and which ones you still need
+                  to get before the verification deadline
+                </li>
+                <li>
+                  You filed late or missed a step and need the remaining reference dates counted
+                  from your end date so you can act fast
+                </li>
+                <li>
+                  You want a printable packet to work from instead of reconstructing your renewal
+                  inside the state portal
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">
+            What actually matters
+          </h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>The 15th is the date that protects you</h3>
+              <p>
+                For most households, a recertification application submitted by the 15th day of the
+                last month of the certification period counts as timely, and timely households
+                that meet all requirements get a decision by the end of the current period. Your
+                expiration notice states your end date and the date for uninterrupted benefits.
+                File before that date, not on it, and keep proof that you filed. Verify your
+                dates with your state agency.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>The interview is part of the renewal</h3>
+              <p>
+                The state must interview a household member or authorized representative at least
+                once every 12 months for households certified for 12 months or less, commonly by
+                telephone or in person. If you miss the appointment, ask for another one right
+                away: the state must schedule a second interview when you request one, but
+                rescheduling is your responsibility and a missed interview can delay or deny
+                benefits.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Verification has a floor of 10 days</h3>
+              <p>
+                Your state must give you a notice of required verification and allow a minimum of
+                10 days to provide it, and interviews are scheduled so you have at least 10 days
+                after the interview before your period expires. Gather pay stubs, award letters,
+                rent proof, and receipts early so the 10 days are spent sending documents, not
+                hunting for them. Your notice states your actual deadline.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Preparation is not the decision</h3>
+              <p>
+                This tool counts reference dates and organizes your facts. It does not submit
+                your renewal, decide eligibility, state a benefit amount, or predict an outcome.
+                Your state agency decides your case from your application, interview, and
+                verification. Report every change truthfully, file through your state portal or
+                local office, and verify deadlines with your state.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="cta-box"
+          style="
+            margin-top: 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-radius: 12px;
+            background: rgba(220, 38, 38, 0.06);
+          "
+        >
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem">
+            <div>
+              <strong>Want the full walkthrough first?</strong>
+              <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem">
+                Read the companion guide: renewal steps, the document list, interview prep, and
+                what to do if you are late.
+              </div>
+            </div>
+            <a href="/guides/how-to-prepare-for-snap-recertification/" class="cta-btn">Read How to Prepare for SNAP Recertification &rarr;</a>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>When do I need to recertify for SNAP?</summary>
+              <p>
+                Your SNAP case is approved for a certification period with an end date, and
+                benefits cannot continue past that date without a new eligibility decision. Your
+                state must send a notice of expiration before the first day of the last month of
+                your certification period, and the notice states the date your period expires and
+                the date by which you must submit a recertification application to receive
+                uninterrupted benefits. For most households, an application submitted by the 15th
+                day of the last month of the certification period counts as timely. Enter your
+                end date above and the tool counts the reference dates from it. Your notice and
+                your state control the exact dates, so verify them with your state agency. This is
+                general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What documents do I need for SNAP recertification?</summary>
+              <p>
+                Your state tells you exactly what it needs: federal rules require the state to
+                give you a notice of required verification naming the information to verify and the
+                date by which it must be satisfied. Common categories include proof of income such
+                as recent pay stubs or benefit award letters, proof of address, rent or mortgage
+                proof, utility bills, dependent care receipts, and medical costs for household
+                members who are 60 or older or disabled. You must be allowed a minimum of 10 days
+                to provide required verification. Use the checklist above to track what you have
+                and what you still need to get, and verify the exact list with your state. This is
+                general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Do I have to do an interview to recertify?</summary>
+              <p>
+                Usually, yes. Federal rules require the state to conduct an interview with a
+                member of the household or its authorized representative at least once every 12
+                months for households certified for 12 months or less. The state may skip the
+                interview at interim recertifications inside that 12-month period, and the yearly
+                interview requirement can be waived in some situations. Interviews are commonly
+                done by telephone or in person, and your notice or appointment letter says which
+                format your state uses. Verify your interview requirement with your state agency.
+                This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What if I miss my recertification interview?</summary>
+              <p>
+                Ask for another one right away. If a household misses its scheduled interview,
+                the state must send a Notice of Missed Interview, and if the household requests
+                another interview, the state must schedule a second one. Rescheduling is your
+                responsibility, and your expiration notice warns that failure to attend an
+                interview may result in delay or denial of benefits. Contact your local office or
+                state portal as soon as you know you missed it, and keep a record of the request.
+                This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>How long do I have to send verification documents?</summary>
+              <p>
+                At least 10 days. Federal rules require the state to allow a minimum of 10 days
+                to provide required verification information, and interviews must be scheduled so
+                the household has at least 10 days after the interview to provide verification
+                before the certification period expires. If your eligibility is not decided by the
+                end of your period only because of the time allowed for missing verification, and
+                you are eligible, you must receive an opportunity to participate within 5 working
+                days after you submit the missing verification, and benefits cannot be prorated.
+                Your verification notice states your actual deadline, so verify it with your
+                state. This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What happens if I file my recertification late?</summary>
+              <p>
+                File as soon as you can. If you apply before your certification period ends but
+                miss a required step, you have 30 days after the period ends to complete the
+                process and still have the application treated as a recertification; completing
+                the step after the period ends means benefits run from the date you complete it.
+                An application filed within 30 days after the period ends is still considered a
+                recertification application, but benefits are prorated. After that 30-day window,
+                the recertification process no longer applies and you would apply as a new
+                applicant. Verify your situation with your state agency. This is general
+                information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Will my benefits be interrupted if I recertify on time?</summary>
+              <p>
+                Timely filing protects your normal schedule. Households that submit a
+                recertification application by the 15th day of the last month of the certification
+                period and meet all application requirements must be notified of their eligibility
+                or ineligibility by the end of the current certification period, and eligible
+                households must be given an opportunity to participate by their normal issuance
+                cycle in the following month. Missing the interview or the verification deadline
+                can still delay or deny benefits, which is why the dates matter. This tool counts
+                reference dates from the end date you enter; your state makes the decision. This
+                is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Does this tool recertify me or decide my SNAP benefits?</summary>
+              <p>
+                No. This is a preparation tool only. It counts reference dates from dates you
+                enter, tracks your document checklist, and organizes your own facts into a prep
+                packet and interview worksheet. It does not submit a recertification application,
+                decide eligibility, state a benefit amount, or predict an outcome, and it will not
+                help you omit or misreport a change. File through your state portal or local
+                office, report every change truthfully, and verify deadlines with your state
+                agency. If your benefits were denied or reduced and you want to challenge that
+                decision, that is a different process: see the AI SNAP Benefits Appeal Letter
+                tool.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">
+            Related tools and guides
+          </h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-prepare-for-snap-recertification/"
+              ><strong>How to Prepare for SNAP Recertification</strong
+              ><small
+                >The companion guide: renewal steps, the document list, interview prep, and what
+                to do if you are late</small
+              ></a
+            >
+            <a href="/tools/ai-snap-benefits-appeal-letter/"
+              ><strong>AI SNAP Benefits Appeal Letter</strong
+              ><small
+                >A different intent: challenge a denial or reduction after the decision, not a
+                renewal</small
+              ></a
+            >
+            <a href="/guides/how-to-write-a-snap-benefits-appeal-letter/"
+              ><strong>How to Write a SNAP Benefits Appeal Letter</strong
+              ><small>Fair hearing basics if your renewal ends in a denial you want to challenge</small></a
+            >
+            <a href="/tools/ai-unemployment-appeal-letter/"
+              ><strong>AI Unemployment Appeal Letter</strong
+              ><small>Organize a benefits appeal for a different program</small></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true">
+        <button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button>
+      </div>
+      <!-- AdSense: Below Tool -->
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      <!-- AdSense: After Footer -->
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="rectangle"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Practical AI life tools. Not legal, medical, or tax advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo identifier</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CyberScryb. Preparation only: this tool does not submit a SNAP renewal or
+            decide benefits. Verify deadlines with your state agency.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/shared/tool-handoff.js?v=20261031handoff"></script>
+    <script src="/tools/ai-snap-recertification-prep-assistant/ai-snap-recertification-prep-assistant.js?v=20261129a1"></script>
+  </body>
+</html>
