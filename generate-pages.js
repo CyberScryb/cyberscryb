@@ -1666,6 +1666,7 @@ function generateSitemap(generatedPages) {
     'how-to-prepare-for-a-special-education-due-process-hearing',
     'how-to-prepare-for-the-sf-86-questionnaire',
     'how-to-prepare-for-snap-recertification',
+    'how-to-apply-for-liheap-heating-assistance',
     'how-to-upgrade-a-military-discharge',
     'how-to-prepare-for-a-bankruptcy-341-meeting',
     'how-to-prepare-for-a-traffic-court-hearing',
