@@ -1512,6 +1512,7 @@ function generateSitemap(generatedPages) {
     'grant-application-tracker',
     'ai-workplace-accommodation-companion',
     'ai-sf-86-questionnaire-prep-assistant',
+    'ai-snap-recertification-prep-assistant',
   ];
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -1664,6 +1665,7 @@ function generateSitemap(generatedPages) {
     'how-to-respond-to-an-irs-audit-notice',
     'how-to-prepare-for-a-special-education-due-process-hearing',
     'how-to-prepare-for-the-sf-86-questionnaire',
+    'how-to-prepare-for-snap-recertification',
     'how-to-upgrade-a-military-discharge',
     'how-to-prepare-for-a-bankruptcy-341-meeting',
     'how-to-prepare-for-a-traffic-court-hearing',
@@ -1925,6 +1927,7 @@ function manageRobotsMeta() {
     'grant-application-tracker',
     'ai-workplace-accommodation-companion',
     'ai-sf-86-questionnaire-prep-assistant',
+    'ai-snap-recertification-prep-assistant',
   ]);
 
   const dirsToProcess = [
