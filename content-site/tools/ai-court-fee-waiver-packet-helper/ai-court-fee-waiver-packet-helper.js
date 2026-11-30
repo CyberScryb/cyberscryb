@@ -63,7 +63,7 @@
   }
 
   function parseAmount(v) {
-    var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.-]/g, ''));
     return isNaN(n) ? null : n;
   }
 
