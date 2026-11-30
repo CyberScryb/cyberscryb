@@ -1513,6 +1513,7 @@ function generateSitemap(generatedPages) {
     'ai-workplace-accommodation-companion',
     'ai-sf-86-questionnaire-prep-assistant',
     'ai-snap-recertification-prep-assistant',
+    'ai-court-fee-waiver-packet-helper',
   ];
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -1929,6 +1930,7 @@ function manageRobotsMeta() {
     'ai-workplace-accommodation-companion',
     'ai-sf-86-questionnaire-prep-assistant',
     'ai-snap-recertification-prep-assistant',
+    'ai-court-fee-waiver-packet-helper',
   ]);
 
   const dirsToProcess = [
