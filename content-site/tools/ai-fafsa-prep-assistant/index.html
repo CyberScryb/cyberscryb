@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI FAFSA Prep Assistant: Free Contributor, Document and Deadline Checklist | CyberScryb</title>
+    <meta
+      name="description"
+      content="Free FAFSA prep assistant for the 2027-28 form: list people to verify against the official dependency questions, track contributor accounts and invites, check off 2025 tax year documents, and count days to your school deadlines. Preparation only; file at StudentAid.gov."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://cyberscryb.com/tools/ai-fafsa-prep-assistant/" />
+    <meta
+      property="og:title"
+      content="AI FAFSA Prep Assistant: Free Contributor, Document and Deadline Checklist | CyberScryb"
+    />
+    <meta
+      property="og:description"
+      content="List people to verify, track contributor accounts and invites, check off 2025 tax year documents, and count days to your school deadlines. Preparation only; file at StudentAid.gov."
+    />
+    <meta property="og:url" content="https://cyberscryb.com/tools/ai-fafsa-prep-assistant/" />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI FAFSA Prep Assistant: Free Contributor, Document and Deadline Checklist | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="List people to verify, track contributor accounts and invites, check off 2025 tax year documents, and count days to your school deadlines. Preparation only; file at StudentAid.gov."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .hist-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hist-item {
+        width: 100%;
+        text-align: left;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .hist-item:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .hist-item strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.82rem;
+      }
+      .hist-del {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+      .hist-del:hover {
+        color: #f87171;
+      }
+      .prep-note {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        max-width: 42rem;
+      }
+      .prep-note strong {
+        color: #f87171;
+      }
+      .prep-note a {
+        color: var(--primary);
+      }
+      .deadline-box {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .deadline-box strong {
+        color: #f87171;
+      }
+      .draft-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .draft-row .lt-input {
+        flex: 1;
+      }
+      .tl-row {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.6rem 0.7rem;
+        margin-top: 0.5rem;
+        background: var(--bg-elevated);
+      }
+      .tl-row .lt-row {
+        margin-top: 0.4rem;
+      }
+      .tl-row-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .tl-row-head span {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .tl-del {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .tl-del:hover {
+        border-color: #dc2626;
+        color: #f87171;
+      }
+      .tl-check-line {
+        display: flex;
+        gap: 0.45rem;
+        align-items: center;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+        margin-top: 0.45rem;
+        cursor: pointer;
+      }
+      .checks-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.86rem;
+        color: var(--text);
+        background: var(--bg-elevated);
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .checks-box strong {
+        color: #f87171;
+      }
+      .rec-list {
+        list-style: none;
+        margin: 0.4rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .doc-row {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.55rem 0.7rem;
+        margin-top: 0.45rem;
+        background: var(--bg-elevated);
+      }
+      .doc-row .lt-row {
+        margin-top: 0.35rem;
+        align-items: end;
+      }
+      .doc-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .doc-hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 0.15rem;
+        line-height: 1.45;
+      }
+      select.lt-input {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+          calc(100% - 20px) 50%,
+          calc(100% - 15px) 50%;
+        background-size:
+          5px 5px,
+          5px 5px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <style media="print">
+      * {
+        visibility: hidden !important;
+      }
+      #packet-text,
+      #packet-text * {
+        visibility: visible !important;
+      }
+      #packet-text {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        font-family: Georgia, serif;
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+        padding: 0.85in;
+        box-sizing: border-box;
+        white-space: pre-wrap;
+        border: none !important;
+        min-height: auto !important;
+      }
+      .lt-sticky-gen,
+      nav,
+      header,
+      footer,
+      .lt-toolbar,
+      .email-gate {
+        display: none !important;
+      }
+    </style>
+    <script>
+      function printPacket() {
+        var out = document.getElementById('packet-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Build your prep packet first, then print');
+          else alert('Build your prep packet first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI FAFSA Prep Assistant",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-fafsa-prep-assistant/",
+        "description": "Free FAFSA preparation assistant for the 2027-28 form: a contributor verify list, contributor account and invite tracking, a 2025 tax year document checklist, a school list builder capped at 20 with days-until-deadline counts, and a printable prep packet. Preparation only; file at StudentAid.gov."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What tax year does the 2027-28 FAFSA use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 2027-28 FAFSA uses 2025 tax year data. That is why the document checklist on this page is built around 2025 records: locate the 2025 tax year documents that apply to you and to each contributor, and verify the official list at StudentAid.gov before you file. This tool never asks for tax figures; it only tracks whether you have located each record."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many schools can I list on the FAFSA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The online form allows up to 20 schools. The school list builder on this page stops at 20 for the same reason. Enter each school with the deadline you confirmed with that school, and the tool counts the days until each deadline from today. Confirm every deadline with the school itself, because the dates in this tool are the dates you entered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does each contributor need their own StudentAid.gov account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each contributor needs a separate StudentAid.gov account. Use the contributor checklist on this page to track, person by person, whether the account is created and whether the invite step is done. Never share passwords between accounts, and never enter account credentials into this tool. Accounts are created at StudentAid.gov."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is consent for IRS tax data transfer required?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, consent for IRS tax data transfer is required. Review that step with each contributor before you start the real form so nobody is surprised by it mid-application. The checklist on this page lets you mark the consent step as reviewed for each person. The consent itself happens only inside the official process at StudentAid.gov."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I actually file the FAFSA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "File at StudentAid.gov, the official filing route. This page is preparation only: it organizes your contributor list, documents, schools, and deadlines into a packet you can work from. Nothing you enter here is submitted anywhere as an application. When your packet is ready, complete and submit the real form at StudentAid.gov."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool decide whether I am dependent or independent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool makes no dependency determination. It helps you list the people who might be contributors so you can verify each one against the official dependency questions at StudentAid.gov. Mark a person as verified only after you have checked the official questions yourself. If a situation is unclear, use the official guidance at StudentAid.gov rather than guessing here."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool predict my SAI or financial aid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool makes no eligibility call and no SAI or aid prediction, and it never asks for tax figures, account numbers, or Social Security numbers, so it has nothing to predict from. It counts days to the school deadlines you entered and tracks prep steps. Aid outcomes come only from the official process after you file at StudentAid.gov and from each school."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the school deadline math work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The math is deterministic and runs on this device: for each school, the tool subtracts today from the deadline date you entered and reports the days remaining, flags deadlines due within 30 days, and names the nearest upcoming deadline. The AI summary repeats those counts exactly as given and never recomputes them. Verify every deadline with the school, because your entered date is only as good as the confirmation behind it."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to prepare for the FAFSA with this tool",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "List the people to verify",
+            "text": "Add an applicant label, then list each person who might be a contributor by label only. Verify every person against the official dependency questions at StudentAid.gov; this tool makes no dependency determination."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Track accounts, invites, and 2025 documents",
+            "text": "Mark each contributor account and invite status, note that the consent step has been reviewed, and check off the 2025 tax year documents you have located. No Social Security number, account number, or tax figure is ever requested."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Build the school list and prep packet",
+            "text": "Add up to 20 schools with the deadlines you confirmed, review the days-until counts, then print or download the prep packet. File the real FAFSA at StudentAid.gov."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI FAFSA Prep Assistant</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI life tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI FAFSA <span style="color: var(--primary)">prep assistant</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            The 2027-28 FAFSA uses 2025 tax year data, allows up to 20 schools on the online form,
+            and needs a separate StudentAid.gov account for each contributor. Get organized before
+            you start: list the people to verify, track accounts and invites, locate your 2025
+            records, and count the days to each school deadline.
+          </p>
+          <div class="prep-note">
+            <strong>Preparation only.</strong> This tool does not submit a FAFSA, decide
+            eligibility, predict an SAI or aid amount, or determine dependency status. Never enter
+            a Social Security number, account number, or tax figure here; labels, statuses, and
+            dates are enough. Verify contributors against the official dependency questions and
+            file the real form at
+            <a href="https://studentaid.gov" target="_blank" rel="noopener">StudentAid.gov</a>.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Contributor verify list, no determination</span>
+          <span><i></i> 2025 tax year document checklist</span>
+          <span><i></i> School deadlines counted to the day</span>
+          <span><i></i> Drafts save on this device</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>List people to verify</strong
+            ><span
+              >Applicant label plus each person who might be a contributor, by label only. Verify
+              each one against the official dependency questions.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Track accounts and documents</strong
+            ><span
+              >Contributor account and invite status, the consent step reviewed, and a 2025 tax
+              year checklist of what you have and what to get.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Build your prep packet</strong
+            ><span
+              >Up to 20 schools with days-until counts, a printable packet, and an AI summary and
+              next-steps checklist. Then file at StudentAid.gov.</span
+            >
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; People to verify</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Documents &amp; schools</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Packet &amp; summary</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Prepare your FAFSA</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Summary mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button type="button" class="lt-chip" data-mode="prep-summary" aria-pressed="false">
+                  Prep packet summary
+                </button>
+                <button type="button" class="lt-chip" data-mode="next-steps" aria-pressed="false">
+                  Next-steps checklist
+                </button>
+              </div>
+              <input type="hidden" id="mode-value" value="prep-summary" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Prep packet summary mode</strong>A short summary of your prep packet:
+                people to verify, contributor account and invite status, 2025 document status, and
+                your school deadlines in order. Days-until counts are taken as given, never
+                recomputed.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top">
+                  <span>Prep strength</span><span id="lt-ready-pct">0%</span>
+                </div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">
+                  Add an applicant label, list the people to verify against the official dependency
+                  questions, and add your schools with deadlines so the prep checks can be counted.
+                </p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="applicant_label"
+                    >Applicant label <span class="cs-req" aria-hidden="true">*</span></label
+                  ><input
+                    class="lt-input"
+                    id="applicant_label"
+                    type="text"
+                    data-label="Applicant label (labels only, no identifiers)"
+                    aria-required="true"
+                    placeholder="Label only, e.g. Student"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="target_start"
+                    >Target start <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="target_start"
+                    type="text"
+                    data-label="Target start you entered"
+                    placeholder="e.g. Fall 2027"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label"
+                  >People who might be contributors
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div id="contributors-list"></div>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="contributor-add"
+                  style="margin-top: 0.5rem"
+                >
+                  + Add person
+                </button>
+                <p class="lt-hint">
+                  One row per person who might need to take part, by label only: Me, Parent 1,
+                  Spouse. This list makes no dependency determination. Verify each person against
+                  the official dependency questions at StudentAid.gov, then mark the result. Each
+                  contributor needs a separate StudentAid.gov account, and consent for IRS tax data
+                  transfer is required. Never enter names with birth dates, Social Security
+                  numbers, account numbers, or passwords.
+                </p>
+                <input
+                  type="hidden"
+                  id="contributors_summary"
+                  data-label="People listed to verify against the official dependency questions (labels only)"
+                  aria-required="true"
+                />
+                <input
+                  type="hidden"
+                  id="contributor_checklist_summary"
+                  data-label="Contributor invite and account checklist status"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Topics to verify on StudentAid.gov
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <ul class="rec-list" id="verify-list">
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="verify-check"
+                        value="Who counts as a contributor in my situation"
+                      />
+                      Who counts as a contributor in my situation</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="verify-check"
+                        value="Whether a parent or guardian must take part in my situation"
+                      />
+                      Whether a parent or guardian must take part in my situation</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="verify-check"
+                        value="Whether a spouse must take part in my situation"
+                      />
+                      Whether a spouse must take part in my situation</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="verify-check"
+                        value="Which 2025 tax year documents apply to each contributor"
+                      />
+                      Which 2025 tax year documents apply to each contributor</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="verify-check"
+                        value="What to do if a contributor has trouble creating an account"
+                      />
+                      What to do if a contributor has trouble creating an account</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="verify-check"
+                        value="School names and deadlines to confirm with each school"
+                      />
+                      School names and deadlines to confirm with each school</label
+                    >
+                  </li>
+                </ul>
+                <p class="lt-hint">
+                  Flag every question you still need answered by the official dependency questions
+                  and guidance at StudentAid.gov. This tool tracks the questions; it does not
+                  answer them.
+                </p>
+                <input
+                  type="hidden"
+                  id="verify_topics_summary"
+                  data-label="Topics flagged to verify on StudentAid.gov"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >2025 tax year document checklist
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <p class="lt-hint" style="margin-top: 0">
+                  Mark each item have it, need to get it, or does not apply. Locate records only:
+                  never enter amounts or figures here. Verify the official document list at
+                  StudentAid.gov, and check which items apply to each contributor.
+                </p>
+                <div id="documents-list">
+                  <div class="doc-row">
+                    <div class="doc-name">2025 federal tax return copy, if one was filed</div>
+                    <div class="doc-hint">
+                      For the student and each contributor, as applicable. Locate the copy only;
+                      never enter figures here.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="2025 federal tax return copy, if one was filed"
+                          aria-label="Status for 2025 tax return copy"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">2025 wage and income forms received (W-2, 1099)</div>
+                    <div class="doc-hint">
+                      Forms received for 2025 work or income, for each person they apply to.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="2025 wage and income forms received (W-2, 1099)"
+                          aria-label="Status for 2025 wage and income forms"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Records of other 2025 income, if any</div>
+                    <div class="doc-hint">
+                      Notes or records of 2025 income not covered by the forms above. Labels only;
+                      no amounts.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Records of other 2025 income, if any"
+                          aria-label="Status for other 2025 income records"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">2025 records for each contributor, as applicable</div>
+                    <div class="doc-hint">
+                      The same 2025 records located for every verified contributor.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="2025 records for each contributor, as applicable"
+                          aria-label="Status for contributor 2025 records"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">School list with deadlines confirmed</div>
+                    <div class="doc-hint">
+                      Each school name and deadline confirmed with the school, ready to enter
+                      below.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="School list with deadlines confirmed"
+                          aria-label="Status for school list and deadlines"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Notes of questions for StudentAid.gov</div>
+                    <div class="doc-hint">
+                      Your flagged verify topics written down so nothing is skipped at filing time.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Notes of questions for StudentAid.gov"
+                          aria-label="Status for StudentAid.gov question notes"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <input
+                  type="hidden"
+                  id="documents_summary"
+                  data-label="2025 tax year document checklist status"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >School list <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div id="schools-list"></div>
+                <button type="button" class="lt-ghost" id="school-add" style="margin-top: 0.5rem">
+                  + Add school
+                </button>
+                <p class="lt-hint">
+                  <span id="school-count">0 of 20 schools entered (online form limit)</span>. Add
+                  each school with the deadline you confirmed with that school. The tool counts
+                  days until each deadline from today and flags anything due within 30 days.
+                </p>
+                <div class="deadline-box" id="deadline-box" aria-live="polite">
+                  <strong>School deadlines:</strong> add schools with the deadlines you confirmed
+                  and the days-until counts will appear here. The online form allows up to 20
+                  schools. Deadline math runs from dates you entered only; confirm every deadline
+                  with the school and file at StudentAid.gov.
+                </div>
+                <input
+                  type="hidden"
+                  id="schools_summary"
+                  data-label="School list with user-entered deadlines and days-until counts"
+                  aria-required="true"
+                />
+                <input
+                  type="hidden"
+                  id="deadline_math"
+                  data-label="Computed school deadline counts (math from dates you entered; verify with each school)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label">Prep checks (counted on this device)</label>
+                <div class="checks-box" id="checks-box" aria-live="polite">
+                  Add an applicant label, people to verify, document status, and schools, and the
+                  checks will list what still needs attention.
+                </div>
+                <input
+                  type="hidden"
+                  id="prep_checks"
+                  data-label="Computed prep checks (from your entries)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input"
+                  >Your factual notes <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  class="lt-area"
+                  placeholder="Example: Parent 1 account created, invite sent. 2025 return copy located. Top choice school deadline confirmed for February. Still need to verify whether Spouse must take part."
+                ></textarea>
+                <p class="lt-hint">
+                  <span id="char-live">0</span> characters &middot; Plain facts, labels instead of
+                  full names. Never paste a Social Security number, account number, password, or
+                  tax figure. These notes organize your prep; the official process decides
+                  everything else.
+                </p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen">
+                <span class="btn-text">Generate</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="lt-gen-sub">
+                Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot;
+                <span id="lt-save-hint">Autosaves as you type</span>
+              </p>
+              <div class="lt-actions">
+                <button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button>
+              </div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)"
+                  >Preparation only. This tool does not submit a FAFSA, decide eligibility, predict
+                  an SAI or aid amount, or determine dependency status.</strong
+                >
+                The deadline counts and prep checks run on this device from dates and facts you
+                entered. When you generate a summary or checklist, your prompt is sent to our AI
+                service to produce the output, so keep identifiers and figures out of your notes.
+                The AI only organizes facts you supplied and leaves placeholders for anything
+                missing. Verify contributors against the official dependency questions and file at
+                StudentAid.gov.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your summary</h2>
+                <div class="lt-toolbar">
+                  <span
+                    id="usage-counter"
+                    style="font-size: 0.72rem; color: var(--text-faint)"
+                  ></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>
+                    Download
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="lt-loading hidden">
+                  <div class="lt-spin"></div>
+                  <p>Organizing your prep&hellip;</p>
+                  <small>From your facts, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep packet summary or next-steps checklist will appear here.<br /><br />1.
+                    List the people to verify and your schools<br />2. Mark accounts, invites, and
+                    2025 documents<br />3. Generate with placeholders for anything still
+                    missing</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="lt-card" id="packet-card">
+              <div class="lt-card-h">
+                <h2>Prep packet</h2>
+                <div class="lt-toolbar">
+                  <button type="button" class="lt-icon-btn" onclick="printPacket()">
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Built on this device from your entries: people to verify, contributor checklist,
+                  2025 documents, and schools sorted by deadline. Print it or download it and work
+                  from it when you file at StudentAid.gov.
+                </p>
+                <div id="packet-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep packet will appear here after you build it.</span
+                  >
+                </div>
+                <div class="draft-row">
+                  <button type="button" class="lt-gen" id="packet-build-btn" style="flex: 1">
+                    <span class="btn-text">Build prep packet</span>
+                  </button>
+                </div>
+                <div class="draft-row">
+                  <button
+                    type="button"
+                    class="lt-ghost"
+                    id="packet-download-btn"
+                    style="width: 100%"
+                  >
+                    Download prep packet (.txt)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved drafts</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-drafts-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Name a draft to save these people, documents, schools, and outputs on this
+                  device. Reload it anytime to keep preparing.
+                </p>
+                <div class="draft-row">
+                  <input
+                    class="lt-input"
+                    id="draft-name"
+                    type="text"
+                    aria-label="Draft name"
+                    placeholder="Draft name, e.g. FAFSA prep"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="save-draft-btn">Save draft</button>
+                </div>
+                <ul class="hist-list" id="drafts-list" style="margin-top: 0.75rem">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No saved drafts yet.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-history-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Saved on this device when you generate. Tap one to reload it.
+                </p>
+                <ul class="hist-list" id="past-letters-list">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>
+                  You are starting the 2027-28 FAFSA and need the 2025 tax year records located
+                  before you sit down with the real form
+                </li>
+                <li>
+                  You are not sure who counts as a contributor in your situation and want the
+                  verify questions listed before you answer the official dependency questions
+                </li>
+                <li>
+                  A contributor still needs a separate StudentAid.gov account or an invite, and you
+                  need that tracked person by person
+                </li>
+                <li>
+                  You are applying to several schools and need every deadline counted down in one
+                  list, capped at the 20 the online form allows
+                </li>
+                <li>
+                  You want a printable packet to work from instead of reconstructing your prep
+                  inside the form
+                </li>
+                <li>
+                  You are helping a student prepare and want the next steps in order without anyone
+                  entering identifiers or tax figures into a prep tool
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">
+            What actually matters
+          </h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>2025 is the tax year</h3>
+              <p>
+                The 2027-28 FAFSA uses 2025 tax year data. Locate the 2025 records that apply to
+                you and to each contributor before you start, and verify the official document list
+                at StudentAid.gov. This tool tracks whether you have located each record; it never
+                asks for the figures inside them.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Every contributor needs an account</h3>
+              <p>
+                Each contributor needs a separate StudentAid.gov account, and consent for IRS tax
+                data transfer is required. Track account and invite status person by person so the
+                form does not stall waiting on someone who has not started. Accounts are created
+                only at StudentAid.gov, never through this page.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Dependency is verified, not guessed</h3>
+              <p>
+                This tool makes no dependency determination. List the people who might be
+                contributors, then verify each one against the official dependency questions at
+                StudentAid.gov. Mark someone verified only after checking the official questions,
+                and keep unclear situations on your verify list until the official guidance settles
+                them.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Preparation is not filing</h3>
+              <p>
+                Nothing here submits an application, decides eligibility, or predicts an SAI or
+                aid amount. The packet organizes your prep so filing at StudentAid.gov is
+                transcription, not detective work. Confirm each school deadline with the school,
+                then file the real form at StudentAid.gov.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="cta-box"
+          style="
+            margin-top: 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-radius: 12px;
+            background: rgba(220, 38, 38, 0.06);
+          "
+        >
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem">
+            <div>
+              <strong>Want the full walkthrough first?</strong>
+              <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem">
+                Read the companion guide: contributor prep, the 2025 document list, school
+                deadlines, and filing at StudentAid.gov.
+              </div>
+            </div>
+            <a href="/guides/how-to-prepare-for-the-fafsa/" class="cta-btn">Read How to Prepare for the FAFSA &rarr;</a>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>What tax year does the 2027-28 FAFSA use?</summary>
+              <p>
+                The 2027-28 FAFSA uses 2025 tax year data. That is why the document checklist on
+                this page is built around 2025 records: locate the 2025 tax year documents that
+                apply to you and to each contributor, and verify the official list at StudentAid.gov
+                before you file. This tool never asks for tax figures; it only tracks whether you
+                have located each record.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>How many schools can I list on the FAFSA?</summary>
+              <p>
+                The online form allows up to 20 schools. The school list builder on this page
+                stops at 20 for the same reason. Enter each school with the deadline you confirmed
+                with that school, and the tool counts the days until each deadline from today.
+                Confirm every deadline with the school itself, because the dates in this tool are
+                the dates you entered.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Does each contributor need their own StudentAid.gov account?</summary>
+              <p>
+                Yes. Each contributor needs a separate StudentAid.gov account. Use the contributor
+                checklist on this page to track, person by person, whether the account is created
+                and whether the invite step is done. Never share passwords between accounts, and
+                never enter account credentials into this tool. Accounts are created at
+                StudentAid.gov.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Is consent for IRS tax data transfer required?</summary>
+              <p>
+                Yes, consent for IRS tax data transfer is required. Review that step with each
+                contributor before you start the real form so nobody is surprised by it
+                mid-application. The checklist on this page lets you mark the consent step as
+                reviewed for each person. The consent itself happens only inside the official
+                process at StudentAid.gov.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Where do I actually file the FAFSA?</summary>
+              <p>
+                File at StudentAid.gov, the official filing route. This page is preparation only:
+                it organizes your contributor list, documents, schools, and deadlines into a packet
+                you can work from. Nothing you enter here is submitted anywhere as an application.
+                When your packet is ready, complete and submit the real form at StudentAid.gov.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Does this tool decide whether I am dependent or independent?</summary>
+              <p>
+                No. This tool makes no dependency determination. It helps you list the people who
+                might be contributors so you can verify each one against the official dependency
+                questions at StudentAid.gov. Mark a person as verified only after you have checked
+                the official questions yourself. If a situation is unclear, use the official
+                guidance at StudentAid.gov rather than guessing here.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Does this tool predict my SAI or financial aid?</summary>
+              <p>
+                No. This tool makes no eligibility call and no SAI or aid prediction, and it never
+                asks for tax figures, account numbers, or Social Security numbers, so it has
+                nothing to predict from. It counts days to the school deadlines you entered and
+                tracks prep steps. Aid outcomes come only from the official process after you file
+                at StudentAid.gov and from each school.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>How does the school deadline math work?</summary>
+              <p>
+                The math is deterministic and runs on this device: for each school, the tool
+                subtracts today from the deadline date you entered and reports the days remaining,
+                flags deadlines due within 30 days, and names the nearest upcoming deadline. The AI
+                summary repeats those counts exactly as given and never recomputes them. Verify
+                every deadline with the school, because your entered date is only as good as the
+                confirmation behind it.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">
+            Related tools and guides
+          </h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-prepare-for-the-fafsa/"
+              ><strong>How to Prepare for the FAFSA</strong
+              ><small
+                >The companion guide: contributor prep, the 2025 document list, school deadlines,
+                and filing at StudentAid.gov</small
+              ></a
+            >
+            <a href="/tools/sap-appeal-letter/"
+              ><strong>SAP Appeal Letter</strong
+              ><small
+                >A different intent: appeal a satisfactory academic progress decision after aid is
+                at risk, not a new FAFSA</small
+              ></a
+            >
+            <a href="/guides/sap-financial-aid-appeal-letter-guide/"
+              ><strong>SAP Financial Aid Appeal Letter Guide</strong
+              ><small>How SAP appeals work if a school decision puts your aid at risk later</small></a
+            >
+            <a href="/tools/ai-student-loan-default-exit-planner/"
+              ><strong>AI Student Loan Default Exit Planner</strong
+              ><small>Plan a way out of default on loans you already have</small></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true">
+        <button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button>
+      </div>
+      <!-- AdSense: Below Tool -->
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      <!-- AdSense: After Footer -->
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="rectangle"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Practical AI life tools. Not legal, medical, or financial advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo identifier</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CyberScryb. Preparation only: this tool does not submit a FAFSA or predict
+            aid. File at StudentAid.gov.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/shared/tool-handoff.js?v=20261031handoff"></script>
+    <script src="/tools/ai-fafsa-prep-assistant/ai-fafsa-prep-assistant.js?v=20261201a1"></script>
+  </body>
+</html>

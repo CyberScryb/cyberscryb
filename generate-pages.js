@@ -1514,6 +1514,7 @@ function generateSitemap(generatedPages) {
     'ai-sf-86-questionnaire-prep-assistant',
     'ai-snap-recertification-prep-assistant',
     'ai-court-fee-waiver-packet-helper',
+    'ai-fafsa-prep-assistant',
   ];
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -1673,6 +1674,7 @@ function generateSitemap(generatedPages) {
     'how-to-prepare-for-a-bankruptcy-341-meeting',
     'how-to-prepare-for-a-traffic-court-hearing',
     'how-to-request-a-court-fee-waiver',
+    'how-to-prepare-for-the-fafsa',
     'how-to-request-a-social-security-overpayment-waiver',
     'how-to-appeal-a-health-insurance-denial',
     'how-to-dispute-a-toll-violation',
@@ -1932,6 +1934,7 @@ function manageRobotsMeta() {
     'ai-sf-86-questionnaire-prep-assistant',
     'ai-snap-recertification-prep-assistant',
     'ai-court-fee-waiver-packet-helper',
+    'ai-fafsa-prep-assistant',
   ]);
 
   const dirsToProcess = [
