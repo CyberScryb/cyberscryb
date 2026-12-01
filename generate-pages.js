@@ -1692,6 +1692,7 @@ function generateSitemap(generatedPages) {
     'why-the-first-ai-answer-is-usually-the-worst',
     'how-to-spot-ai-written-text',
     'stop-paying-for-things-free-ai-does',
+    'how-to-renew-medicaid',
   ];
   staticGuides.forEach(slug => {
     xml += `  <url><loc>${baseUrl}/guides/${slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
