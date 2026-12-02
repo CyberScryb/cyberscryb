@@ -39,6 +39,37 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.prepend(skip);
     main.tabIndex = -1;
   }
+  // The nav shows the current section with .active styling only, so
+  // assistive tech never hears it. Mirror that state with aria-current:
+  // "page" for an exact match, "true" for the section link containing
+  // this page, one link per menu (MDN aria-current guidance).
+  const normalizePath = path => {
+    const clean = path.replace(/\/index\.html$/, '/');
+    return clean.endsWith('/') || clean.includes('.') ? clean : clean + '/';
+  };
+  const here = normalizePath(window.location.pathname);
+  let currentLink = null;
+  let currentValue = null;
+  document.querySelectorAll('.nav-menu a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#')) return;
+    let target;
+    try {
+      target = new URL(href, window.location.href);
+    } catch (e) {
+      return;
+    }
+    if (target.origin !== window.location.origin) return;
+    const targetPath = normalizePath(target.pathname);
+    if (targetPath === here) {
+      currentLink = link;
+      currentValue = 'page';
+    } else if (targetPath !== '/' && here.startsWith(targetPath) && currentValue !== 'page') {
+      currentLink = link;
+      currentValue = 'true';
+    }
+  });
+  if (currentLink) currentLink.setAttribute('aria-current', currentValue);
   if (!window.CSSupport && !document.querySelector('script[src*="/tools/shared/support.js"]')) {
     const script = document.createElement('script');
     script.src = '/tools/shared/support.js?v=20261005';
