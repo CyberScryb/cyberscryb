@@ -1515,6 +1515,7 @@ function generateSitemap(generatedPages) {
     'ai-snap-recertification-prep-assistant',
     'ai-court-fee-waiver-packet-helper',
     'ai-fafsa-prep-assistant',
+    'ai-bankruptcy-341-meeting-prep-coach',
   ];
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -1936,6 +1937,7 @@ function manageRobotsMeta() {
     'ai-snap-recertification-prep-assistant',
     'ai-court-fee-waiver-packet-helper',
     'ai-fafsa-prep-assistant',
+    'ai-bankruptcy-341-meeting-prep-coach',
   ]);
 
   const dirsToProcess = [

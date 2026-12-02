@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Bankruptcy 341 Meeting Prep Coach &mdash; Free Mock Trustee Practice | CyberScryb</title>
+    <meta
+      name="description"
+      content="Free AI coach for your bankruptcy 341 meeting of creditors: a prep summary from your facts, a document checklist (photo ID and proof of Social Security number), a days-until-meeting countdown, and branching mock trustee practice with feedback on each answer. Preparation only, not legal advice."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://cyberscryb.com/tools/ai-bankruptcy-341-meeting-prep-coach/"
+    />
+    <meta
+      property="og:title"
+      content="AI Bankruptcy 341 Meeting Prep Coach — Free Mock Trustee Practice | CyberScryb"
+    />
+    <meta
+      property="og:description"
+      content="Free AI coach for your 341 meeting: prep summary, document checklist, meeting countdown, and mock trustee practice with feedback. Not legal advice."
+    />
+    <meta
+      property="og:url"
+      content="https://cyberscryb.com/tools/ai-bankruptcy-341-meeting-prep-coach/"
+    />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Bankruptcy 341 Meeting Prep Coach — Free Mock Trustee Practice | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Free AI coach for your 341 meeting: prep summary, document checklist, meeting countdown, and mock trustee practice with feedback. Not legal advice."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+      .pill-group input[type='radio'] {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s,
+          color 0.15s;
+        user-select: none;
+      }
+      .pill:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .pill-group input:checked + .pill {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--text);
+        box-shadow: 0 0 0 1px #ef4444 inset;
+      }
+      .pill-group input:focus-visible + .pill {
+        outline: 2px solid #f87171;
+        outline-offset: 2px;
+      }
+      .hist-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hist-item {
+        width: 100%;
+        text-align: left;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .hist-item:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .hist-item strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.82rem;
+      }
+      .hist-del {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+      .hist-del:hover {
+        color: #f87171;
+      }
+      .not-lawyer {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        max-width: 42rem;
+      }
+      .not-lawyer strong {
+        color: #f87171;
+      }
+      .deadline-box {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--text);
+      }
+      .deadline-box strong {
+        color: #f87171;
+      }
+      .draft-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .draft-row .lt-input {
+        flex: 1;
+      }
+      .doc-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        margin-top: 0.4rem;
+      }
+      .doc-item {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-elevated);
+        padding: 0.6rem 0.75rem;
+        cursor: pointer;
+      }
+      .doc-item:hover {
+        border-color: #dc2626;
+      }
+      .doc-item input[type='checkbox'] {
+        margin-top: 0.2rem;
+        width: 1rem;
+        height: 1rem;
+        accent-color: #dc2626;
+        flex: 0 0 auto;
+      }
+      .doc-item .doc-title {
+        display: block;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.4;
+      }
+      .doc-item .doc-note {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+        margin-top: 0.15rem;
+      }
+      .mock-transcript {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        max-height: 380px;
+        overflow-y: auto;
+        margin-bottom: 0.75rem;
+      }
+      .mock-bubble {
+        padding: 0.6rem 0.85rem;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+      .mock-bubble.trustee {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: var(--text);
+      }
+      .mock-bubble.trustee strong {
+        color: #f87171;
+      }
+      .mock-bubble.feedback {
+        background: var(--bg-elevated);
+        border: 1px dashed var(--border);
+        color: var(--text-muted);
+      }
+      .mock-bubble.feedback strong {
+        color: var(--text);
+      }
+      .mock-bubble.user {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        align-self: flex-end;
+        max-width: 92%;
+      }
+      .mock-bubble.user strong {
+        color: var(--text);
+      }
+      .mock-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.6rem;
+        font-size: 0.78rem;
+        color: var(--text-faint);
+      }
+      select.lt-input {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+          calc(100% - 20px) 50%,
+          calc(100% - 15px) 50%;
+        background-size:
+          5px 5px,
+          5px 5px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <style media="print">
+      * {
+        visibility: hidden !important;
+      }
+      #print-area,
+      #print-area * {
+        visibility: visible !important;
+      }
+      #print-area {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        font-family: Georgia, serif;
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+        padding: 0.85in;
+        box-sizing: border-box;
+        white-space: pre-wrap;
+        border: none !important;
+        min-height: auto !important;
+      }
+      .lt-sticky-gen,
+      nav,
+      header,
+      footer,
+      .lt-toolbar,
+      .email-gate {
+        display: none !important;
+      }
+    </style>
+    <script>
+      function printLetter() {
+        if (window.__cs341Print) {
+          window.__cs341Print();
+          return;
+        }
+        var out = document.getElementById('output-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Generate a prep summary or run the mock practice first, then print');
+          else alert('Generate a prep summary or run the mock practice first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Bankruptcy 341 Meeting Prep Coach",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-bankruptcy-341-meeting-prep-coach/",
+        "description": "Free AI coach for the bankruptcy 341 meeting of creditors: prep summary, document checklist, meeting countdown, and branching mock trustee practice with feedback. Preparation only, not legal advice."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a 341 meeting in bankruptcy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 341 meeting, officially called the meeting of creditors, is a required step in a bankruptcy case. The trustee assigned to your case presides, puts you under oath, and asks questions about your petition, your property, your debts, your income, and your expenses. It is not a court hearing and no judge presides. Creditors may also attend and ask questions. This is general information, not legal advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I need to bring to a 341 meeting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You must provide a government-issued photo identification and proof of your Social Security number. Acceptable photo ID includes a driver's license, state picture ID, passport, military ID, or resident alien card. A Social Security card is the preferred proof of your Social Security number; other accepted proof includes a pay stub, a W-2 form, an IRS Form 1099, or a Social Security Administration report. Your trustee notice states how and when to send copies, so follow it exactly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What questions does the trustee ask at a 341 meeting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trustees verify your identity, confirm you signed and reviewed your petition and schedules, and ask whether your assets, debts, income, and expenses are listed completely and accurately. Expect questions about property you own, debts you owe, any property you transferred or payments you made to family or friends, and whether your income or employment has changed since filing. Answer truthfully and completely; if you do not know, say so."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the 341 meeting in person or by video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It varies. The U.S. Trustee Program has moved many 341 meetings to virtual meetings by video, and some districts still meet in person or by phone. There is no single format for every case. Your meeting notice from the court states the date, time, and format for your case, and this tool asks you to select the format from your own notice rather than assuming one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the debtor education course?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Debtor education is a personal financial management course from an approved provider. Individual debtors must complete it and file a certificate of completion to be eligible for a discharge. It is separate from the credit counseling course taken before filing. The U.S. Trustee Program maintains the list of approved providers, and your court notice states your deadline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I miss my 341 meeting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Failure to appear at the 341 meeting may result in dismissal of your case. If you cannot attend, contact your attorney and the trustee before the meeting date and ask about rescheduling; do not simply fail to show up. If you already missed it, contact your attorney or the trustee the same day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Chapter 7 vs Chapter 13 at the 341 meeting: what is different?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both chapters require the 341 meeting, and in both you testify under oath about your assets and liabilities. In Chapter 7 the trustee identifies and administers nonexempt assets for creditors. In Chapter 13 the trustee also reviews your repayment plan and whether your income supports the plan payments. The core questions about identity, signatures, and completeness are similar; this tool adds plan-payment practice questions for Chapter 13."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this legal advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool is preparation only: a prep summary, a document checklist, a meeting countdown, and mock trustee practice with feedback, all from the facts you enter. It does not predict any outcome or discharge, and it never asks for your case number, Social Security number, or account numbers. For anything that could affect your case, talk to a bankruptcy attorney or legal aid organization before your meeting."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to prepare for a bankruptcy 341 meeting with this tool",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter your meeting facts",
+            "text": "Your chapter (7 or 13), the meeting format from your notice, your meeting date, and your assets and debts in your own words, with no case numbers or account numbers."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Check off your documents",
+            "text": "Work the document checklist: photo ID, proof of Social Security number, tax return, pay advices, and the debtor education course, confirming each deadline against your trustee notice."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Practice with the mock trustee",
+            "text": "Answer branching practice questions on identity, signatures, assets and debts, transfers, and income changes, with a short feedback note on each answer, then print or download your practice transcript."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI Bankruptcy 341 Meeting Prep Coach</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI life tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI bankruptcy 341 meeting <span style="color: var(--primary)">prep coach</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            Your meeting of creditors is set. Enter your chapter, the format from your notice, and
+            your meeting date, then get a prep summary, a document checklist built on the photo ID
+            and proof of Social Security number standard, and branching mock trustee practice so
+            the real questions are not the first time you hear them.
+          </p>
+          <div class="not-lawyer">
+            <strong>Not legal advice.</strong> This is a preparation tool only. It builds a prep
+            summary, a document checklist, and mock practice from the facts you enter. It does not
+            predict any outcome or discharge, and it never asks for your case number, Social
+            Security number, or account numbers. Confirm every deadline against your trustee and
+            court notices, and review your case with a bankruptcy attorney or legal aid
+            organization before the meeting.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Prep summary from your facts</span>
+          <span><i></i> Photo ID and SSN-proof checklist</span>
+          <span><i></i> Branching mock trustee practice</span>
+          <span><i></i> Prep sessions save on this device</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>Enter your meeting facts</strong
+            ><span
+              >Your chapter, the format from your notice, your meeting date, and your assets and
+              debts in your own words.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Check off your documents</strong
+            ><span
+              >Photo ID, proof of Social Security number, tax return, pay advices, and the debtor
+              education course.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Practice with the mock trustee</strong
+            ><span
+              >Branching questions on identity, signatures, assets, transfers, and income, with
+              feedback on each answer.</span
+            >
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; Intake</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Prep summary</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Mock trustee</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Build your prep</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Coaching mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button
+                  type="button"
+                  class="lt-chip"
+                  data-mode="prep-summary"
+                  aria-pressed="false"
+                >
+                  Prep summary
+                </button>
+                <button
+                  type="button"
+                  class="lt-chip"
+                  data-mode="mock-trustee"
+                  aria-pressed="false"
+                >
+                  Practice feedback
+                </button>
+              </div>
+              <input type="hidden" id="mode-value" value="prep-summary" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Prep summary mode</strong>One summary from your facts: your meeting
+                snapshot, your document checklist status, the questions to expect, and your
+                practice priorities. Run this first; the mock trustee room below uses the same
+                intake.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top">
+                  <span>Brief strength</span><span id="lt-ready-pct">0%</span>
+                </div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">
+                  Pick your chapter and meeting format, then add your meeting date and your assets
+                  and debts.
+                </p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="your_name"
+                    >Your name <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="your_name"
+                    type="text"
+                    placeholder="e.g. Jordan Lee"
+                    data-label="Your name"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="meeting_date"
+                    >Meeting date <span class="cs-optional">(from your notice)</span></label
+                  ><input
+                    class="lt-input"
+                    id="meeting_date"
+                    type="date"
+                    data-label="Meeting date from your notice"
+                    style="color-scheme: dark"
+                  />
+                </div>
+              </div>
+              <div class="deadline-box" id="deadline-box" aria-live="polite">
+                <strong>Meeting countdown:</strong> enter the meeting date from your notice to see
+                how many days you have left. Calendar math from the date you entered only. Your
+                trustee and court notices control every deadline; confirm them there, not here.
+              </div>
+              <input
+                type="hidden"
+                id="deadline_math"
+                data-label="Computed days until meeting (calendar math from your date)"
+              />
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label" id="chapter-label"
+                  >Bankruptcy chapter <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="chapter-label">
+                  <input type="radio" id="ch_7" name="chapter" value="Chapter 7" /><label
+                    class="pill"
+                    for="ch_7"
+                    >Chapter 7</label
+                  >
+                  <input type="radio" id="ch_13" name="chapter" value="Chapter 13" /><label
+                    class="pill"
+                    for="ch_13"
+                    >Chapter 13</label
+                  >
+                </div>
+                <input type="hidden" id="chapter" data-label="Bankruptcy chapter" aria-required="true" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="format-label"
+                  >Meeting format on your notice
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <div class="pill-group" role="group" aria-labelledby="format-label">
+                  <input
+                    type="radio"
+                    id="fmt_person"
+                    name="meeting_format"
+                    value="In person"
+                  /><label class="pill" for="fmt_person">In person</label>
+                  <input type="radio" id="fmt_video" name="meeting_format" value="Video" /><label
+                    class="pill"
+                    for="fmt_video"
+                    >Video</label
+                  >
+                  <input type="radio" id="fmt_phone" name="meeting_format" value="Phone" /><label
+                    class="pill"
+                    for="fmt_phone"
+                    >Phone</label
+                  >
+                  <input
+                    type="radio"
+                    id="fmt_unsure"
+                    name="meeting_format"
+                    value="Not sure yet; checking my notice"
+                  /><label class="pill" for="fmt_unsure">Not sure yet</label>
+                </div>
+                <p class="lt-hint">
+                  Formats vary by district and case. Pick what your notice says; if you are not
+                  sure, pick Not sure yet and re-read the notice before the meeting.
+                </p>
+                <input
+                  type="hidden"
+                  id="meeting_format"
+                  data-label="Meeting format from your notice"
+                  aria-required="true"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="attorney-label">Attorney</label>
+                <div class="pill-group" role="group" aria-labelledby="attorney-label">
+                  <input
+                    type="radio"
+                    id="at_yes"
+                    name="attorney_status"
+                    value="I have a bankruptcy attorney"
+                  /><label class="pill" for="at_yes">I have an attorney</label>
+                  <input
+                    type="radio"
+                    id="at_no"
+                    name="attorney_status"
+                    value="No attorney"
+                  /><label class="pill" for="at_no">No attorney</label>
+                  <input
+                    type="radio"
+                    id="at_unsure"
+                    name="attorney_status"
+                    value="Not sure"
+                  /><label class="pill" for="at_unsure">Not sure</label>
+                </div>
+                <input type="hidden" id="attorney_status" data-label="Attorney status" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="transfer-label"
+                  >Transfers to practice explaining</label
+                >
+                <div class="pill-group" role="group" aria-labelledby="transfer-label">
+                  <input
+                    type="radio"
+                    id="tr_yes"
+                    name="transfers_flag"
+                    value="Yes, there are transfers or repayments to family or friends to practice explaining"
+                  /><label class="pill" for="tr_yes">Yes</label>
+                  <input
+                    type="radio"
+                    id="tr_no"
+                    name="transfers_flag"
+                    value="No transfers or repayments to family or friends"
+                  /><label class="pill" for="tr_no">No</label>
+                  <input
+                    type="radio"
+                    id="tr_unsure"
+                    name="transfers_flag"
+                    value="Not sure about transfers"
+                  /><label class="pill" for="tr_unsure">Not sure</label>
+                </div>
+                <p class="lt-hint">
+                  Property given away, sold, or transferred, or money repaid to family or friends.
+                  This only steers the practice questions; never enter account numbers.
+                </p>
+                <input type="hidden" id="transfers_flag" data-label="Transfers practice flag" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" id="income-label">Income since filing</label>
+                <div class="pill-group" role="group" aria-labelledby="income-label">
+                  <input
+                    type="radio"
+                    id="inc_changed"
+                    name="income_change"
+                    value="Income or employment changed since filing"
+                  /><label class="pill" for="inc_changed">Changed</label>
+                  <input
+                    type="radio"
+                    id="inc_same"
+                    name="income_change"
+                    value="No income or employment change since filing"
+                  /><label class="pill" for="inc_same">No change</label>
+                  <input
+                    type="radio"
+                    id="inc_unsure"
+                    name="income_change"
+                    value="Not sure whether income changed since filing"
+                  /><label class="pill" for="inc_unsure">Not sure</label>
+                </div>
+                <input type="hidden" id="income_change" data-label="Income change since filing" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="assets_notes"
+                  >Your assets and debts, in your own words
+                  <span class="cs-req" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="assets_notes"
+                  class="lt-area"
+                  data-label="Assets and debts in your own words"
+                  aria-required="true"
+                  placeholder="Example: I rent my home, own a 2016 sedan outright, and have a checking account with a small balance. My debts are credit cards, a medical bill, and an old utility balance. No account numbers."
+                ></textarea>
+                <p class="lt-hint">
+                  Plain words only. Never enter your case number, Social Security number, or any
+                  account number here or anywhere in this tool.
+                </p>
+              </div>
+              <div class="lt-field">
+                <label class="lt-label">Document checklist</label>
+                <div class="doc-list" id="doc-list">
+                  <label class="doc-item">
+                    <input type="checkbox" class="doc-check" data-doc="Photo ID ready" />
+                    <span>
+                      <span class="doc-title">Government-issued photo ID</span>
+                      <span class="doc-note"
+                        >Driver's license, state picture ID, passport, military ID, resident alien
+                        card, government ID, or student ID. Required at the meeting.</span
+                      >
+                    </span>
+                  </label>
+                  <label class="doc-item">
+                    <input
+                      type="checkbox"
+                      class="doc-check"
+                      data-doc="Proof of Social Security number ready"
+                    />
+                    <span>
+                      <span class="doc-title">Proof of Social Security number</span>
+                      <span class="doc-note"
+                        >Social Security card preferred. Also accepted: medical insurance card
+                        showing the number, pay stub, W-2 form, IRS Form 1099, or a Social
+                        Security Administration report. Never type the number into this tool.</span
+                      >
+                    </span>
+                  </label>
+                  <label class="doc-item">
+                    <input
+                      type="checkbox"
+                      class="doc-check"
+                      data-doc="Most recent federal tax return sent to trustee"
+                    />
+                    <span>
+                      <span class="doc-title">Most recent federal tax return sent to trustee</span>
+                      <span class="doc-note"
+                        >U.S. Trustee guidance uses at least 7 days before the meeting. Your
+                        trustee notice controls the deadline and the delivery method; confirm
+                        both there.</span
+                      >
+                    </span>
+                  </label>
+                  <label class="doc-item">
+                    <input
+                      type="checkbox"
+                      class="doc-check"
+                      data-doc="Pay advices from 60 days before filing ready"
+                    />
+                    <span>
+                      <span class="doc-title">Pay advices from the 60 days before filing</span>
+                      <span class="doc-note"
+                        >Pay stubs or pay advices received in the 60 days before your case was
+                        filed, ready to provide to the trustee.</span
+                      >
+                    </span>
+                  </label>
+                  <label class="doc-item">
+                    <input
+                      type="checkbox"
+                      class="doc-check"
+                      data-doc="Account statements for the filing-date period ready if requested"
+                    />
+                    <span>
+                      <span class="doc-title"
+                        >Account statements covering your filing date, if requested</span
+                      >
+                      <span class="doc-note"
+                        >Checking, savings, and investment statements for the period that includes
+                        your filing date, unless your trustee instructs otherwise. Bring the
+                        statements to the trustee, never the account numbers here.</span
+                      >
+                    </span>
+                  </label>
+                  <label class="doc-item">
+                    <input
+                      type="checkbox"
+                      class="doc-check"
+                      data-doc="Own copy of petition and schedules reviewed"
+                    />
+                    <span>
+                      <span class="doc-title">Your copy of your petition and schedules reviewed</span>
+                      <span class="doc-note"
+                        >Re-read what you filed before the meeting so your answers match your
+                        paperwork.</span
+                      >
+                    </span>
+                  </label>
+                  <label class="doc-item">
+                    <input
+                      type="checkbox"
+                      class="doc-check"
+                      data-doc="Debtor education course planned or completed"
+                    />
+                    <span>
+                      <span class="doc-title">Debtor education course planned or completed</span>
+                      <span class="doc-note"
+                        >A personal financial management course from an approved provider, with
+                        the certificate filed or ready to file. Required to be eligible for a
+                        discharge; your notice states the deadline.</span
+                      >
+                    </span>
+                  </label>
+                  <label class="doc-item">
+                    <input
+                      type="checkbox"
+                      class="doc-check"
+                      data-doc="Meeting notice re-read for date, time, and format"
+                    />
+                    <span>
+                      <span class="doc-title">Meeting notice re-read</span>
+                      <span class="doc-note"
+                        >Date, time, format (in person, video, or phone), and trustee
+                        instructions confirmed from your own notice.</span
+                      >
+                    </span>
+                  </label>
+                </div>
+                <input type="hidden" id="doc_summary" data-label="Document checklist status" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input"
+                  >Questions or worries to practice
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  class="lt-area"
+                  placeholder="Example: I am worried about explaining a car I sold to my brother last year, and my hours at work were cut after I filed. No account numbers."
+                ></textarea>
+                <p class="lt-hint">
+                  <span id="char-live">0</span> characters &middot; Plain facts, in your own words.
+                  No case numbers, no Social Security numbers, no account numbers.
+                </p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen">
+                <span class="btn-text">Generate</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="lt-gen-sub">
+                Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot;
+                <span id="lt-save-hint">Autosaves as you type</span>
+              </p>
+              <div class="lt-actions">
+                <button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button>
+              </div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)"
+                  >Preparation only. Not legal advice.</strong
+                >
+                This tool builds a prep summary, a document checklist, and mock practice from your
+                facts only. It does not predict any outcome or discharge, and it will not invent
+                facts or cite law beyond the general meeting requirements stated on this page.
+                When you generate, your prompt is sent to our AI service to produce the output. A
+                bankruptcy attorney or legal aid organization decides what fits your case before
+                your meeting.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your output</h2>
+                <div class="lt-toolbar">
+                  <span
+                    id="usage-counter"
+                    style="font-size: 0.72rem; color: var(--text-faint)"
+                  ></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>
+                    Download
+                  </button>
+                  <button type="button" class="lt-icon-btn" onclick="printLetter()">
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="lt-loading hidden">
+                  <div class="lt-spin"></div>
+                  <p>Building your prep&hellip;</p>
+                  <small>From your meeting facts, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep summary will appear here.<br /><br />1. Pick your chapter and the
+                    format from your notice<br />2. Add your meeting date and your assets and
+                    debts<br />3. Check off your documents, then generate</span
+                  >
+                </div>
+                <div id="handoff-mount"></div>
+              </div>
+            </div>
+            <div class="lt-card" id="mock-card">
+              <div class="lt-card-h">
+                <h2>Mock trustee room</h2>
+                <span class="lt-draft-badge" id="mock-status">Not started</span>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Practice like the real meeting: one trustee question at a time, typed answers,
+                  and a short AI feedback note on each answer. Questions branch from your intake:
+                  identity and signatures first, then assets and debts, transfers, income changes,
+                  and Chapter 13 plan questions when they apply. Up to 8 exchanges. Never type a
+                  case number, Social Security number, or account number.
+                </p>
+                <div id="mock-transcript" class="mock-transcript" aria-live="polite">
+                  <p class="lt-side-note" id="mock-empty" style="margin: 0">
+                    No mock practice yet. Press &ldquo;Start mock practice&rdquo; when your intake
+                    is ready.
+                  </p>
+                </div>
+                <div class="draft-row" style="margin-top: 0">
+                  <button type="button" class="lt-gen" id="mock-start-btn" style="flex: 1">
+                    <span class="btn-text">Start mock practice</span>
+                  </button>
+                </div>
+                <div id="mock-answer-row" class="draft-row" hidden>
+                  <input
+                    class="lt-input"
+                    id="mock-answer"
+                    type="text"
+                    aria-label="Your practice answer to the trustee question"
+                    placeholder="Type your practice answer, then get feedback"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="mock-next-btn">
+                    Get feedback
+                  </button>
+                </div>
+                <div class="mock-meta">
+                  <span id="mock-count">0 of 8 exchanges</span>
+                  <button type="button" class="lt-ghost" id="mock-end-btn" hidden>
+                    End practice
+                  </button>
+                </div>
+                <div class="draft-row">
+                  <button
+                    type="button"
+                    class="lt-ghost"
+                    id="packet-download-btn"
+                    style="width: 100%"
+                  >
+                    Download prep packet and transcript (.txt)
+                  </button>
+                </div>
+                <div class="draft-row">
+                  <button type="button" class="lt-ghost" id="packet-print-btn" style="width: 100%">
+                    Print prep packet and transcript
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved prep sessions</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-drafts-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Name a session to save this exact intake, checklist, prep summary, and mock
+                  transcript on this device. Reload it anytime to keep preparing.
+                </p>
+                <div class="draft-row">
+                  <input
+                    class="lt-input"
+                    id="draft-name"
+                    type="text"
+                    aria-label="Session name"
+                    placeholder="Session name, e.g. Meeting prep v1"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="save-draft-btn">Save session</button>
+                </div>
+                <ul class="hist-list" id="drafts-list" style="margin-top: 0.75rem">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">
+                    No saved sessions yet.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-history-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Saved on this device when you generate. Tap one to reload it.
+                </p>
+                <ul class="hist-list" id="past-letters-list">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>
+                  Your 341 meeting is in two weeks and you want the trustee questions rehearsed
+                  before they count, with feedback on each answer
+                </li>
+                <li>
+                  You are not sure your photo ID and proof of Social Security number meet the
+                  standard, and you want the accepted forms in one checklist
+                </li>
+                <li>
+                  You sold or gave away property, or repaid a family member, and you need to
+                  practice explaining it in plain, complete terms
+                </li>
+                <li>
+                  Your income or hours changed after filing and you want to practice saying exactly
+                  what changed and when
+                </li>
+                <li>
+                  You are in Chapter 13 and want plan-payment questions in your practice, not just
+                  the standard identity questions
+                </li>
+                <li>
+                  You want a printable prep packet: your facts, your checklist status, your prep
+                  summary, and your full practice transcript
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">
+            What actually matters
+          </h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>The trustee verifies, the trustee does not judge you</h3>
+              <p>
+                The 341 meeting is not a court hearing and no judge presides. The trustee puts you
+                under oath and verifies your identity, your signatures, and whether your petition
+                and schedules are complete and accurate. Creditors may attend and ask questions.
+                Preparation means knowing your own paperwork cold, not performing.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Photo ID and proof of Social Security number are required</h3>
+              <p>
+                Every individual debtor must provide a government-issued photo identification and
+                proof of Social Security number. A Social Security card is the preferred proof; a
+                pay stub, W-2, IRS Form 1099, medical insurance card showing the number, or a
+                Social Security Administration report can also serve. Missing documents can mean
+                the meeting is continued, so check the checklist against your trustee notice.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Complete answers beat short answers</h3>
+              <p>
+                Trustees test completeness: all assets, all debts, all transfers, current income.
+                Answer the question asked, completely and truthfully, and say you do not know when
+                you do not. Guessing, leaving things out, or volunteering account numbers helps no
+                one. The mock trustee room branches into transfers and income changes for exactly
+                this reason.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Your notice controls the format and the deadlines</h3>
+              <p>
+                Meetings run in person, by video, and by phone depending on the district and the
+                case; there is no universal format. Your court notice states your date, time, and
+                format, and your trustee states how documents are delivered. The debtor education
+                course from an approved provider, with its certificate filed, is required to be
+                eligible for a discharge. Treat every date in this tool as a countdown from your
+                notice, never as a deadline this tool sets.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>What is a 341 meeting in bankruptcy?</summary>
+              <p>
+                A 341 meeting, officially called the meeting of creditors, is a required step in a
+                bankruptcy case. The trustee assigned to your case presides, puts you under oath,
+                and asks questions about your petition, your property, your debts, your income,
+                and your expenses. It is not a court hearing and no judge presides. Creditors may
+                also attend and ask questions. The mock trustee room above rehearses that
+                question-and-answer rhythm. This is general information, not legal advice.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What do I need to bring to a 341 meeting?</summary>
+              <p>
+                You must provide a government-issued photo identification and proof of your Social
+                Security number. Acceptable photo ID includes a driver's license, state picture
+                ID, passport, military ID, or resident alien card. A Social Security card is the
+                preferred proof of your Social Security number; other accepted proof includes a
+                pay stub, a W-2 form, an IRS Form 1099, or a Social Security Administration
+                report. Your trustee notice states how and when to send copies, so follow it
+                exactly. The checklist above tracks each item.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What questions does the trustee ask at a 341 meeting?</summary>
+              <p>
+                Trustees verify your identity, confirm you signed and reviewed your petition and
+                schedules, and ask whether your assets, debts, income, and expenses are listed
+                completely and accurately. Expect questions about property you own, debts you owe,
+                any property you transferred or payments you made to family or friends, and whether
+                your income or employment has changed since filing. Answer truthfully and
+                completely; if you do not know, say so. The mock practice branches into each of
+                these areas.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Is the 341 meeting in person or by video?</summary>
+              <p>
+                It varies. The U.S. Trustee Program has moved many 341 meetings to virtual
+                meetings by video, and some districts still meet in person or by phone. There is
+                no single format for every case. Your meeting notice from the court states the
+                date, time, and format for your case, and this tool asks you to select the format
+                from your own notice rather than assuming one.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What is the debtor education course?</summary>
+              <p>
+                Debtor education is a personal financial management course from an approved
+                provider. Individual debtors must complete it and file a certificate of completion
+                to be eligible for a discharge. It is separate from the credit counseling course
+                taken before filing. The U.S. Trustee Program maintains the list of approved
+                providers, and your court notice states your deadline.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What happens if I miss my 341 meeting?</summary>
+              <p>
+                Failure to appear at the 341 meeting may result in dismissal of your case. If you
+                cannot attend, contact your attorney and the trustee before the meeting date and
+                ask about rescheduling; do not simply fail to show up. If you already missed it,
+                contact your attorney or the trustee the same day.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Chapter 7 vs Chapter 13 at the 341 meeting: what is different?</summary>
+              <p>
+                Both chapters require the 341 meeting, and in both you testify under oath about
+                your assets and liabilities. In Chapter 7 the trustee identifies and administers
+                nonexempt assets for creditors. In Chapter 13 the trustee also reviews your
+                repayment plan and whether your income supports the plan payments. The core
+                questions about identity, signatures, and completeness are similar; this tool adds
+                plan-payment practice questions for Chapter 13.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Is this legal advice?</summary>
+              <p>
+                No. This tool is preparation only: a prep summary, a document checklist, a meeting
+                countdown, and mock trustee practice with feedback, all from the facts you enter.
+                It does not predict any outcome or discharge, and it never asks for your case
+                number, Social Security number, or account numbers. For anything that could affect
+                your case, talk to a bankruptcy attorney or legal aid organization before your
+                meeting.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">
+            Related tools and guides
+          </h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-prepare-for-a-bankruptcy-341-meeting/"
+              ><strong>How to Prepare for a Bankruptcy 341 Meeting</strong
+              ><small
+                >The companion guide: what the trustee asks, what to bring, and what happens
+                after</small
+              ></a
+            >
+            <a href="/tools/ai-court-fee-waiver-packet-helper/"
+              ><strong>AI Court Fee Waiver Packet Helper</strong
+              ><small>Build a hardship worksheet if a court filing fee is out of reach</small></a
+            >
+            <a href="/tools/ai-debt-collection-defense-prep-coach/"
+              ><strong>AI Debt Collection Defense Prep Coach</strong
+              ><small>Prepare for a debt collection case with a mock hearing and packet</small></a
+            >
+            <a href="/tools/ai-irs-tax-debt-case-companion/"
+              ><strong>AI IRS Tax Debt Case Companion</strong
+              ><small>Organize a tax debt case with deadlines, options, and next steps</small></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true">
+        <button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button>
+      </div>
+      <div id="print-area" class="lt-out" aria-hidden="true" style="display: none"></div>
+      <!-- AdSense: Below Tool -->
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      <!-- AdSense: After Footer -->
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="rectangle"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Practical AI life tools. Not legal, medical, or tax advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo identifier</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CyberScryb. Preparation only, not legal advice. Review your case with a
+            bankruptcy attorney or legal aid organization before your 341 meeting.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/ai-bankruptcy-341-meeting-prep-coach/ai-bankruptcy-341-meeting-prep-coach.js?v=20261202a1"></script>
+  </body>
+</html>
