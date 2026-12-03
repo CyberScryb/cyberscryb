@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Medicaid Renewal Prep Assistant: Free Notice, Document and Deadline Checklist | CyberScryb</title>
+    <meta
+      name="description"
+      content="Free Medicaid renewal prep assistant: pick your notice situation, count the days to the return-by date printed on your notice, organize household and income changes, and check off generic documents. Preparation only; your state decides."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://cyberscryb.com/tools/ai-medicaid-renewal-prep-assistant/" />
+    <meta
+      property="og:title"
+      content="AI Medicaid Renewal Prep Assistant: Free Notice, Document and Deadline Checklist | CyberScryb"
+    />
+    <meta
+      property="og:description"
+      content="Pick your notice situation, count the days to your entered return-by date, organize household and income changes, and check off generic documents. Preparation only; your state decides."
+    />
+    <meta property="og:url" content="https://cyberscryb.com/tools/ai-medicaid-renewal-prep-assistant/" />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Medicaid Renewal Prep Assistant: Free Notice, Document and Deadline Checklist | CyberScryb"
+    />
+    <meta
+      name="twitter:description"
+      content="Pick your notice situation, count the days to your entered return-by date, organize household and income changes, and check off generic documents. Preparation only; your state decides."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .hist-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hist-item {
+        width: 100%;
+        text-align: left;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .hist-item:hover {
+        border-color: #dc2626;
+        color: var(--text);
+      }
+      .hist-item strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.82rem;
+      }
+      .hist-del {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+      .hist-del:hover {
+        color: #f87171;
+      }
+      .prep-note {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        max-width: 42rem;
+      }
+      .prep-note strong {
+        color: #f87171;
+      }
+      .prep-note a {
+        color: var(--primary);
+      }
+      .date-box {
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(239, 68, 68, 0.07);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .date-box strong {
+        color: #f87171;
+      }
+      .draft-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .draft-row .lt-input {
+        flex: 1;
+      }
+      .tl-row {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.6rem 0.7rem;
+        margin-top: 0.5rem;
+        background: var(--bg-elevated);
+      }
+      .tl-row .lt-row {
+        margin-top: 0.4rem;
+      }
+      .tl-row-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .tl-row-head span {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .tl-del {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .tl-del:hover {
+        border-color: #dc2626;
+        color: #f87171;
+      }
+      .tl-check-line {
+        display: flex;
+        gap: 0.45rem;
+        align-items: center;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+        margin-top: 0.45rem;
+        cursor: pointer;
+      }
+      .checks-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.6rem;
+        font-size: 0.86rem;
+        color: var(--text);
+        background: var(--bg-elevated);
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .checks-box strong {
+        color: #f87171;
+      }
+      .rec-list {
+        list-style: none;
+        margin: 0.4rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .doc-row {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.55rem 0.7rem;
+        margin-top: 0.45rem;
+        background: var(--bg-elevated);
+      }
+      .doc-row .lt-row {
+        margin-top: 0.35rem;
+        align-items: end;
+      }
+      .doc-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .doc-hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 0.15rem;
+        line-height: 1.45;
+      }
+      select.lt-input {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+          calc(100% - 20px) 50%,
+          calc(100% - 15px) 50%;
+        background-size:
+          5px 5px,
+          5px 5px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <style media="print">
+      * {
+        visibility: hidden !important;
+      }
+      #packet-text,
+      #packet-text * {
+        visibility: visible !important;
+      }
+      #packet-text {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        font-family: Georgia, serif;
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+        padding: 0.85in;
+        box-sizing: border-box;
+        white-space: pre-wrap;
+        border: none !important;
+        min-height: auto !important;
+      }
+      .lt-sticky-gen,
+      nav,
+      header,
+      footer,
+      .lt-toolbar,
+      .email-gate {
+        display: none !important;
+      }
+    </style>
+    <script>
+      function printPacket() {
+        var out = document.getElementById('packet-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Build your prep packet first, then print');
+          else alert('Build your prep packet first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Medicaid Renewal Prep Assistant",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-medicaid-renewal-prep-assistant/",
+        "description": "Free Medicaid renewal preparation assistant: a notice-situation intake, day counts to the return-by date printed on your notice, a household-change worksheet, income-change bands, a generic document checklist, and a printable prep packet. Preparation only; your state decides."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How often does Medicaid renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Medicaid renews on a 12-month cycle. Each year your state checks whether your coverage continues for a new period. The state starts the process, first trying to renew you automatically from data it already has. This tool helps you prepare for that check; it does not decide the result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is automatic renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automatic renewal, also called ex parte renewal, is when your state renews your coverage using data it already has, without asking you to complete a form. You receive a notice saying your coverage continues and showing the information the state used. Read that notice carefully, because your job on this path is to report anything that is wrong or has changed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My notice says I was renewed automatically. Do I need to sign or return anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the notice is accurate, no sign or return is needed on the automatic path. Check every detail in the notice against your current facts. If anything is wrong or has changed since, report the correction the way your notice directs, and keep the notice with your records."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if my state cannot renew me automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the data your state has is not enough, the state sends a prepopulated renewal form filled in with what it has on file. You get a minimum of 30 days to respond. Review every line, correct anything that changed, sign and date the form, and return it by mail, in person, online, or phone, following the routes your notice lists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is my actual deadline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your actual deadline is the return-by date printed on your notice. This tool counts the days from today to the return-by date you enter, and it shows the 30-day minimum response window only as a labeled reference. That reference is never your deadline. Copy your return-by date exactly from your notice and verify it with your state agency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What documents will I need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Document requests vary by state, so your notice and your state agency control the real list. The checklist on this page uses generic categories only, such as proof of income, proof of residency, and records of household changes, so you can gather likely items early. Mark each category have it, need to get it, or does not apply, then verify the exact list with your state."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool decide whether I still qualify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool makes no eligibility call, predicts no outcome, and states no benefit amounts, and it never asks for a Social Security number, Medicaid ID, case number, date of birth, or exact income figures. It organizes your notice, dates, changes, and documents. Your state agency decides your renewal from your official response."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my household or income changed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Report every change truthfully in your official response. Use the household-change worksheet to list what changed, when it happened, and which records you have, and use the income band and flags to note the direction of an income change without entering exact figures here. If you flagged both changes and no changes, resolve that conflict against your real facts before you respond."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I heard renewal rules may change in 2027. What should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check current rules with your state agency before you rely on anything you have heard about future changes. This tool is built on the current process: a 12-month renewal cycle, automatic renewal attempted first, and a prepopulated form with a minimum of 30 days to respond when automatic renewal is not possible. Your state notice always controls your case."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to prepare for Medicaid renewal with this tool",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Pick your notice situation and enter your dates",
+            "text": "Choose your state and what you received, then enter the notice date and the return-by date printed on your notice. The tool counts the days to your entered return-by date and shows the 30-day minimum response window as a labeled reference only."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Flag changes and check off documents",
+            "text": "Flag household changes, add a worksheet row for each one, note income changes in bands, and mark generic document categories have it, need to get it, or does not apply. No Social Security number, Medicaid ID, case number, date of birth, or exact income figure is ever requested."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Build your prep packet and respond",
+            "text": "Print or download the prep packet, then respond the way your notice directs: by mail, in person, online, or phone. Report every change truthfully and keep proof of what you sent."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img
+                src="/mascot-icon.webp"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+                class="logo"
+              />
+              <span
+                style="
+                  font-family: var(--font-brand), Georgia, serif;
+                  font-weight: 700;
+                  font-size: 1.2rem;
+                  color: var(--text);
+                  margin-left: 10px;
+                "
+                >CyberScryb</span
+              >
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav
+      aria-label="Breadcrumb"
+      style="
+        max-width: 1200px;
+        margin: 1rem auto 0;
+        padding: 0 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-faint);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      "
+    >
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI Medicaid Renewal Prep Assistant</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI life tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI Medicaid renewal <span style="color: var(--primary)">prep assistant</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            Medicaid renews every 12 months, and your state starts it: first it tries to renew you
+            automatically from data it already has, and if it cannot, it sends a pre-filled form
+            with at least 30 days to respond. Get organized before you answer: read your notice,
+            count the days to the return-by date printed on it, line up your household and income
+            changes, and gather your documents.
+          </p>
+          <div class="prep-note">
+            <strong>Preparation only.</strong> This tool does not submit a renewal, decide
+            eligibility, predict an outcome, or state benefit amounts. The state decides. Never
+            enter a Social Security number, Medicaid ID, case number, date of birth, or exact
+            income figures here; situations, dates, bands, and labels are enough. Your notice
+            controls every deadline, and document requests vary by state, so verify each step with
+            your state agency. New to the process? Read
+            <a href="/guides/how-to-renew-medicaid/">How to Renew Medicaid</a> first.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Notice situations explained, no eligibility call</span>
+          <span><i></i> Days counted to your entered return-by date</span>
+          <span><i></i> Generic document checklist, verify with your state</span>
+          <span><i></i> Drafts save on this device</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>Pick your notice situation</strong
+            ><span
+              >Auto-renewed notice, renewal form, no notice yet, or not sure. Enter the notice
+              date and the return-by date printed on your notice.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Flag changes, gather documents</strong
+            ><span
+              >Household changes on a worksheet, income changes in bands, and a generic document
+              checklist tied to your situation.</span
+            >
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Build your prep packet</strong
+            ><span
+              >A printable packet, an AI summary, and a change worksheet. Then respond by mail, in
+              person, online, or phone as your notice directs.</span
+            >
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; Notice &amp; dates</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Changes &amp; documents</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Packet &amp; summary</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Prepare your renewal</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Summary mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button type="button" class="lt-chip" data-mode="prep-summary" aria-pressed="false">
+                  Prep packet summary
+                </button>
+                <button type="button" class="lt-chip" data-mode="change-worksheet" aria-pressed="false">
+                  Change worksheet
+                </button>
+              </div>
+              <input type="hidden" id="mode-value" value="prep-summary" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Prep packet summary mode</strong>A short summary of your prep packet: your
+                notice situation, your entered dates with day counts, household and income
+                changes, and document status. Dates and counts are taken as given, never
+                recomputed.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top">
+                  <span>Prep strength</span><span id="lt-ready-pct">0%</span>
+                </div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">
+                  Pick your state and what you received, enter the dates printed on your notice,
+                  and flag your household and income changes so the prep checks can be counted.
+                </p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="medicaid_state"
+                    >State <span class="cs-req" aria-hidden="true">*</span></label
+                  ><select
+                    class="lt-input"
+                    id="medicaid_state"
+                    data-label="State (verify state-specific steps and deadlines with your state agency)"
+                    aria-required="true"
+                  >
+                    <option value="">Select your state</option>
+                  </select>
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="notice_situation"
+                    >What did you receive? <span class="cs-req" aria-hidden="true">*</span></label
+                  ><select
+                    class="lt-input"
+                    id="notice_situation"
+                    data-label="Notice situation you picked"
+                    aria-required="true"
+                  >
+                    <option value="">Pick what you received</option>
+                    <option>Auto-renewed notice received</option>
+                    <option>Renewal form sent</option>
+                    <option>No notice yet</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+              </div>
+              <div class="date-box" id="situation-box" aria-live="polite">
+                <strong>Your situation:</strong> pick what you received and the matching prep steps
+                will appear here. Your state first tries to renew you automatically from data it
+                already has; if it cannot, it sends a prepopulated form. Your notice controls
+                every deadline.
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="notice_date"
+                    >Notice date <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="notice_date"
+                    type="date"
+                    data-label="Notice date you entered"
+                    style="color-scheme: dark"
+                  />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="return_by_date"
+                    >Return-by date printed on your notice
+                    <span class="cs-optional">(optional)</span></label
+                  ><input
+                    class="lt-input"
+                    id="return_by_date"
+                    type="date"
+                    data-label="Return-by date you entered from your notice"
+                    style="color-scheme: dark"
+                  />
+                </div>
+              </div>
+              <p class="lt-hint">
+                Copy both dates exactly from your notice. The tool counts the days to your entered
+                return-by date and shows the 30-day minimum response window only as a labeled
+                reference. That reference is never your deadline; your notice controls.
+              </p>
+              <div class="date-box" id="date-box" aria-live="polite">
+                <strong>Your dates:</strong> enter the notice date and the return-by date printed
+                on your notice, and the day counts will appear here. Date math runs from dates you
+                entered only; your notice controls your real deadline.
+              </div>
+              <input
+                type="hidden"
+                id="date_math"
+                data-label="Computed date counts (math from dates you entered; your notice controls every deadline)"
+              />
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label"
+                  >Household changes since your last renewal
+                  <span class="cs-optional">(optional)</span></label
+                >
+                <ul class="rec-list" id="household-list">
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="hh-check" value="Someone moved in" />
+                      Someone moved in</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="hh-check" value="Someone moved out" />
+                      Someone moved out</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="hh-check" value="Baby born or pregnancy" />
+                      Baby born or pregnancy</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="hh-check" value="Marriage or divorce" />
+                      Marriage or divorce</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="hh-check" value="Someone died" />
+                      Someone died</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="hh-check" value="Address changed" />
+                      Address changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="hh-check" value="No household changes" />
+                      No household changes</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="hh-check"
+                        value="Not sure about household changes"
+                      />
+                      Not sure about household changes</label
+                    >
+                  </li>
+                </ul>
+                <p class="lt-hint">
+                  Flag every change that fits, then add a worksheet row for each one below. Every
+                  flagged change stays on your list to report truthfully in your official
+                  response.
+                </p>
+                <input
+                  type="hidden"
+                  id="household_flags_summary"
+                  data-label="Household changes flagged"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Household-change worksheet <span class="cs-optional">(optional)</span></label
+                >
+                <div id="worksheet-list"></div>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="worksheet-add"
+                  style="margin-top: 0.5rem"
+                >
+                  + Add change
+                </button>
+                <p class="lt-hint">
+                  One row per change: who by label only (Me, Spouse, Child 1), what changed, when
+                  it happened, and whether you have a record. Never enter full names with birth
+                  dates, Social Security numbers, Medicaid IDs, or case numbers. Full details
+                  belong in your official response to your state.
+                </p>
+                <input
+                  type="hidden"
+                  id="worksheet_summary"
+                  data-label="Household-change worksheet entries (labels only)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="income_band"
+                  >Income change since your last renewal
+                  <span class="cs-optional">(optional)</span></label
+                ><select
+                  class="lt-input"
+                  id="income_band"
+                  data-label="Income change band you picked (bands only, no exact figures)"
+                >
+                  <option value="">Pick the closest band</option>
+                  <option>Income about the same</option>
+                  <option>Income went up a little</option>
+                  <option>Income went up a lot</option>
+                  <option>Income went down a little</option>
+                  <option>Income went down a lot</option>
+                  <option>An income source started or stopped</option>
+                  <option>Not sure yet</option>
+                </select>
+                <ul class="rec-list" id="income-list">
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="inc-check" value="New job started" />
+                      New job started</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="inc-check" value="Job ended" />
+                      Job ended</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="inc-check" value="Work hours changed" />
+                      Work hours changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="inc-check" value="Pay rate changed" />
+                      Pay rate changed</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="inc-check"
+                        value="Benefits or other income started"
+                      />
+                      Benefits or other income started</label
+                    >
+                  >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="inc-check"
+                        value="Benefits or other income stopped"
+                      />
+                      Benefits or other income stopped</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input type="checkbox" class="inc-check" value="No income changes" />
+                      No income changes</label
+                    >
+                  </li>
+                  <li>
+                    <label class="tl-check-line"
+                      ><input
+                        type="checkbox"
+                        class="inc-check"
+                        value="Not sure about income changes"
+                      />
+                      Not sure about income changes</label
+                    >
+                  </li>
+                </ul>
+                <p class="lt-hint">
+                  Bands and flags only. Never enter exact income figures here; exact figures
+                  belong in your official response to your state.
+                </p>
+                <input
+                  type="hidden"
+                  id="income_summary"
+                  data-label="Income change band and flags (bands only, no exact figures)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label"
+                  >Document checklist <span class="cs-optional">(optional)</span></label
+                >
+                <p class="lt-hint" style="margin-top: 0">
+                  Generic categories only, tied to your notice situation: on the form path, gather
+                  what your form and notice ask for; on the automatic path, keep your notice and
+                  any records behind a correction; with no notice yet, gather early. Mark each
+                  item have it, need to get it, or does not apply. Document requests vary by
+                  state, so verify the real list with your state.
+                </p>
+                <div id="documents-list">
+                  <div class="doc-row">
+                    <div class="doc-name">The notice you received</div>
+                    <div class="doc-hint">
+                      Keep the notice with your packet. It states your path, your deadline, and
+                      how to respond.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="The notice you received"
+                          aria-label="Status for the notice you received"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">The renewal form, if one was sent</div>
+                    <div class="doc-hint">
+                      The prepopulated form from your state, reviewed line by line and ready to
+                      correct, sign, and return.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="The renewal form, if one was sent"
+                          aria-label="Status for the renewal form"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Proof of income records, if your state asks</div>
+                    <div class="doc-hint">
+                      Recent pay records or income letters for the people they apply to. Locate
+                      records only; never enter amounts here.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Proof of income records, if your state asks"
+                          aria-label="Status for proof of income records"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Proof of residency or address records, if your state asks</div>
+                    <div class="doc-hint">
+                      Records showing where you live now, such as a lease or a recent bill, only
+                      if your state requests them.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Proof of residency or address records, if your state asks"
+                          aria-label="Status for proof of residency records"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Records of household changes, if any</div>
+                    <div class="doc-hint">
+                      A record behind each worksheet change, such as a birth record or a lease
+                      change, if your state asks for one.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Records of household changes, if any"
+                          aria-label="Status for household change records"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Records of other income or benefits, if any</div>
+                    <div class="doc-hint">
+                      Letters or records for benefits or other income that started or stopped.
+                      Labels only; no amounts.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Records of other income or benefits, if any"
+                          aria-label="Status for other income or benefits records"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Identification documents, only if your state asks</div>
+                    <div class="doc-hint">
+                      Locate them only if your notice or form requests them. Never enter document
+                      numbers here.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Identification documents, only if your state asks"
+                          aria-label="Status for identification documents"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="doc-row">
+                    <div class="doc-name">Notes of changes to report</div>
+                    <div class="doc-hint">
+                      Your worksheet and income flags written down so nothing is skipped when you
+                      respond.
+                    </div>
+                    <div class="lt-row">
+                      <div class="lt-field">
+                        <label class="lt-label">Status</label>
+                        <select
+                          class="lt-input doc-status"
+                          data-doc="Notes of changes to report"
+                          aria-label="Status for notes of changes to report"
+                        >
+                          <option>Not checked yet</option>
+                          <option>Have it</option>
+                          <option>Need to get it</option>
+                          <option>Does not apply</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <input
+                  type="hidden"
+                  id="documents_summary"
+                  data-label="Document checklist status (generic categories; verify the real list with your state)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label">Prep checks (counted on this device)</label>
+                <div class="checks-box" id="checks-box" aria-live="polite">
+                  Pick your state and notice situation, enter your dates, and flag your changes,
+                  and the checks will list what still needs attention.
+                </div>
+                <input
+                  type="hidden"
+                  id="prep_checks"
+                  data-label="Computed prep checks (from your entries)"
+                />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input"
+                  >Your factual notes <span class="cs-optional">(optional)</span></label
+                >
+                <textarea
+                  id="tool-input"
+                  class="lt-area"
+                  placeholder="Example: Form arrived last week. Spouse started a job in October. Address changed in June. Still need a recent pay record."
+                ></textarea>
+                <p class="lt-hint">
+                  <span id="char-live">0</span> characters &middot; Plain facts, labels instead of
+                  full names. Never paste a Social Security number, Medicaid ID, case number, date
+                  of birth, or exact income figure. These notes organize your prep; your state
+                  decides everything else.
+                </p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen">
+                <span class="btn-text">Generate</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="lt-gen-sub">
+                Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot;
+                <span id="lt-save-hint">Autosaves as you type</span>
+              </p>
+              <div class="lt-actions">
+                <button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button>
+              </div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)"
+                  >Preparation only. This tool does not submit a renewal, decide eligibility,
+                  predict an outcome, or state benefit amounts. The state decides.</strong
+                >
+                The date counts and prep checks run on this device from dates and facts you
+                entered. When you generate a summary or worksheet, your prompt is sent to our AI
+                service to produce the output, so keep identifiers and exact figures out of your
+                notes. The AI only organizes facts you supplied and leaves placeholders for
+                anything missing. Respond the way your notice directs and verify deadlines with
+                your state agency.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your summary</h2>
+                <div class="lt-toolbar">
+                  <span
+                    id="usage-counter"
+                    style="font-size: 0.72rem; color: var(--text-faint)"
+                  ></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>
+                    Download
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="hidden">
+                  <div class="spinner"></div>
+                  <p>Organizing your prep&hellip;</p>
+                  <small>From your facts, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep packet summary or change worksheet will appear here.<br /><br />1.
+                    Pick your notice situation and enter your dates<br />2. Flag changes and mark
+                    your documents<br />3. Generate with placeholders for anything still
+                    missing</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="lt-card" id="packet-card">
+              <div class="lt-card-h">
+                <h2>Prep packet</h2>
+                <div class="lt-toolbar">
+                  <button type="button" class="lt-icon-btn" onclick="printPacket()">
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Built on this device from your entries: your dates, household changes, income
+                  bands, and document status. Print it or download it and work from it when you
+                  respond to your state.
+                </p>
+                <div id="packet-text" class="lt-out">
+                  <span class="placeholder"
+                    >Your prep packet will appear here after you build it.</span
+                  >
+                </div>
+                <div class="draft-row">
+                  <button type="button" class="lt-gen" id="packet-build-btn" style="flex: 1">
+                    <span class="btn-text">Build prep packet</span>
+                  </button>
+                </div>
+                <div class="draft-row">
+                  <button
+                    type="button"
+                    class="lt-ghost"
+                    id="packet-download-btn"
+                    style="width: 100%"
+                  >
+                    Download prep packet (.txt)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved drafts</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-drafts-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Name a draft to save your notice situation, dates, changes, documents, and
+                  outputs on this device. Reload it anytime to keep preparing.
+                </p>
+                <div class="draft-row">
+                  <input
+                    class="lt-input"
+                    id="draft-name"
+                    type="text"
+                    aria-label="Draft name"
+                    placeholder="Draft name, e.g. Medicaid renewal"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="lt-ghost" id="save-draft-btn">Save draft</button>
+                </div>
+                <ul class="hist-list" id="drafts-list" style="margin-top: 0.75rem">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No saved drafts yet.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button
+                  type="button"
+                  class="lt-ghost"
+                  id="clear-history-btn"
+                  style="font-size: 0.75rem"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">
+                  Saved on this device when you generate. Tap one to reload it.
+                </p>
+                <ul class="hist-list" id="past-letters-list">
+                  <li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>
+                  A renewal form just arrived and you need the return-by date counted down while
+                  you gather documents
+                </li>
+                <li>
+                  You were renewed automatically and want to check the notice against your current
+                  facts before you file it away
+                </li>
+                <li>
+                  Your household changed since your last renewal and you need each change listed
+                  with its date and record before you respond
+                </li>
+                <li>
+                  Your income went up or down and you want the change noted in bands, with the
+                  exact figures kept for your official response
+                </li>
+                <li>
+                  No notice has arrived yet and you want your address confirmed and your documents
+                  gathered before renewal month
+                </li>
+                <li>
+                  You are helping a family member renew and want a printable packet to work from
+                  instead of reconstructing everything at the kitchen table
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">
+            What actually matters
+          </h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>Automatic first, form second</h3>
+              <p>
+                Medicaid renews every 12 months. Your state first tries an automatic renewal from
+                data it already has; if the notice is accurate, no sign or return is needed. Only
+                when the data is not enough does the state send a prepopulated form, with a
+                minimum of 30 days to respond. Which path you are on is printed on your notice.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Your notice controls the deadline</h3>
+              <p>
+                The return-by date printed on your notice is your real deadline. This tool counts
+                the days to the date you enter and shows the 30-day minimum response window only
+                as a labeled reference. Copy your return-by date exactly from your notice, respond
+                before it, and keep proof of what you sent.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Paperwork is the top stall</h3>
+              <p>
+                Missing forms and missing documents are where renewals most often stall, not
+                eligibility itself. Review every line of the prepopulated form, correct what
+                changed, and gather the generic document categories early. Forms, portals, and
+                document requests vary by state, so verify the real list with your state.
+              </p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Preparation is not a decision</h3>
+              <p>
+                Nothing here submits a renewal, decides eligibility, or predicts an outcome, and
+                no benefit amounts are stated anywhere on this page. The packet organizes your
+                prep so responding is transcription, not detective work. Your state agency
+                decides your renewal from your official response.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="cta-box"
+          style="
+            margin-top: 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-radius: 12px;
+            background: rgba(220, 38, 38, 0.06);
+          "
+        >
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem">
+            <div>
+              <strong>Want the full walkthrough first?</strong>
+              <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem">
+                Read the companion guide: the two renewal paths, the pre-filled form, documents,
+                and how to respond.
+              </div>
+            </div>
+            <a href="/guides/how-to-renew-medicaid/" class="cta-btn">Read How to Renew Medicaid &rarr;</a>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>How often does Medicaid renew?</summary>
+              <p>
+                Medicaid renews on a 12-month cycle. Each year your state checks whether your
+                coverage continues for a new period. The state starts the process, first trying to
+                renew you automatically from data it already has. This tool helps you prepare for
+                that check; it does not decide the result.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What is automatic renewal?</summary>
+              <p>
+                Automatic renewal, also called ex parte renewal, is when your state renews your
+                coverage using data it already has, without asking you to complete a form. You
+                receive a notice saying your coverage continues and showing the information the
+                state used. Read that notice carefully, because your job on this path is to report
+                anything that is wrong or has changed.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>My notice says I was renewed automatically. Do I need to sign or return anything?</summary>
+              <p>
+                If the notice is accurate, no sign or return is needed on the automatic path.
+                Check every detail in the notice against your current facts. If anything is wrong
+                or has changed since, report the correction the way your notice directs, and keep
+                the notice with your records.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What happens if my state cannot renew me automatically?</summary>
+              <p>
+                If the data your state has is not enough, the state sends a prepopulated renewal
+                form filled in with what it has on file. You get a minimum of 30 days to respond.
+                Review every line, correct anything that changed, sign and date the form, and
+                return it by mail, in person, online, or phone, following the routes your notice
+                lists.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What is my actual deadline?</summary>
+              <p>
+                Your actual deadline is the return-by date printed on your notice. This tool
+                counts the days from today to the return-by date you enter, and it shows the
+                30-day minimum response window only as a labeled reference. That reference is
+                never your deadline. Copy your return-by date exactly from your notice and verify
+                it with your state agency.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What documents will I need?</summary>
+              <p>
+                Document requests vary by state, so your notice and your state agency control the
+                real list. The checklist on this page uses generic categories only, such as proof
+                of income, proof of residency, and records of household changes, so you can gather
+                likely items early. Mark each category have it, need to get it, or does not apply,
+                then verify the exact list with your state.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Does this tool decide whether I still qualify?</summary>
+              <p>
+                No. This tool makes no eligibility call, predicts no outcome, and states no
+                benefit amounts, and it never asks for a Social Security number, Medicaid ID, case
+                number, date of birth, or exact income figures. It organizes your notice, dates,
+                changes, and documents. Your state agency decides your renewal from your official
+                response.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What if my household or income changed?</summary>
+              <p>
+                Report every change truthfully in your official response. Use the household-change
+                worksheet to list what changed, when it happened, and which records you have, and
+                use the income band and flags to note the direction of an income change without
+                entering exact figures here. If you flagged both changes and no changes, resolve
+                that conflict against your real facts before you respond.
+              </p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>I heard renewal rules may change in 2027. What should I do?</summary>
+              <p>
+                Check current rules with your state agency before you rely on anything you have
+                heard about future changes. This tool is built on the current process: a 12-month
+                renewal cycle, automatic renewal attempted first, and a prepopulated form with a
+                minimum of 30 days to respond when automatic renewal is not possible. Your state
+                notice always controls your case.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">
+            Related tools and guides
+          </h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-renew-medicaid/"
+              ><strong>How to Renew Medicaid</strong
+              ><small
+                >The companion guide: the two renewal paths, the pre-filled form, documents, and
+                how to respond</small
+              ></a
+            >
+            <a href="/tools/ai-snap-recertification-prep-assistant/"
+              ><strong>AI SNAP Recertification Prep Assistant</strong
+              ><small
+                >The same prep pattern for food benefits: certification dates, household changes,
+                and a document checklist</small
+              ></a
+            >
+            <a href="/tools/ai-medicare-decision-companion/"
+              ><strong>AI Medicare Decision Companion</strong
+              ><small
+                >A different program: compare Medicare paths and organize your decision
+                facts</small
+              ></a
+            >
+            <a href="/tools/insurance-denial-appeal/"
+              ><strong>Insurance Denial Appeal</strong
+              ><small
+                >A different intent: appeal a denied claim after a decision, not a renewal</small
+              ></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true">
+        <button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button>
+      </div>
+      <!-- AdSense: Below Tool -->
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      <!-- AdSense: After Footer -->
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-5721233331247292"
+          data-ad-slot="9198647442"
+          data-ad-format="rectangle"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span
+              style="
+                font-family: var(--font-brand), Georgia, serif;
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--text);
+              "
+              >CyberScryb</span
+            >
+            <p>Practical AI life tools. Not legal, medical, or financial advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a
+              href="https://ko-fi.com/cyberscryb"
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 600"
+              >Support</a
+            >
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener"
+              >Photo identifier</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CyberScryb. Preparation only: this tool does not submit a renewal or decide
+            eligibility. Your state decides.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/shared/tool-handoff.js?v=20261031handoff"></script>
+    <script src="/tools/ai-medicaid-renewal-prep-assistant/ai-medicaid-renewal-prep-assistant.js?v=20261203a1"></script>
+  </body>
+</html>

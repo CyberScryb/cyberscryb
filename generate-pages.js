@@ -1516,6 +1516,7 @@ function generateSitemap(generatedPages) {
     'ai-court-fee-waiver-packet-helper',
     'ai-fafsa-prep-assistant',
     'ai-bankruptcy-341-meeting-prep-coach',
+    'ai-medicaid-renewal-prep-assistant',
   ];
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -1939,6 +1940,7 @@ function manageRobotsMeta() {
     'ai-court-fee-waiver-packet-helper',
     'ai-fafsa-prep-assistant',
     'ai-bankruptcy-341-meeting-prep-coach',
+    'ai-medicaid-renewal-prep-assistant',
   ]);
 
   const dirsToProcess = [
