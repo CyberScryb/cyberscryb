@@ -133,6 +133,28 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+/* Autofilled fields keep the browser highlight and gain a 2px inset
+   ring as the non-color cue; the :focus variant repeats the outer
+   glow because box-shadow replaces rather than adds. The keyboard
+   outline above stays untouched, so focus still reads outside the
+   ring. Chrome Modern Web Guidance, updated 2026-11-05. */
+textarea:is(:autofill, :-webkit-autofill),
+input:is(:autofill, :-webkit-autofill),
+select:is(:autofill, :-webkit-autofill),
+.gate-form input:is(:autofill, :-webkit-autofill) {
+  border-color: var(--primary-soft, #f87171);
+  box-shadow: inset 0 0 0 2px var(--primary-soft, #f87171);
+}
+textarea:is(:autofill, :-webkit-autofill):focus,
+input:is(:autofill, :-webkit-autofill):focus,
+select:is(:autofill, :-webkit-autofill):focus,
+.gate-form input:is(:autofill, :-webkit-autofill):focus {
+  border-color: var(--primary-hover, #dc2626);
+  box-shadow:
+    inset 0 0 0 2px var(--primary-soft, #f87171),
+    0 0 0 3px var(--primary-glow, rgba(239, 68, 68, 0.25));
+}
+
 .radio-group,
 .toggle-group {
   display: flex;
