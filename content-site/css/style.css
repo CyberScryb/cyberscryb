@@ -290,6 +290,34 @@ select:focus {
   background: var(--card);
 }
 
+/* Autofilled fields: keep the browser highlight users learned means
+   "the browser filled this", and add a non-color cue the default
+   lacks, a 2px inset ring. The UA sets autofill background and color
+   with !important, so there is no background override here; the ring
+   paints over it. No border-width change, so nothing shifts when
+   the state toggles. The :focus variant repeats the outer glow
+   because box-shadow replaces rather than adds. Chrome Modern Web
+   Guidance, "Customize the styling of autofilled form fields",
+   updated 2026-11-05. */
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not(
+    [type='reset']
+  ):is(:autofill, :-webkit-autofill),
+textarea:is(:autofill, :-webkit-autofill),
+select:is(:autofill, :-webkit-autofill) {
+  border-color: var(--primary-soft);
+  box-shadow: inset 0 0 0 2px var(--primary-soft);
+}
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not(
+    [type='reset']
+  ):is(:autofill, :-webkit-autofill):focus,
+textarea:is(:autofill, :-webkit-autofill):focus,
+select:is(:autofill, :-webkit-autofill):focus {
+  border-color: var(--primary);
+  box-shadow:
+    inset 0 0 0 2px var(--primary-soft),
+    0 0 0 3px var(--primary-glow);
+}
+
 /* One system focus ring (WCAG 2.2 SC 2.4.11): 2px #f87171 is 7.19:1 on page
    bg and 6.40:1 on card bg, clearing the 3:1 minimum on every dark surface. */
 button:focus-visible,

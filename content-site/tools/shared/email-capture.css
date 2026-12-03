@@ -63,6 +63,18 @@
   border-color: #ef4444;
 }
 
+/* Autofilled email keeps the browser highlight and gains a 2px inset
+   ring as the non-color cue. Chrome Modern Web Guidance, updated
+   2026-11-05. */
+.cs-email-input:is(:autofill, :-webkit-autofill) {
+  border-color: var(--primary-soft, #f87171);
+  box-shadow: inset 0 0 0 2px var(--primary-soft, #f87171);
+}
+.cs-email-input:is(:autofill, :-webkit-autofill):focus {
+  border-color: #ef4444;
+  box-shadow: inset 0 0 0 2px var(--primary-soft, #f87171);
+}
+
 .cs-email-input::placeholder {
   color: #8a8a8a;
 }
