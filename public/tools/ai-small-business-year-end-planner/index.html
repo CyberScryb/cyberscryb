@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Small Business Year-End Close Planner: Free Dec-Apr Task Plan and 1099 Review | CyberScryb</title>
+    <meta name="description" content="Free small business year-end close planner: pick your entity type, flag employees, contractors, and inventory, review payee totals against the $2,000 threshold, and get a dated Dec-Apr task plan with a printable packet. Not tax advice." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://cyberscryb.com/tools/ai-small-business-year-end-planner/" />
+    <meta property="og:title" content="AI Small Business Year-End Close Planner: Free Dec-Apr Task Plan and 1099 Review | CyberScryb" />
+    <meta property="og:description" content="Entity-branched year-end close plan: contractor totals reviewed against $2,000, dated Dec-Apr tasks, progress checkboxes, printable packet, text and calendar exports. Not tax advice." />
+    <meta property="og:url" content="https://cyberscryb.com/tools/ai-small-business-year-end-planner/" />
+    <meta property="og:image" content="https://cyberscryb.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberScryb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Small Business Year-End Close Planner: Free Dec-Apr Task Plan and 1099 Review | CyberScryb" />
+    <meta name="twitter:description" content="Entity-branched year-end close plan: contractor totals reviewed against $2,000, dated Dec-Apr tasks, progress checkboxes, printable packet, text and calendar exports. Not tax advice." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css?v=20261014ux" />
+    <link rel="stylesheet" href="/tools/humanizer/style.css?v=20261006audit1" />
+    <link rel="stylesheet" href="/tools/shared/ai-tool.css?v=20261013sticky1" />
+    <link rel="stylesheet" href="/tools/shared/life-tool.css?v=20261011polish2" />
+    <style>
+      .hist-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+      .hist-item { width: 100%; text-align: left; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.75rem; cursor: pointer; color: var(--text-muted); font-size: 0.8rem; line-height: 1.45; }
+      .hist-item:hover { border-color: #dc2626; color: var(--text); }
+      .hist-item strong { color: var(--text); display: block; font-size: 0.82rem; }
+      .hist-del { display: block; margin-top: 0.35rem; font-size: 0.72rem; color: var(--text-faint); background: none; border: none; cursor: pointer; padding: 0; text-align: left; }
+      .hist-del:hover { color: #f87171; }
+      .prep-note { border: 1px solid rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.07); border-radius: 12px; padding: 0.85rem 1.1rem; margin-top: 1rem; font-size: 0.88rem; color: var(--text); max-width: 42rem; }
+      .prep-note strong { color: #f87171; }
+      .prep-note a { color: var(--primary); }
+      .date-box { border: 1px solid rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.07); border-radius: 10px; padding: 0.7rem 1rem; margin-top: 0.6rem; font-size: 0.88rem; color: var(--text); white-space: pre-wrap; line-height: 1.55; }
+      .date-box strong { color: #f87171; }
+      .draft-row { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+      .draft-row .lt-input { flex: 1; }
+      .tl-row { border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.7rem; margin-top: 0.5rem; background: var(--bg-elevated); }
+      .tl-row .lt-row { margin-top: 0.4rem; }
+      .tl-row-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+      .tl-row-head span { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+      .tl-del { flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-muted); font-size: 1rem; line-height: 1; cursor: pointer; }
+      .tl-del:hover { border-color: #dc2626; color: #f87171; }
+      .checks-box { border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 1rem; margin-top: 0.6rem; font-size: 0.86rem; color: var(--text); background: var(--bg-elevated); white-space: pre-wrap; line-height: 1.55; }
+      .checks-box strong { color: #f87171; }
+      .task-month { font-size: 0.8rem; font-weight: 800; color: var(--text); margin-top: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      .task-row { display: flex; gap: 0.6rem; align-items: flex-start; border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.7rem; margin-top: 0.45rem; background: var(--bg-elevated); cursor: pointer; }
+      .task-row input { margin-top: 0.2rem; flex: 0 0 auto; }
+      .task-row strong { display: block; font-size: 0.86rem; color: var(--text); }
+      .task-detail { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-top: 0.15rem; }
+      select.lt-input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+    </style>
+    <style media="print">
+      * { visibility: hidden !important; }
+      #packet-text, #packet-text * { visibility: visible !important; }
+      #packet-text { position: fixed; top: 0; left: 0; width: 100%; font-family: Georgia, serif; font-size: 12pt; color: #000; background: #fff; padding: 0.85in; box-sizing: border-box; white-space: pre-wrap; border: none !important; min-height: auto !important; }
+      .lt-sticky-gen, nav, header, footer, .lt-toolbar, .email-gate { display: none !important; }
+    </style>
+    <script>
+      function printPacket() {
+        var out = document.getElementById('packet-text');
+        if (!out || out.innerText.trim() === '' || out.querySelector('.placeholder')) {
+          if (window.LifeTool) LifeTool.toast('Build your close packet first, then print');
+          else alert('Build your close packet first, then print.');
+          return;
+        }
+        window.print();
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Small Business Year-End Close Planner",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://cyberscryb.com/tools/ai-small-business-year-end-planner/",
+        "description": "Free small business year-end close planner: entity branching, employees, contractors, and inventory flags, per-payee totals reviewed against the $2,000 threshold, a dated December to April task plan with progress checkboxes, and printable, text, and calendar exports. Not tax advice."
+      }
+    </script>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "What does this year-end close planner do?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Pick your entity type, answer whether you had employees, contractors, and inventory, and enter per-payee contractor totals using initials only. The planner builds a dated December to April task plan on this device, reviews each payee against the $2,000 threshold, tracks progress with checkboxes saved in named plans, and exports a printable packet, a text file, and a calendar file. It organizes the close; it does not file anything."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Is this tax advice?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "No. This tool is general planning information, not tax advice, and it makes no filing determination. It never decides that a form is or is not required for your business. Verify every requirement in the IRS instructions, with your state, or with a tax professional who knows your facts."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "What is the $2,000 contractor threshold?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026) raise the threshold to $2,000 for tax years beginning after 2025. This planner reviews each payee total against that figure and flags rows at or above it as review for possible 1099-NEC. The threshold is a review trigger here, never a filing determination."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "When is Form 1099-NEC due for 2026 payments?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Form 1099-NEC is due January 31. January 31, 2027 is a Sunday, so the 2026-payment deadline is Monday, February 1, 2027 for IRS filing and recipient copies. Verify your payee rows in the IRS instructions before filing anything."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "What are the Form 1099-MISC dates for 2026 payments?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Form 1099-MISC recipient copies for 2026 payments are due February 1, 2027. IRS paper filing is March 1, 2027, because February 28 is a Sunday. E-file is March 31, 2027. Verify whether any payee row belongs on this form in the IRS instructions or with a tax professional."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "If I paid a contractor $2,000 or more, must I file a 1099-NEC?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "This tool cannot answer that. A total at or above $2,000 means review for possible 1099-NEC. The payment type, the payee type, and how you paid can change the answer, and exceptions apply, including corporations, card or payment-app payments reported on Form 1099-K by the processor, and attorney rules. Work through the IRS instructions or ask a tax professional before you file or skip anything."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "What information should I enter here?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Enter initials or short labels for payees, the total paid to each payee in 2026, what the payment was for, the payee type if known, and how you paid. Never enter an EIN, a Social Security number, bank details, or account numbers here. Identification details belong in your official records and filings, not in this planner."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Which deadlines does this tool not state?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "This tool states only the verified Form 1099-NEC and Form 1099-MISC dates above. It does not state entity return due dates, payroll form dates, or state dates. Those appear in the plan as generic verify tasks, because the right date depends on your entity, your state, and current IRS and state instructions."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "How do saved plans, exports, and the AI narrative work?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Named plans, progress checkboxes, and past outputs are saved in this browser on this device. The task plan, threshold review, packet, text download, and calendar export are built on this device from your entries. When you generate an AI narrative, your prompt and the plan facts you entered are sent to our AI service to produce the output, so keep identifiers out of your notes."
+                        }
+                }
+        ]
+}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to plan a small business year-end close with this tool",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Pick your entity branch and flags", "text": "Choose sole proprietor or single-member LLC, partnership or multi-member LLC, S corp, C corp, or not sure, then answer employees, contractors, and inventory yes or no. The task plan branches from those answers." },
+          { "@type": "HowToStep", "position": 2, "name": "Enter contractor totals by payee", "text": "Add a row per payee with initials only, the 2026 total, what the payment was for, the payee type if known, and how you paid. Each row is reviewed against the $2,000 threshold as review for possible 1099-NEC, never as a filing determination. Never enter an EIN, Social Security number, or bank details." },
+          { "@type": "HowToStep", "position": 3, "name": "Work the dated plan and export the packet", "text": "Check off dated December to April tasks as you finish them, save the plan by name on this device, and export the printable packet, text file, or calendar file. Verify entity, payroll, and state requirements with the IRS, your state, or a tax professional." }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/css/consent.css?v=20261014ux" />
+    <script src="/js/consent.js?v=20261006audit1" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <a href="/" style="display: flex; align-items: center; text-decoration: none">
+              <img src="/mascot-icon.webp" alt="" aria-hidden="true" width="32" height="32" class="logo" />
+              <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--text); margin-left: 10px">CyberScryb</span>
+            </a>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/" class="active">Tools</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 1rem auto 0; padding: 0 1.5rem; font-size: 0.85rem; color: var(--text-faint); display: flex; align-items: center; gap: 8px">
+      <a href="/" style="color: var(--text-muted); text-decoration: none">Home</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <a href="/tools/" style="color: var(--text-muted); text-decoration: none">Tools</a>
+      <span style="color: var(--border-strong); margin: 0 4px">&rsaquo;</span>
+      <span style="color: var(--primary)">AI Small Business Year-End Close Planner</span>
+    </nav>
+    <main>
+      <section class="hero" style="min-height: auto; padding: 2.25rem 1.25rem 0.75rem">
+        <div class="hero-container">
+          <div class="hero-eyebrow">AI business tool &middot; free, no signup</div>
+          <h1 class="hero-title" style="font-size: clamp(1.75rem, 4vw, 2.45rem)">
+            AI small business year-end <span style="color: var(--primary)">close planner</span>
+          </h1>
+          <p class="hero-subtitle" style="max-width: 38rem">
+            Close the 2026 books in order: pick your entity branch, flag employees, contractors, and
+            inventory, review each contractor total against the $2,000 threshold, and work a dated
+            December to April task plan with checkboxes, a printable packet, and calendar export.
+          </p>
+          <div class="prep-note">
+            <strong>Not tax advice.</strong> This planner organizes your close and flags contractor
+            rows for review. It makes no filing determination and states no entity return, payroll,
+            or state dates. Verify every requirement in the IRS instructions, with your state, or
+            with a tax professional. Never enter an EIN, Social Security number, or bank details
+            here; initials and totals are enough. New to the close? Read
+            <a href="/guides/how-to-close-your-small-business-books-at-year-end/">How to Close Your Small Business Books at Year End</a> first.
+          </div>
+        </div>
+      </section>
+      <div class="lt-wrap">
+        <div class="lt-trust" aria-label="Product promises">
+          <span><i></i> Entity-branched task plan, Dec to Apr</span>
+          <span><i></i> Payee totals reviewed against $2,000</span>
+          <span><i></i> Progress saved in named plans</span>
+          <span><i></i> Printable packet, .txt, and .ics export</span>
+        </div>
+        <div class="lt-how">
+          <div class="lt-how-item">
+            <span class="lt-how-n">1</span><strong>Pick your branch</strong
+            ><span>Entity type plus employees, contractors, and inventory yes or no. The dated plan branches from those answers.</span>
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">2</span><strong>Review contractor totals</strong
+            ><span>One row per payee, initials only. Rows at or above $2,000 are flagged review for possible 1099-NEC, never decided.</span>
+          </div>
+          <div class="lt-how-item">
+            <span class="lt-how-n">3</span><strong>Work and export the plan</strong
+            ><span>Check off tasks, save the plan by name, and export the packet, text file, or calendar file.</span>
+          </div>
+        </div>
+        <div class="lt-steps" aria-label="Progress">
+          <span class="lt-step on" id="lt-step-1">1 &middot; Branch &amp; payees</span>
+          <span class="lt-step" id="lt-step-2">2 &middot; Dated plan</span>
+          <span class="lt-step" id="lt-step-3">3 &middot; Packet &amp; narrative</span>
+        </div>
+        <div class="lt-grid">
+          <div class="lt-card">
+            <div class="lt-card-h">
+              <h2>Plan your close</h2>
+              <span class="lt-draft-badge" id="lt-draft-badge">Draft saved</span>
+            </div>
+            <div class="lt-body">
+              <label class="lt-label" id="mode-label">Narrative mode</label>
+              <div class="lt-chips" id="mode-chips" role="group" aria-labelledby="mode-label">
+                <button type="button" class="lt-chip" data-mode="plan-summary" aria-pressed="false">Close plan summary</button>
+                <button type="button" class="lt-chip" data-mode="handoff-checklist" aria-pressed="false">Tax-prep handoff checklist</button>
+              </div>
+              <input type="hidden" id="mode-value" value="plan-summary" />
+              <div class="lt-mode-tip" id="lt-mode-tip">
+                <strong>Close plan summary mode</strong>A short summary of your close plan: entity branch, contractor threshold review, dated tasks with progress, and open checks. Dates and totals are taken as given, never recomputed.
+              </div>
+              <div class="lt-ready" id="lt-ready" aria-live="polite">
+                <div class="lt-ready-top"><span>Plan strength</span><span id="lt-ready-pct">0%</span></div>
+                <div class="lt-ready-bar"><div class="lt-ready-fill" id="lt-ready-fill"></div></div>
+                <p class="lt-ready-msg" id="lt-ready-msg">Pick your entity type, answer employees, contractors, and inventory, and enter contractor totals with initials so the dated plan and threshold review can be built.</p>
+              </div>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="business_label">Business label <span class="cs-optional">(optional)</span></label>
+                  <input class="lt-input" id="business_label" type="text" placeholder="Label only, e.g. Main shop" autocomplete="off" data-label="Business label you entered (label only)" />
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="entity_type">Entity type <span class="cs-req" aria-hidden="true">*</span></label>
+                  <select class="lt-input" id="entity_type" data-label="Entity type you picked" aria-required="true">
+                    <option value="">Pick your entity type</option>
+                    <option>Sole proprietor or single-member LLC</option>
+                    <option>Partnership or multi-member LLC</option>
+                    <option>S corp</option>
+                    <option>C corp</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+              </div>
+              <p class="lt-hint">Label only for the business name. Never enter an EIN, Social Security number, bank details, or account numbers anywhere on this page.</p>
+              <div class="lt-row" style="margin-top: 0.9rem">
+                <div class="lt-field">
+                  <label class="lt-label" for="employees_flag">Employees in 2026?</label>
+                  <select class="lt-input" id="employees_flag" data-label="Employees in 2026, yes or no">
+                    <option value="">Pick yes or no</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                  </select>
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="contractors_flag">Contractors in 2026?</label>
+                  <select class="lt-input" id="contractors_flag" data-label="Contractors in 2026, yes or no">
+                    <option value="">Pick yes or no</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                  </select>
+                </div>
+                <div class="lt-field">
+                  <label class="lt-label" for="inventory_flag">Inventory?</label>
+                  <select class="lt-input" id="inventory_flag" data-label="Inventory, yes or no">
+                    <option value="">Pick yes or no</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label">Contractor payees <span class="cs-optional">(initials and totals only)</span></label>
+                <div id="payee-list"></div>
+                <button type="button" class="lt-ghost" id="payee-add" style="margin-top: 0.5rem">+ Add payee</button>
+                <p class="lt-hint">One row per payee: initials only, the total paid in 2026, what the payment was for, the payee type if known, and how you paid. Never enter an EIN, Social Security number, bank details, or account numbers. Identification details belong in your official records, not here.</p>
+                <input type="hidden" id="payees_summary" data-label="Per-payee contractor totals with threshold review (initials only; review for possible 1099-NEC, never a filing determination)" />
+              </div>
+              <div class="date-box" id="threshold-box" aria-live="polite">
+                <strong>Threshold review:</strong> add a payee row with initials and a 2026 total, and each row will be reviewed against the $2,000 threshold here. Review for possible 1099-NEC only; this panel never decides that a filing is or is not required.
+              </div>
+              <div class="date-box" aria-live="polite">
+                <strong>Verified 1099 dates for 2026 payments:</strong> IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026) raise the threshold to $2,000 for tax years beginning after 2025. Form 1099-NEC is due January 31; January 31, 2027 is a Sunday, so the deadline is Monday, February 1, 2027 for IRS filing and recipient copies. Form 1099-MISC recipient copies February 1, 2027; IRS paper March 1, 2027, because February 28 is a Sunday; e-file March 31, 2027. Exceptions, including corporations, card or payment-app payments reported on Form 1099-K by the processor, and attorney rules, are covered in the IRS instructions. Verify every row there or with a tax professional.
+              </div>
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label">Dated task plan, Dec to Apr</label>
+                <p class="lt-hint" style="margin-top: 0">Built on this device from your branch answers. Dates marked planning target are work targets set by this tool, not legal deadlines. The only legal dates stated are the verified 1099 dates above. Check tasks off as you finish them; progress is saved in your named plans.</p>
+                <div id="task-list"></div>
+                <input type="hidden" id="task_plan_summary" data-label="Dated Dec to Apr task plan with done or open status (planning targets are not legal deadlines; verified 1099 dates labeled)" />
+              </div>
+              <div class="checks-box" id="progress-box" aria-live="polite"><strong>Progress:</strong> check tasks off as you finish them. Progress is saved in your named plans on this device.</div>
+              <input type="hidden" id="progress_summary" data-label="Task progress count" />
+              <div class="lt-field" style="margin-top: 0.9rem">
+                <label class="lt-label">Close checks (counted on this device)</label>
+                <div class="checks-box" id="checks-box" aria-live="polite">Pick your entity type and flags, and the checks will list what still needs attention.</div>
+                <input type="hidden" id="close_checks" data-label="Computed close checks (from your entries)" />
+              </div>
+              <div class="lt-field">
+                <label class="lt-label" for="tool-input">Your factual notes <span class="cs-optional">(optional)</span></label>
+                <textarea id="tool-input" class="lt-area" placeholder="Example: Books reconciled through October. Two contractors paid by check. Inventory count planned for early January. Still need December card statements."></textarea>
+                <p class="lt-hint"><span id="char-live">0</span> characters &middot; Plain facts, initials instead of full names. Never paste an EIN, Social Security number, bank details, or account numbers. These notes organize your close; filing decisions belong to the IRS instructions and your tax professional.</p>
+              </div>
+              <button type="button" id="generate-btn" class="lt-gen"><span class="btn-text">Generate</span><span aria-hidden="true">&rarr;</span></button>
+              <p class="lt-gen-sub">Shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> &middot; <span id="lt-save-hint">Autosaves as you type</span></p>
+              <div class="lt-actions"><button type="button" class="lt-ghost" id="clear-form-btn">Clear form</button></div>
+              <div class="lt-disc">
+                <strong style="color: var(--danger)">Not tax advice. This planner makes no filing determination and states no entity return, payroll, or state dates.</strong>
+                The task plan, threshold review, checks, packet, and exports run on this device from facts you entered. When you generate a narrative, your prompt is sent to our AI service to produce the output, so keep identifiers out of your notes. The AI only organizes facts you supplied and leaves placeholders for anything missing. Verify every requirement in the IRS instructions, with your state, or with a tax professional.
+              </div>
+            </div>
+          </div>
+          <div class="lt-rail">
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Your narrative</h2>
+                <div class="lt-toolbar">
+                  <span id="usage-counter" style="font-size: 0.72rem; color: var(--text-faint)"></span>
+                  <button type="button" id="copy-btn" class="lt-icon-btn">Copy</button>
+                  <button type="button" id="download-btn" class="lt-icon-btn" disabled>Download</button>
+                </div>
+              </div>
+              <div class="lt-body" style="position: relative">
+                <div id="loading-indicator" class="hidden">
+                  <div class="spinner"></div>
+                  <p>Organizing your close&hellip;</p>
+                  <small>From your facts, for your review</small>
+                </div>
+                <div id="output-text" class="lt-out">
+                  <span class="placeholder">Your close plan summary or handoff checklist will appear here.<br /><br />1. Pick your entity branch and flags<br />2. Enter contractor totals with initials<br />3. Generate with placeholders for anything still missing</span>
+                </div>
+              </div>
+            </div>
+            <div class="lt-card" id="packet-card">
+              <div class="lt-card-h">
+                <h2>Close packet</h2>
+                <div class="lt-toolbar"><button type="button" class="lt-icon-btn" onclick="printPacket()">Print / PDF</button></div>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">Built on this device from your entries: branch answers, threshold review, dated tasks with progress, and checks. Print it, download it, or put the plan on your calendar.</p>
+                <div id="packet-text" class="lt-out"><span class="placeholder">Your close packet will appear here after you build it.</span></div>
+                <div class="draft-row"><button type="button" class="lt-gen" id="packet-build-btn" style="flex: 1"><span class="btn-text">Build close packet</span></button></div>
+                <div class="draft-row"><button type="button" class="lt-ghost" id="packet-download-btn" style="width: 100%">Download close packet (.txt)</button></div>
+                <div class="draft-row"><button type="button" class="lt-ghost" id="ics-download-btn" style="width: 100%">Download calendar plan (.ics)</button></div>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Saved plans</h2>
+                <button type="button" class="lt-ghost" id="clear-plans-btn" style="font-size: 0.75rem">Clear all</button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">Name a plan to save your branch answers, payee rows, task progress, notes, and outputs on this device. Reload it anytime to keep closing.</p>
+                <div class="draft-row">
+                  <input class="lt-input" id="plan-name" type="text" aria-label="Plan name" placeholder="Plan name, e.g. 2026 close" autocomplete="off" />
+                  <button type="button" class="lt-ghost" id="save-plan-btn">Save plan</button>
+                </div>
+                <ul class="hist-list" id="plans-list" style="margin-top: 0.75rem"><li style="font-size: 0.8rem; color: var(--text-faint)">No saved plans yet.</li></ul>
+              </div>
+            </div>
+            <div class="lt-card">
+              <div class="lt-card-h">
+                <h2>Past outputs</h2>
+                <button type="button" class="lt-ghost" id="clear-history-btn" style="font-size: 0.75rem">Clear history</button>
+              </div>
+              <div class="lt-body">
+                <p class="lt-side-note" style="margin-top: 0">Saved on this device when you generate. Tap one to reload it.</p>
+                <ul class="hist-list" id="past-letters-list"><li style="font-size: 0.8rem; color: var(--text-faint)">No outputs yet.</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-checklist-band">
+          <div class="lt-card">
+            <div class="lt-card-h"><h2>Real situations this fits</h2></div>
+            <div class="lt-body">
+              <ul class="lt-check">
+                <li>December arrived and the books are reconciled only through October, with receipts in three places</li>
+                <li>Several contractors were paid during the year and nobody has totaled the payments by payee</li>
+                <li>A partnership needs partner records gathered before the tax professional can start</li>
+                <li>Inventory sits on shelves and the count keeps getting pushed to January</li>
+                <li>Payroll records exist but nobody has verified which payroll filings and deadlines apply</li>
+                <li>Last year-end was a scramble and this year needs a dated plan with checkboxes instead</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lt-know">
+          <h2 style="font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--text)">What actually matters</h2>
+          <div class="lt-know-grid">
+            <div class="lt-know-card">
+              <h3>Reconcile first, decide second</h3>
+              <p>Year-end decisions are only as good as the records under them. Reconcile bank and card accounts, categorize transactions, and gather receipts before anyone reviews contractor totals or prepares a return. Unreconciled books turn every later step into a guess.</p>
+            </div>
+            <div class="lt-know-card">
+              <h3>The threshold starts a review</h3>
+              <p>IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026) raise the threshold to $2,000 for tax years beginning after 2025. A payee total at or above that figure means review for possible 1099-NEC. Payment type, payee type, and payment method, plus the exceptions in the instructions, decide what applies.</p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Only verified dates are stated</h3>
+              <p>For 2026 payments, Form 1099-NEC is due Monday, February 1, 2027 for IRS filing and recipient copies. Form 1099-MISC recipient copies are February 1, 2027, IRS paper is March 1, 2027, and e-file is March 31, 2027. Entity, payroll, and state dates stay verify tasks here.</p>
+            </div>
+            <div class="lt-know-card">
+              <h3>Planning is not filing</h3>
+              <p>Nothing here files a form, decides a filing is required, or replaces a tax professional. The plan sequences the work, the packet carries it, and the verified dates anchor the contractor review. Filing determinations belong to the IRS instructions and your tax professional.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cta-box" style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid rgba(220, 38, 38, 0.35); border-radius: 12px; background: rgba(220, 38, 38, 0.06)">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem">
+            <div>
+              <strong>Want the full walkthrough first?</strong>
+              <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem">Read the companion guide: December cleanup, entity branches, the contractor review, and the handoff packet.</div>
+            </div>
+            <a href="/guides/how-to-close-your-small-business-books-at-year-end/" class="cta-btn">Read How to Close Your Small Business Books at Year End &rarr;</a>
+          </div>
+        </div>
+        <div class="lt-card" style="margin-top: 1.25rem">
+          <div class="lt-card-h"><h2>FAQ</h2></div>
+          <div class="lt-body">
+            <details class="lt-faq-item">
+              <summary>What does this year-end close planner do?</summary>
+              <p>Pick your entity type, answer whether you had employees, contractors, and inventory, and enter per-payee contractor totals using initials only. The planner builds a dated December to April task plan on this device, reviews each payee against the $2,000 threshold, tracks progress with checkboxes saved in named plans, and exports a printable packet, a text file, and a calendar file. It organizes the close; it does not file anything.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Is this tax advice?</summary>
+              <p>No. This tool is general planning information, not tax advice, and it makes no filing determination. It never decides that a form is or is not required for your business. Verify every requirement in the IRS instructions, with your state, or with a tax professional who knows your facts.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What is the $2,000 contractor threshold?</summary>
+              <p>IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026) raise the threshold to $2,000 for tax years beginning after 2025. This planner reviews each payee total against that figure and flags rows at or above it as review for possible 1099-NEC. The threshold is a review trigger here, never a filing determination.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>When is Form 1099-NEC due for 2026 payments?</summary>
+              <p>Form 1099-NEC is due January 31. January 31, 2027 is a Sunday, so the 2026-payment deadline is Monday, February 1, 2027 for IRS filing and recipient copies. Verify your payee rows in the IRS instructions before filing anything.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What are the Form 1099-MISC dates for 2026 payments?</summary>
+              <p>Form 1099-MISC recipient copies for 2026 payments are due February 1, 2027. IRS paper filing is March 1, 2027, because February 28 is a Sunday. E-file is March 31, 2027. Verify whether any payee row belongs on this form in the IRS instructions or with a tax professional.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>If I paid a contractor $2,000 or more, must I file a 1099-NEC?</summary>
+              <p>This tool cannot answer that. A total at or above $2,000 means review for possible 1099-NEC. The payment type, the payee type, and how you paid can change the answer, and exceptions apply, including corporations, card or payment-app payments reported on Form 1099-K by the processor, and attorney rules. Work through the IRS instructions or ask a tax professional before you file or skip anything.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>What information should I enter here?</summary>
+              <p>Enter initials or short labels for payees, the total paid to each payee in 2026, what the payment was for, the payee type if known, and how you paid. Never enter an EIN, a Social Security number, bank details, or account numbers here. Identification details belong in your official records and filings, not in this planner.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>Which deadlines does this tool not state?</summary>
+              <p>This tool states only the verified Form 1099-NEC and Form 1099-MISC dates above. It does not state entity return due dates, payroll form dates, or state dates. Those appear in the plan as generic verify tasks, because the right date depends on your entity, your state, and current IRS and state instructions.</p>
+            </details>
+            <details class="lt-faq-item">
+              <summary>How do saved plans, exports, and the AI narrative work?</summary>
+              <p>Named plans, progress checkboxes, and past outputs are saved in this browser on this device. The task plan, threshold review, packet, text download, and calendar export are built on this device from your entries. When you generate an AI narrative, your prompt and the plan facts you entered are sent to our AI service to produce the output, so keep identifiers out of your notes.</p>
+            </details>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <h3 style="text-align: center; margin-bottom: 0.85rem; color: var(--text)">Related tools and guides</h3>
+          <div class="lt-related">
+            <a href="/guides/how-to-close-your-small-business-books-at-year-end/"><strong>How to Close Your Small Business Books at Year End</strong><small>The companion guide: December cleanup, entity branches, the contractor review, and the handoff packet</small></a>
+            <a href="/tools/small-business-funding-finder/"><strong>Small Business Funding Finder</strong><small>A different job: grants, loans, and funding programs, not the year-end close</small></a>
+            <a href="/tools/ai-grant-application-writer/"><strong>AI Grant Application Writer</strong><small>A different job: drafting grant applications from your facts</small></a>
+            <a href="/tools/budget-planner/"><strong>Budget Planner</strong><small>A different job: personal budgeting, not business books</small></a>
+          </div>
+        </div>
+      </div>
+      <div class="lt-sticky-gen" aria-hidden="true"><button type="button" id="lt-sticky-gen-btn" class="lt-gen">Generate &rarr;</button></div>
+      <section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+        <ins class="adsbygoogle" style="display: block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </section>
+      <section style="max-width: 900px; margin: 1rem auto; padding: 0 1rem; text-align: center">
+        <ins class="adsbygoogle" style="display: block" data-ad-client="ca-pub-5721233331247292" data-ad-slot="9198647442" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span style="font-family: var(--font-brand), Georgia, serif; font-weight: 700; font-size: 1rem; color: var(--text)">CyberScryb</span>
+            <p>Practical AI life tools. Not legal, medical, or financial advice.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/disclosure/">Affiliate Disclosure</a>
+            <a href="/contact/">Contact</a>
+            <a href="https://ko-fi.com/cyberscryb" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600">Support</a>
+            <a href="https://curator.cyberscryb.com" target="_blank" rel="noopener">Photo identifier</a>
+          </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 CyberScryb. Not tax advice: this planner makes no filing determination. Verify requirements in the IRS instructions, with your state, or with a tax professional.</p></div>
+      </div>
+    </footer>
+    <script src="/tools/shared/cs-context.js?v=20261006audit1"></script>
+    <script src="/tools/shared/ai-tool.js?v=20261014ux"></script>
+    <script src="/tools/shared/formal-export.js?v=20261006audit1"></script>
+    <script src="/tools/shared/life-tool.js?v=20261006audit1"></script>
+    <script src="/tools/shared/tool-handoff.js?v=20261031handoff"></script>
+    <script src="/tools/ai-small-business-year-end-planner/ai-small-business-year-end-planner.js?v=20261204a1"></script>
+  </body>
+</html>
