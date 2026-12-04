@@ -1697,6 +1697,7 @@ function generateSitemap(generatedPages) {
     'how-to-renew-medicaid',
     'how-to-prepare-for-a-foster-care-home-study',
     'how-to-prepare-for-wic-recertification',
+    'how-to-spend-down-your-fsa-before-year-end',
   ];
   staticGuides.forEach(slug => {
     xml += `  <url><loc>${baseUrl}/guides/${slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
