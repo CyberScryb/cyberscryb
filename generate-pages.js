@@ -1517,6 +1517,7 @@ function generateSitemap(generatedPages) {
     'ai-fafsa-prep-assistant',
     'ai-bankruptcy-341-meeting-prep-coach',
     'ai-medicaid-renewal-prep-assistant',
+    'ai-small-business-year-end-planner',
   ];
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -1697,6 +1698,7 @@ function generateSitemap(generatedPages) {
     'how-to-renew-medicaid',
     'how-to-prepare-for-a-foster-care-home-study',
     'how-to-prepare-for-wic-recertification',
+    'how-to-close-your-small-business-books-at-year-end',
   ];
   staticGuides.forEach(slug => {
     xml += `  <url><loc>${baseUrl}/guides/${slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
@@ -1942,6 +1944,7 @@ function manageRobotsMeta() {
     'ai-fafsa-prep-assistant',
     'ai-bankruptcy-341-meeting-prep-coach',
     'ai-medicaid-renewal-prep-assistant',
+    'ai-small-business-year-end-planner',
   ]);
 
   const dirsToProcess = [

@@ -131,11 +131,12 @@ describe('AI_PROMPTS dispatch table', () => {
     'ai-fafsa-prep-assistant',
     'ai-bankruptcy-341-meeting-prep-coach',
     'ai-medicaid-renewal-prep-assistant',
+    'ai-small-business-year-end-planner',
   ];
 
   const PARAM_DRIVEN_KEYS = ['child-support-calculator', 'spousal-support-calculator'];
 
-  test('has exactly 106 keys', () => {
+  test('has exactly 107 keys', () => {
     expect(Object.keys(AI_PROMPTS).sort()).toEqual(EXPECTED_KEYS.sort());
   });
 
