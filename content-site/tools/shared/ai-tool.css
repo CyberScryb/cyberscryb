@@ -639,6 +639,43 @@ label:has(input[type='checkbox']:checked) {
   background: rgba(220, 38, 38, 0.08);
 }
 
+/* Reversible Clear: Undo button and polite status injected by ai-tool.js. */
+.cs-clear-undo {
+  min-height: 36px;
+  background: var(--bg-elevated, #121215);
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
+  color: var(--text, #fafafa);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+  transition: all 0.2s;
+}
+.cs-clear-undo:hover {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+.cs-clear-undo:active {
+  background: #dc2626;
+  color: var(--text, #fafafa);
+}
+.cs-clear-undo:focus-visible {
+  outline: 2px solid var(--primary-soft, #f87171);
+  outline-offset: 2px;
+}
+.cs-clear-status {
+  font-size: 0.8rem;
+  color: var(--text-muted, #8a8a93);
+  vertical-align: middle;
+}
+.cs-clear-status:not(:empty) {
+  margin-left: 8px;
+}
+
 /*
   Sticky input panel on desktop — keeps the input and Generate button
   visible while scrolling through long outputs. Scoped to the two-column
@@ -669,6 +706,8 @@ label:has(input[type='checkbox']:checked) {
   #generate-btn,
   #shortcut-hint,
   #clear-btn,
+  #clear-undo-btn,
+  #clear-status,
   #sample-btn,
   #result-history,
   .cs-loading-tip,
@@ -741,7 +780,8 @@ label:has(input[type='checkbox']:checked) {
   }
 
   .primary-btn,
-  .gate-form button {
+  .gate-form button,
+  .cs-clear-undo {
     border: 1px solid currentColor;
   }
 }
