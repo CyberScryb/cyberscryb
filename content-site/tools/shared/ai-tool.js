@@ -41,11 +41,78 @@
           inputEl.parentNode.insertBefore(clearBtn, inputEl);
         }
       }
+      // Reversible clear: the snapshot lives in memory only, never in
+      // storage, so cleared text cannot outlive the page. Focus stays
+      // on Clear after clearing; Undo is next in tab order.
+      let clearSnapshot = null;
+
+      const statusEl = document.createElement('span');
+      statusEl.id = 'clear-status';
+      statusEl.className = 'cs-clear-status';
+      statusEl.setAttribute('role', 'status');
+      statusEl.setAttribute('aria-live', 'polite');
+      if (clearBtn.parentNode) {
+        clearBtn.parentNode.insertBefore(statusEl, clearBtn.nextSibling);
+      }
+
+      const undoBtn = document.createElement('button');
+      undoBtn.id = 'clear-undo-btn';
+      undoBtn.type = 'button';
+      undoBtn.className = 'cs-clear-undo';
+      undoBtn.textContent = 'Undo';
+      undoBtn.title = 'Restore cleared input';
+
+      function dismissClearUndo() {
+        clearSnapshot = null;
+        if (undoBtn.parentNode) undoBtn.remove();
+        statusEl.textContent = '';
+      }
+
+      function showClearUndo() {
+        if (!clearBtn.parentNode) return;
+        if (!undoBtn.parentNode) {
+          clearBtn.parentNode.insertBefore(undoBtn, clearBtn.nextSibling);
+        }
+        statusEl.textContent = 'Input cleared';
+      }
+
+      undoBtn.addEventListener('click', function () {
+        if (!clearSnapshot) return;
+        const snap = clearSnapshot;
+        dismissClearUndo();
+        inputEl.value = snap.value;
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+        inputEl.focus();
+        try {
+          inputEl.setSelectionRange(snap.selectionStart, snap.selectionEnd);
+        } catch (e) {}
+        inputEl.scrollTop = snap.scrollTop;
+      });
+
       clearBtn.addEventListener('click', function () {
+        if (!inputEl.value) return;
+        clearSnapshot = {
+          value: inputEl.value,
+          selectionStart:
+            typeof inputEl.selectionStart === 'number'
+              ? inputEl.selectionStart
+              : inputEl.value.length,
+          selectionEnd:
+            typeof inputEl.selectionEnd === 'number' ? inputEl.selectionEnd : inputEl.value.length,
+          scrollTop: inputEl.scrollTop || 0,
+        };
         inputEl.value = '';
         inputEl.dispatchEvent(new Event('input', { bubbles: true }));
-        inputEl.focus();
+        showClearUndo();
       });
+
+      inputEl.addEventListener('input', function () {
+        if (clearSnapshot && inputEl.value) dismissClearUndo();
+      });
+      if (sampleBtn) sampleBtn.addEventListener('click', dismissClearUndo);
+      if (generateBtn) generateBtn.addEventListener('click', dismissClearUndo);
+      window.addEventListener('pagehide', dismissClearUndo);
     })();
 
     // Keyboard shortcut hint — shows "Ctrl+Enter" under the Generate button.
